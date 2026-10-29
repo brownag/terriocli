@@ -150,10 +150,21 @@ test_that("terrio_check_version is silent on patch-only differences", {
   expect_no_warning(terrio_check_version("0.5.0"))
 })
 
-test_that("terrio_check_version without a minimum returns invisibly", {
+test_that("terrio_check_version without a minimum or spec returns invisibly", {
   mock_run("terrio 0.5.0\n")
-  withr::local_options(terriocli.terrio_bin = make_exe())
+  withr::local_options(
+    terriocli.terrio_bin = make_exe(),
+    terriocli.spec_path = tempfile(fileext = ".json")
+  )
   expect_no_warning(expect_invisible(terrio_check_version()))
+})
+
+test_that("terrio_check_version defaults to the spec's terrio_version", {
+  mock_run("terrio 0.4.0\n")
+  spec <- withr::local_tempfile(fileext = ".json")
+  jsonlite::write_json(fixture_spec(), spec, auto_unbox = TRUE, null = "null")
+  withr::local_options(terriocli.terrio_bin = make_exe(), terriocli.spec_path = spec)
+  expect_warning(terrio_check_version(), "major.minor mismatch")
 })
 
 test_that("integration: pinned terrio reports >= 0.5.0", {

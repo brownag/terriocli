@@ -115,8 +115,8 @@ terrio_version <- function(bin = terrio_bin()) {
 terrio_check_version <- function(minimum = NULL) {
   current <- terrio_version()
 
-  if (is.null(minimum) && exists(".terrio_spec_meta", mode = "function")) {
-    minimum <- .terrio_spec_meta()$terrio_version
+  if (is.null(minimum)) {
+    minimum <- tryCatch(.terrio_spec_meta()$terrio_version, error = function(e) NULL)
   }
 
   if (!is.null(minimum)) {
