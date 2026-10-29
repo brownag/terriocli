@@ -8,6 +8,26 @@
 \description{
 Provides an R interface to the 'terrio' command-line tool for terrain and raster/vector processing. Builds a command specification from 'terrio' help output, runs commands with process isolation, and composes lazy pipelines that can be exported for agents and for other geospatial tools. Generated wrapper documentation derives from 'terrio' help text (see inst/COPYRIGHTS for details).
 }
+\section{Options}{
+
+Session options that control terriocli. Set them with \code{options()}, or
+persist them in \code{.Rprofile}.
+
+\describe{
+\item{\code{terriocli.terrio_bin}}{Path to the terrio executable. Checked
+before \code{TERRIO_BIN}, the \code{PATH}, and the cache directory. Set by
+\code{terrio_install(method = "pip")}. Default: unset.}
+\item{\code{terriocli.spec_path}}{Path to the terrio usage spec JSON. Default:
+the bundled \code{inst/specs/terrio_usage.json}.}
+\item{\code{terriocli.allow_in_place}}{Permit in-place mutation of existing
+datasets (\code{.allow_update}). Default: \code{FALSE}.}
+\item{\code{terriocli.allow_overwrite}}{Permit replacing existing outputs
+(\code{.overwrite}). Default: \code{FALSE}.}
+\item{\code{terriocli.backup_on_write}}{Back up in-place targets before they
+change (\code{.backup}). Default: \code{FALSE}.}
+}
+}
+
 \seealso{
 Useful links:
 \itemize{
