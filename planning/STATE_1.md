@@ -5,9 +5,9 @@ Work branch: `feat/terriocli-core` (created in P1).
 
 ## Baseline (record before wave 1)
 
-- [ ] P1 git: `main` root commit with `planning/`; branch `feat/terriocli-core` checked out
-- [ ] P2 pinned binary: `.development/bin/terrio --version` -> `terrio 0.5.0` (main @ 661ca01); `rename-layer --help` OK
-- [ ] P3 `withr` available
+- [x] P1 git: branch `feat/terriocli-core` created from `master` @ 241e8e1 (repo already had planning commits; no `main` branch)
+- [x] P2 pinned binary: `.development/bin/terrio --version` -> `terrio 0.5.0` (main @ 48844b1, re-pinned from 661ca01 2026-10-29, D-03); `rename-layer --help` OK. Help recaptured to `planning/ref2/help-48844b1/` (130 files), MCP list to `planning/ref2/mcp_tools_list_48844b1.json` (77 tools); only change vs 661ca01 is the read-only `identify` command
+- [x] P3 `withr` 3.0.3 available
 - Toolchain (recon 2026-10-28): R 4.6.1; GDAL 3.11.4 (`gdal` on PATH); cargo on PATH;
   processx, jsonlite, digest, testthat, terra, sf, reticulate, devtools, roxygen2 installed
 - Suites: none exist (empty repo) -- the baseline is "no tests"; from wave 1 on, `devtools::test()` must stay fully green
@@ -18,7 +18,7 @@ Work branch: `feat/terriocli-core` (created in P1).
 | Task | Title | Wave | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | 1.1 | Package scaffold | 1 | P1-P3 | pending |
-| 1.2 | Upstream proposal draft | 1 | P1 | pending |
+| 1.2 | Upstream proposal draft | 1 | P1 | dropped (D-15, opengeos/terrio#386) |
 | 1.3 | Spec contract doc + test fixtures | 1 | P1 | pending |
 | 2.1 | clap help parser | 2 | 1.1, 1.3 | pending |
 | 2.2 | Binary locate + version check | 2 | 1.1 | pending |
