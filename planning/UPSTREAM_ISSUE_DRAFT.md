@@ -1,6 +1,6 @@
 # Draft: upstream issue for opengeos/terrio
 
-> Status: draft, not filed. Basis: `/home/andrew/AI/research/Terrio json-usage and TerrioMeta Feasibility.md` (sections D, F, G, H). Counts and code references checked against terrio `main` at 661ca01. Re-check them if `main` has moved before filing.
+> Status: draft, not filed. Basis: `/home/andrew/AI/research/Terrio json-usage and TerrioMeta Feasibility.md` (sections D, F, G, H). Counts and code references checked against terrio `main` at 48844b1 (after #375 added `identify`). Open PRs #378, #382, #383 and #384 add more commands, so the counts will grow. Re-check them if `main` has moved before filing.
 
 ---
 
@@ -15,7 +15,7 @@ I'd like terrio to publish that description itself, with a version, so consumers
 #### Proposal
 
 1. **`terrio [cmd …] --json-usage`** prints a JSON description of the command: its name, path, description and subcommands. For each argument it gives the name, flag, type, default, choices, whether it is required, and how many values it takes.
-   - At the root it prints the whole catalog: 76 top-level commands and 124 leaf commands, counting the `vsi`, `lineref` and `filter` subcommands. Like the MCP tool list, it leaves out `mcp` and `help`.
+   - At the root it prints the whole catalog: 77 top-level commands and 125 leaf commands today, counting the `vsi`, `lineref` and `filter` subcommands. Like the MCP tool list, it leaves out `mcp` and `help`.
    - It is generated from the clap definitions. It shares `commands()` with `mcp.rs`, so the catalog and the MCP tool list stay in step.
    - An argument's `type` is `string`, `integer`, `number`, `boolean`, `path` or `unknown`. The first four come from the value parser's `type_id()`. `path` needs a small side table, because positionals are all `String`. Anything else is `unknown`.
    - It works without positional arguments, e.g. `terrio vsi sync --json-usage`. A small argv pre-scan runs in the same step as `cmd::calc::rewrite_args`, before `Cli::try_parse_from`, rather than as a second special case. A clap `exclusive` flag alone can't handle the root or group commands.
@@ -40,16 +40,27 @@ I'd like terrio to publish that description itself, with a version, so consumers
 - It isn't a Python or JavaScript API function. The bindings already expose their own signatures.
 - It isn't an MCP tool. `tools/list` stays the MCP description of each command.
 
+#### Complements, not replacements
+
+The catalog would be the one machine-readable source. These could later be built from the same command walk, each for a different audience. None is part of PR 1:
+
+- shell completions and man pages (`clap_complete`, `clap_mangen`), which the packages could ship;
+- a check that `docs/cli.md`, written by hand, still matches the commands, or a reference generated with `clap-markdown`;
+- a [usage spec](https://usage.jdx.dev) (KDL, `clap_usage`) or a Fig spec (`clap_complete_fig`) for tools that already read those formats. Neither is versioned JSON, so neither replaces the catalog;
+- a public `terrio_cli::command()` returning the `clap::Command`, for Rust programs that want to walk it themselves;
+- per-argument MCP `inputSchema`s derived from the catalog. That would change the contract set in PR #110, so I'd only raise it if MCP clients need it.
+
 #### Not proposed
 
 - No change to the MCP tool contract (`args: string[]`, set in PR #110).
-- No new crate or dependency. Tests check leaf coverage and required keys with `serde_json`. I expect about 200–400 lines in `crates/terrio-cli`.
+- No new crate or dependency in PR 1. Tests check leaf coverage and required keys with `serde_json`. I expect about 200–400 lines in `crates/terrio-cli`.
 - No pipeline metadata until a `terrio pipeline` command exists.
 
 #### Open questions
 
 - Is a terrio schema OK, or would you rather follow GDAL's layout strictly?
 - Is `--json-usage` a good name, or would you prefer something like `terrio usage --json`? Do you have a preference for the schema name?
+- Would any of the complements above be welcome, and as follow-ups or separate issues?
 
 If this sounds reasonable, I'll open PR 1 with:
 
