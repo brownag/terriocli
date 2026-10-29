@@ -12,8 +12,9 @@ Description: Provides an R interface to the 'terrio' command-line tool for
     'terrio' help output, runs commands with process isolation, and composes
     lazy pipelines that can be exported for agents and for other geospatial
     tools. Generated wrapper documentation derives from 'terrio' help text
-    (see COPYRIGHTS file for details).
-License: MIT + file LICENSE + file COPYRIGHTS
+    (see inst/COPYRIGHTS for details).
+License: MIT + file LICENSE
+Copyright: See file inst/COPYRIGHTS for terrio attribution.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:

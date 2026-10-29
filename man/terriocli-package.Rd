@@ -6,7 +6,7 @@
 \alias{terriocli-package}
 \title{terriocli: R Interface and Agent-Safe Pipeline Engine for 'terrio'}
 \description{
-Provides an R interface to the 'terrio' command-line tool for terrain and raster/vector processing. Builds a command specification from 'terrio' help output, runs commands with process isolation, and composes lazy pipelines that can be exported for agents and for other geospatial tools. Generated wrapper documentation derives from 'terrio' help text (see COPYRIGHTS file for details).
+Provides an R interface to the 'terrio' command-line tool for terrain and raster/vector processing. Builds a command specification from 'terrio' help output, runs commands with process isolation, and composes lazy pipelines that can be exported for agents and for other geospatial tools. Generated wrapper documentation derives from 'terrio' help text (see inst/COPYRIGHTS for details).
 }
 \seealso{
 Useful links:
