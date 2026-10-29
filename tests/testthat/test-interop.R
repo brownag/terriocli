@@ -122,3 +122,10 @@ test_that("as_sf() on a raster job errors before running the job", {
   expect_error(as_sf(job), "needs a vector dataset")
   expect_false(seen$called)
 })
+
+test_that("dem default outputs are named after the dataset input, not `mode`", {
+  withr::local_options(terriocli.spec_path = NULL)
+  job <- new_terrio_job("dem", list(mode = "hillshade", input = "/data/elev.tif"))
+  out <- .set_default_output(job)$args$output
+  expect_identical(basename(out), "elev_dem.tif")
+})

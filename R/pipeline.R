@@ -2,14 +2,16 @@
 # the next step's first positional input. A piped step keeps that input unset
 # in its job args and is marked in `piped`; the wiring happens in .plan_pipeline().
 
-# The position-0 positional of the input arguments, or NULL.
+# The lowest-position positional dataset input, or NULL. Non-dataset
+# positionals (e.g. dem's `mode`) are skipped, so the previous output is never
+# wired into them.
 .pipe_input_arg <- function(spec) {
-  for (a in spec$input_arguments) {
-    if (isTRUE(a$positional) && isTRUE(as.numeric(a$position) == 0)) {
-      return(a)
-    }
+  ins <- Filter(function(a) isTRUE(a$positional) && identical(a$type, "dataset"),
+                spec$input_arguments)
+  if (length(ins) == 0L) {
+    return(NULL)
   }
-  NULL
+  ins[[which.min(vapply(ins, function(a) as.numeric(a$position), numeric(1)))]]
 }
 
 # The first positional of the output (then in-place) arguments, or NULL.

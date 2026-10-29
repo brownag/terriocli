@@ -215,3 +215,16 @@ test_that("an assigned final output that already exists is overwritten, not refu
   expect_s3_class(res, "terrio_result")
   expect_length(calls$run, 1L)
 })
+
+test_that("a piped dem step is wired into its dataset input, not `mode`", {
+  withr::local_options(terriocli.spec_path = NULL)
+  src <- "a.tif"
+  p <- terrio_pipeline(
+    new_terrio_job("warp", list(input = src, t_srs = "EPSG:4326")),
+    new_terrio_job("dem", list(mode = "hillshade", output = "hs.tif"))
+  )
+  expect_true(p$piped[2])
+  jobs <- .plan_pipeline(p)$jobs
+  expect_identical(jobs[[2]]$args$mode, "hillshade")
+  expect_identical(jobs[[2]]$args$input, jobs[[1]]$args$output)
+})

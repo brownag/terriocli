@@ -38,9 +38,10 @@
   outs[[which.min(vapply(outs, function(a) as.numeric(a$position), numeric(1)))]]
 }
 
-# Positional input arg with the lowest position.
+# Positional dataset input arg with the lowest position (skips e.g. dem `mode`).
 .first_input_arg <- function(usage) {
-  ins <- Filter(function(a) isTRUE(a$positional), usage$input_arguments)
+  ins <- Filter(function(a) isTRUE(a$positional) && identical(a$type, "dataset"),
+                usage$input_arguments)
   if (length(ins) == 0L) {
     return(NULL)
   }
