@@ -1,0 +1,44 @@
+Edit a GeoTIFF in place: CRS, geotransform, nodata, metadata, statistics, histograms (like gdal raster edit and gdal_edit.py), or move its georeferencing to another CRS (gdalmove.py)
+
+Usage: terrio edit-raster [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>  The GeoTIFF
+
+Options:
+      --crs <CRS>
+          Assign a CRS without reprojecting (`-a_srs`); `none` removes it
+      --bbox <BBOX>
+          Set a north-up geotransform from the extent `xmin,ymin,xmax,ymax`
+      --geotransform <GEOTRANSFORM>
+          Set the geotransform: six comma-separated values (`-a_gt`)
+      --gcp <GCP>
+          Georeference by a ground control point `pixel,line,x,y[,z]` (repeatable)
+      --nodata <NODATA>
+          Set the nodata value of every band (a number, nan, inf, -inf); `none` removes it
+      --unset-nodata
+          Remove the nodata value
+      --metadata <KEY=VALUE>
+          Add or replace a dataset metadata item `KEY=VALUE` (repeatable; `-mo`)
+      --unset-metadata <KEY>
+          Remove a dataset metadata item (repeatable)
+      --unset-all-metadata
+          Remove every dataset metadata item first (`-unsetmd`)
+      --stats
+          Compute and store band statistics from every pixel
+      --approx-stats
+          Compute and store approximate band statistics (an overview, or sampled blocks)
+      --unset-stats
+          Remove the stored band statistics
+      --hist
+          Compute and store each band's default histogram in the .aux.xml sidecar
+      --t-srs <T_SRS>
+          Move the georeferencing to this CRS without resampling (gdalmove.py's `-t_srs`)
+      --s-srs <S_SRS>
+          With --t-srs, the raster's CRS, overriding its own
+      --error-threshold <ERROR_THRESHOLD>
+          With --t-srs, update the file only when the moved georeferencing is within this many pixels of the transformed corners and centre; without it, the move is only reported
+      --ignore-cog-layout-break
+          Update a Cloud Optimized GeoTIFF even though that breaks its layout (GDAL's IGNORE_COG_LAYOUT_BREAK=YES): it stays a valid GeoTIFF
+  -h, --help
+          Print help

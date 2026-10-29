@@ -1,0 +1,23 @@
+Write a raster into an existing GeoTIFF, reprojected to its grid (like gdal raster update)
+
+Usage: terrio update-raster [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The source raster
+  <OUTPUT>  The destination GeoTIFF, updated in place
+
+Options:
+  -r, --resampling <RESAMPLING>
+          The resampling: nearest, bilinear, cubic, cubicspline, lanczos, average, rms, mode, min, max, med, q1, q3, sum [default: nearest]
+      --geometry <GEOMETRY>
+          Write only within this geometry: WKT or GeoJSON
+      --geometry-crs <GEOMETRY_CRS>
+          The CRS of --geometry (by default the destination's)
+      --no-update-overviews
+          Leave the destination's overviews as they are
+      --error-threshold <ERROR_THRESHOLD>
+          The approximate transformer's error threshold in pixels (0 for exact transforms)
+      --ignore-cog-layout-break
+          Update a Cloud Optimized GeoTIFF even though that breaks its layout
+  -h, --help
+          Print help

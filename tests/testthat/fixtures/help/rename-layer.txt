@@ -1,0 +1,20 @@
+Rename vector layers, in place in GeoPackages or on output (like gdal vector rename-layer)
+
+Usage: terrio rename-layer [OPTIONS] <INPUT> [OUTPUT]
+
+Arguments:
+  <INPUT>   The input vector dataset
+  [OUTPUT]  The output dataset. Without it, a GeoPackage input is changed in place
+
+Options:
+  -f, --format <FORMAT>               The output format's short name. By default, chosen from the output's extension [alias: --of]
+  -l, --input-layer <INPUT_LAYER>     The layer to rename to --output-layer (needed when there are several layers) [alias: --layer]
+      --output-layer <NAME>           The new name of --input-layer, or of the only layer [alias: --nln]
+      --ascii                         Replace accented Latin characters with ASCII ones, others with --replacement-character
+      --lower-case                    Lower-case ASCII letters
+      --filename-compatible           Make names usable as file names on Linux, Windows and macOS
+      --reserved-characters <CHARS>   Characters to remove (or replace with --replacement-character)
+      --replacement-character <CHAR>  The character replacing removed characters
+      --max-length <N>                Truncate names to this many characters
+      --overwrite                     Replace an existing output
+  -h, --help                          Print help
