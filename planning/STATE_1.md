@@ -32,12 +32,12 @@ Work branch: `feat/terriocli-core` (created in P1).
 | 4.2 | Lazy pipeline | 4 | 3.1 | done (577777c) |
 | 4.3 | Agent tool schemas | 4 | 2.3 | done (9b66d8c) |
 | 4.4 | terra/sf file handoff | 4 | 3.1 | done (ac576c8) |
-| 5.1 | Wrapper generator + generated wrappers | 5 | 4.1, 4.2 | pending |
-| 5.2 | .gdalg.json export + step map | 5 | 4.2 | pending |
+| 5.1 | Wrapper generator + generated wrappers | 5 | 4.1, 4.2 | done (080b295) |
+| 5.2 | .gdalg.json export + step map | 5 | 4.2 | done (423c6ea) |
 | 6.1 | End-to-end integration tests | 6 | 5.1, 5.2 | pending |
 | 6.2 | README, NEWS, package doc | 6 | 5.1, 5.2 | pending |
 
-Wave status: W1 done · W2 done · W3 done · W4 done · W5 pending · W6 pending
+Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 pending
 
 ## Wave-end verification log
 
@@ -47,6 +47,7 @@ Wave status: W1 done · W2 done · W3 done · W4 done · W5 pending · W6 pendin
 - **W2** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 271. `R CMD check --no-manual`: 0 errors, 0 warnings, 1 NOTE (Imports `digest`, `utils` not yet used; 3.2 uses both). First check had a WARNING for the non-standard `License:` (inherited from gdalcli); fixed by orchestrator: `License: MIT + file LICENSE`, `Copyright:` field, COPYRIGHTS moved to `inst/COPYRIGHTS` (D-11 amended). Commits: 92fad99 (2.2), 9e3b529 (2.3), 5eefb58 (2.2/2.3 integration fix), 87fe23d (2.4), d2c5cb9 (2.1), plus license fix.
 - **W3** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 415. `R CMD check --no-manual`: Status OK (0/0/0). Trial `make spec` (TERRIO_COMMIT=48844b1) on the merged code: 128 entries (125 + 3 groups), in-place set matches §3; output not committed (4.1's deliverable). Commits: 1eacbe5 (3.1), cf6f088 (3.2), a23d624 (3.3), c708d9f (3.4).
 - **W4** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 520. `R CMD check --no-manual`: Status OK. Tarball 132K. End-to-end check (real spec + binary): `terrio_pipeline(warp t_srs=EPSG:4326, translate ot=Float32) |> as_terra()` -> SpatRaster EPSG:4326 FLT4S; rerun OK; mid-chain update-raster refused verbatim. Commits: b22441a (4.1), 9b66d8c (4.3), ac576c8 (4.4), 577777c (4.2).
+- **W5** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 598. `R CMD check --no-manual`: Status OK (first 5.1 check had 4 WARNINGs + 1 NOTE: non-ASCII literals in R/generate.R and double-escaped `%` -> fixed by worker on FAILED VERIFICATION). `make regen` in the main checkout reproduces the 125 wrappers byte-identically. End-to-end via wrappers: `terrio_warp(src, t_srs=) |> terrio_translate(ot=)` -> pipeline; `as_gdalg_json(terrio_warp(...))` -> `gdal raster pipeline read <src> ! reproject --dst-crs EPSG:4326`; `terrio_rename_layer(gpkg, input_layer=, output_layer=)` refused (`terriocli_in_place_error`), then runs with `.allow_update`/`.backup` and returns the backup path. Commits: 55e1564 (orchestrator fix: `.pipe_input_arg()`/`.first_input_arg()` pick the lowest-position DATASET positional, so dem `mode` is never wired; found by the 5.2 worker), 423c6ea (5.2), 080b295 (5.1).
 
 ## Task reports
 
@@ -154,4 +155,20 @@ Wave status: W1 done · W2 done · W3 done · W4 done · W5 pending · W6 pendin
 - Status: done, commit ac576c8. `devtools::test(filter = "interop")`: no binary SKIP 1 / PASS 19; with TERRIO_BIN PASS 20.
 - Files: R/interop.R (generics `as_terra()`, `as_sf()` with default / terrio_job / terrio_result / character methods; internal `.first_input_arg`, `.first_output_arg`, `.set_default_output`, `.kind_of`, `.result_path`, `.require_pkg`); tests/testthat/test-interop.R.
 - Rules: jobs dispatch on output geo_type, results/paths on extension (raster tif/tiff/vrt/nc/img/asc; vector gpkg/shp/fgb/geojson/json/parquet; case-insensitive). Job without output -> `.default_output_path()` in a fresh `tempfile("terrio_")` dir. Dry-run or no-output results error. `default` method runs `terrio_run()` and errors (no recursion) if no `terrio_result` (works for pipelines, verified).
+
+## 5.1
+
+- Status: done, commit 080b295. `devtools::test(filter = "generate_wrappers")`: PASS 41. 125 `R/terrio_*.R` files, ASCII-only, parse, byte-identical on regeneration.
+- Files: R/generate.R (`.generate_wrappers(spec_path, out_dir)` plus `.gen_*` helpers: escape, transliterate (\u escapes), title, formal (`opt_` prefix for non-syntactic names), join, render); build/generate_wrappers.R (`make regen`); tests/testthat/test-generate_wrappers.R; R/terrio_*.R (generated, header-guarded; stale generated files are deleted on regeneration).
+- Wrapper shape: formals = positionals by position, then options in `.all_args()` order; values default NULL, booleans FALSE; body collects non-missing args keyed by SPEC name (`opt_8` -> `"8"`) and calls `.terrio_call("<key>", args)`. Roxygen: title, description + Access/Idempotent lines, `@param` "<desc>. Type: ... Default: ... Access: ...", `@family terrio_<family>`, `@return` links `new_terrio_job()`/`terrio_pipeline()`, `@export`.
+- Orchestrator revision (FAILED VERIFICATION): `%` is not escaped (roxygen markdown escapes it; `\%` became an Rd comment); non-ASCII literals in the generator replaced with \u escapes; ". " joins description and "Type:".
+- Formals for 6.1: `terrio_warp(input, output, s_srs, t_srs, tr, te, ...)`; `terrio_rename_layer(input, output, format, input_layer, output_layer, ..., overwrite)`; `terrio_edit_raster(input, crs, bbox, geotransform, gcp, nodata, unset_nodata, ...)`; `terrio_polygonize(input, output, band, field, nln, opt_8, ...)`; `terrio_info(input, json, stats, hist, layer, driver)`. Piping a job into a wrapper's first unmatched formal extends a pipeline (`prev |> terrio_dem(mode = "hillshade")`).
+
+## 5.2
+
+- Status: done, commit 423c6ea. `devtools::test(filter = "gdalg")`: PASS 33 (GDAL 3.11.4 integration: `gdal raster info` accepts exported warp and dem-hillshade `.gdalg.json`).
+- Files: R/gdalg.R (exported `as_gdalg_json(pipeline, file = NULL)`; `.gdalg_step_map()` (cached), `.gdalg_source_arg()`, `.gdalg_arg_tokens()`, `.gdalg_job_steps()`, `.gdalg_pipeline_type()`, `.gdalg_quote()`); inst/specs/gdal_step_map.json; tests/testthat/test-gdalg.R.
+- Map shape: `{"<key>": {"steps": [{"gdal_step", "pipeline", "always"?, "args": {"<terrio arg>": "<gdal flag>" | "@positional"}}]}}`, plus `{"modes": {...}}` for dem. Mapped: warp -> reproject (s_srs, t_srs, te, te_srs, et, src/dstnodata, tap, wo, to); translate -> select (band) / set-type (ot); unscale; reclassify; buffer -> `geom buffer`; make-valid -> `geom make-valid`; singlepart -> `geom explode-collections`; sql (query positional); dem hillshade/slope/aspect/roughness/tpi/tri (flag-to-flag; alg -> --gradient-alg/--algorithm).
+- Unmapped on purpose (classed `terriocli_gdalg_error`): calc, sieve, fill-nodata, nodata-to-alpha, dem color-relief (no GDAL 3.11 step); output-side options (format, compress, co, ...); value-transform args (warp tr/ts/resampling (`near` vs `nearest`), translate outsize/projwin/scale/srcwin, dem compute_edges/variants, convert select). Multi-value args are comma-joined.
+- Gotchas: a step with no mapped args supplied and no `always` emits nothing (e.g. bare translate -> "No GDAL steps were emitted" when alone). Mixed raster/vector pipelines error.
 
