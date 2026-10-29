@@ -32,7 +32,7 @@ I'd like terrio to publish that description itself, with a version, so consumers
 
    A test would fail if a command is missing. `--json-usage` would report the effects, and `terrio mcp` would derive `readOnlyHint`, `destructiveHint` and `idempotentHint` from them. Today `pixel-info` writes a file only with `--output`, and `vsi list` writes nothing, yet both are marked destructive. The table would also give the in-place safety tests in #289 one list to check.
 
-   A question for that follow-up: `vsi` is one MCP tool, so `vsi list` gets the same hints as `vsi delete`. One tool per `vsi` operation would change the MCP tool list, so I'd raise it separately, if at all.
+   A question for that follow-up: MCP hints are set per tool, and `vsi` is one tool, so `vsi list` gets the same hints as `vsi delete`. `lineref` has the same problem: `create` and `get-subline` write, while `get-pos` and `get-coord` only print. Every `filter` operation writes, so `filter` is fine as one tool. GDAL describes each `vsi` operation as its own algorithm (`gdal vsi list`, `gdal vsi delete`), but records no effects for any of them. Splitting the mixed groups into one tool per operation would change the MCP tool list, so I'd raise it separately, if at all.
 
 #### Surfaces
 
