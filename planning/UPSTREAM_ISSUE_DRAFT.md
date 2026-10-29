@@ -17,12 +17,13 @@ I'd like terrio to publish that description itself, with a version, so consumers
 1. **`terrio [cmd …] --json-usage`** prints a JSON description of the command: its name, path, description and subcommands. For each argument it gives the name, flag, type, default, choices, whether it is required, and how many values it takes.
    - At the root it prints the whole catalog: 76 top-level commands and 124 leaf commands, counting the `vsi`, `lineref` and `filter` subcommands. Like the MCP tool list, it leaves out `mcp` and `help`.
    - It is generated from the clap definitions. It shares `commands()` with `mcp.rs`, so the catalog and the MCP tool list stay in step.
-   - An argument's `type` is a coarse kind: `string`, `integer`, `number`, `boolean`, `path` or `unknown`. Clap doesn't name a value parser's Rust type, and many arguments are strings that the command checks itself.
-   - It works without positional arguments, e.g. `terrio vsi sync --json-usage`. A small argv pre-scan runs before `Cli::try_parse_from`, like the `calc` rewrite does. A clap `exclusive` flag alone can't handle the root or group commands.
+   - An argument's `type` is `string`, `integer`, `number`, `boolean`, `path` or `unknown`. The first four come from the value parser's `type_id()`. `path` needs a small side table, because positionals are all `String`. Anything else is `unknown`.
+   - It works without positional arguments, e.g. `terrio vsi sync --json-usage`. A small argv pre-scan runs in the same step as `cmd::calc::rewrite_args`, before `Cli::try_parse_from`, rather than as a second special case. A clap `exclusive` flag alone can't handle the root or group commands.
+   - Two cases need care: variadic positionals (`warp`, `mosaic`), and a literal `--json-usage` passed as an argument's value, which the pre-scan must not take as the flag.
    - It opens no dataset and does no I/O.
 2. **A terrio schema, versioned and marked unstable.** The output includes `"schema_version": "0.1"`. A JSON Schema file in the repo documents the format.
 
-   The layout follows GDAL's `--json-usage` (`GDALAlgorithm::GetUsageAsJSON`). I'd credit that in `docs/acknowledgements.md`; no GDAL code is copied.
+   The layout follows GDAL's `--json-usage` (`GDALAlgorithm::GetUsageAsJSON`). No GDAL code is copied, so it needs no `NOTICE` entry. I'd add a line to `docs/acknowledgements.md` saying the format follows GDAL's layout, kept apart from the list of ported GDAL code.
 
    It doesn't aim to match GDAL exactly. GDAL's usage JSON has no version, changed between 3.11 and 3.13, and can't say whether an argument is opened for update. Tools that want GDAL's layout can convert terrio's output.
 3. **Follow-up PR: per-command effects.** A table covering every command would replace the `READ_ONLY` list in `mcp.rs`. For each command it records:
@@ -35,13 +36,13 @@ I'd like terrio to publish that description itself, with a version, so consumers
 
 #### Surfaces
 
-- The Python package's `terrio` command runs the same `run`, so it gets `--json-usage` too.
+- The Python package's `terrio` command calls the same CLI entry point (`terrio_cli::run_as`), so it gets `--json-usage` too.
 - It isn't a Python or JavaScript API function. The bindings already expose their own signatures.
-- It isn't an MCP tool. MCP clients already get each command's `--help`.
+- It isn't an MCP tool. `tools/list` stays the MCP description of each command.
 
 #### Not proposed
 
-- No change to the MCP tool contract (`args: string[]`, #110).
+- No change to the MCP tool contract (`args: string[]`, set in PR #110).
 - No new crate or dependency. Tests check leaf coverage and required keys with `serde_json`. I expect about 200–400 lines in `crates/terrio-cli`.
 - No pipeline metadata until a `terrio pipeline` command exists.
 
@@ -53,6 +54,6 @@ I'd like terrio to publish that description itself, with a version, so consumers
 If this sounds reasonable, I'll open PR 1 with:
 
 - `--json-usage` and the schema file;
-- tests that every leaf command is described with the required keys;
+- tests that every leaf command is described with the required keys, and a `python/tests/test_cli.py` case for `terrio --json-usage` through the Python package;
 - a `docs/cli.md` section and a `ROADMAP.md` entry;
-- `cargo fmt --all -- --check`, workspace Clippy with `-D warnings`, and `cargo test -p terrio-cli` passing.
+- the checks in `docs/contributing.md` passing: `cargo fmt --all -- --check`, workspace Clippy with `-D warnings`, `cargo test --workspace`, the wasm32 build, `cargo doc` with `-D warnings`, the Rust 1.90 check and `pre-commit run --all-files`.
