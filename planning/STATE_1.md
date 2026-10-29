@@ -28,16 +28,16 @@ Work branch: `feat/terriocli-core` (created in P1).
 | 3.2 | terrio_install | 3 | 2.2 | done (cf6f088) |
 | 3.3 | Overrides merge + spec build script | 3 | 2.1 | done (a23d624) |
 | 3.4 | Access overrides data | 3 | 1.3, 2.1 | done (c708d9f) |
-| 4.1 | Build terrio_usage.json | 4 | 3.3, 3.4 | pending |
-| 4.2 | Lazy pipeline | 4 | 3.1 | pending |
-| 4.3 | Agent tool schemas | 4 | 2.3 | pending |
-| 4.4 | terra/sf file handoff | 4 | 3.1 | pending |
+| 4.1 | Build terrio_usage.json | 4 | 3.3, 3.4 | done (b22441a, orchestrator) |
+| 4.2 | Lazy pipeline | 4 | 3.1 | done (577777c) |
+| 4.3 | Agent tool schemas | 4 | 2.3 | done (9b66d8c) |
+| 4.4 | terra/sf file handoff | 4 | 3.1 | done (ac576c8) |
 | 5.1 | Wrapper generator + generated wrappers | 5 | 4.1, 4.2 | pending |
 | 5.2 | .gdalg.json export + step map | 5 | 4.2 | pending |
 | 6.1 | End-to-end integration tests | 6 | 5.1, 5.2 | pending |
 | 6.2 | README, NEWS, package doc | 6 | 5.1, 5.2 | pending |
 
-Wave status: W1 done · W2 done · W3 done · W4 pending · W5 pending · W6 pending
+Wave status: W1 done · W2 done · W3 done · W4 done · W5 pending · W6 pending
 
 ## Wave-end verification log
 
@@ -46,6 +46,7 @@ Wave status: W1 done · W2 done · W3 done · W4 pending · W5 pending · W6 pen
 - **W1** (2026-10-29): `TERRIO_BIN=$PWD/.development/bin/terrio Rscript -e 'devtools::test()'` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 4. `R CMD build .` OK (R CMD check starts at W2). Commits: b920306 (plan re-pin), 39f1d23 (1.1), 4001533 (1.3). 1.2 dropped (D-15).
 - **W2** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 271. `R CMD check --no-manual`: 0 errors, 0 warnings, 1 NOTE (Imports `digest`, `utils` not yet used; 3.2 uses both). First check had a WARNING for the non-standard `License:` (inherited from gdalcli); fixed by orchestrator: `License: MIT + file LICENSE`, `Copyright:` field, COPYRIGHTS moved to `inst/COPYRIGHTS` (D-11 amended). Commits: 92fad99 (2.2), 9e3b529 (2.3), 5eefb58 (2.2/2.3 integration fix), 87fe23d (2.4), d2c5cb9 (2.1), plus license fix.
 - **W3** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 415. `R CMD check --no-manual`: Status OK (0/0/0). Trial `make spec` (TERRIO_COMMIT=48844b1) on the merged code: 128 entries (125 + 3 groups), in-place set matches §3; output not committed (4.1's deliverable). Commits: 1eacbe5 (3.1), cf6f088 (3.2), a23d624 (3.3), c708d9f (3.4).
+- **W4** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 520. `R CMD check --no-manual`: Status OK. Tarball 132K. End-to-end check (real spec + binary): `terrio_pipeline(warp t_srs=EPSG:4326, translate ot=Float32) |> as_terra()` -> SpatRaster EPSG:4326 FLT4S; rerun OK; mid-chain update-raster refused verbatim. Commits: b22441a (4.1), 9b66d8c (4.3), ac576c8 (4.4), 577777c (4.2).
 
 ## Task reports
 
@@ -125,4 +126,32 @@ Wave status: W1 done · W2 done · W3 done · W4 pending · W5 pending · W6 pen
 - Classification (orchestrator answers): vector `--append/--overwrite` outputs -> `update_when_arg_present` ["append","overwrite"] (layer-level overwrite keeps the file = in-place); `create` -> ["overwrite","update"]; dem `mode` none, `input` read_only repeatable max 2 (DEM + color file), `output` single; non-dataset positionals `none` (crs `crs`/`coords`, dem `mode`, overviews `factors`, pixel-info `xy`, vector-grid `algorithm`); `enhance --config` none; `calc --outfile`, `xyz [OUTPUT]`, `pixel-info -o` create_or_overwrite.
 - Read-only (11): info, mdinfo, mdread, formats, crs, compare, validate-cog, identify, vsi list, lineref get-pos, lineref get-coord.
 - In-place: edit-raster/overviews input, update-raster/update output update_in_place; rename-layer, edit, clean-collar, nearblack input conditional_update (cw=output); vsi delete path, vsi move source destructive_fs; vsi copy/sync destination create_or_overwrite.
+
+## 4.1
+
+- Status: done by the orchestrator (deviation: a build run, no code to write, so no worker). Commit b22441a.
+- `TERRIO_BIN=$PWD/.development/bin/terrio TERRIO_COMMIT=48844b1 make spec` -> `inst/specs/terrio_usage.json`, 128 entries (125 commands + 3 group parents), 1.4 MB. Acceptance command passes (commit 48844b1, rename-layer conditional_update, vsi delete mutates, warp output in output_arguments, count = overrides + 3). No override-name fixes needed.
+- Follow-up (not blocking): warp `input` keeps the parsed combined-positional description ("The input rasters, then the output path"); add `description` overrides for re-split positionals (warp, mosaic, dem, concat, pansharpen, ...) in a later orchestration.
+
+## 4.2
+
+- Status: done, commit 577777c. `devtools::test(filter = "pipeline")`: no binary SKIP 1 / PASS 41; with TERRIO_BIN PASS 43.
+- Files: R/pipeline.R (`.pipe_input_arg` (position-0 input), `.pipe_output_arg` (first positional output/in-place arg), `.new_pipeline`, `.check_chain`, `.terrio_call(command, args)`, exported `terrio_pipeline(...)`, `.plan_pipeline`, `terrio_command_line.terrio_pipeline`, `print.terrio_pipeline`, `terrio_run.terrio_pipeline`); tests/testthat/test-pipeline.R.
+- Shape: `list(steps = <terrio_job list>, piped = <logical>)`, class `terrio_pipeline`. A piped step's position-0 input is unset in its args; wiring only in `.plan_pipeline()`. `terrio_pipeline()` auto-wires step i>1 whose position-0 input is unset.
+- Paths: any step (final included) with an unset primary output gets `tempdir()/terriocli/<sha1 of list(command, args) per step>/stepNN_<cmd>.<ext>`; assigned paths run with `.overwrite = TRUE`; caller-supplied outputs keep caller flags.
+- Run: pre-flight `validate_access_intent()` on every step (piped input dropped; also on dry run); returns the last `terrio_result` with attr `steps`.
+- Orchestrator revisions: digest over stored jobs (not rendered lines); no job objects inside args; auto-wire; renamed helpers (collision with interop.R `.first_input_arg`); final-step default output.
+- Gotchas for 5.1/5.2: generated wrappers call `.terrio_call("<key>", args)`. Mid-chain `mutates_in_place` error is unclassed (verbatim blueprint message); non-final step with no output -> `terriocli_pipeline_error`.
+
+## 4.3
+
+- Status: done, commit 9b66d8c. `devtools::test(filter = "mcp_schema")`: PASS 42. Real spec: 125 MCP and 125 OpenAI schemas; round-trip through `toJSON(auto_unbox = TRUE)`.
+- Files: R/mcp_schema.R (exported `terrio_tool_schema(command, provider)`, `terrio_tool_schemas(provider, commands)`, `write_tool_schemas(path, provider)`; internal `.schema_prop`, `.schema_input`, `.is_group`, ...); tests/testthat/test-mcp_schema.R.
+- Rules: name `terrio_<key with - and space -> _>`; repeatable -> array (minItems when min_count > 0, maxItems when bounded); non-repeatable nargs > 1 -> array with min = max = nargs; `default` coerced only for integer/real; `x-access-mode`, `x-geo-type`; annotations from semantics, openWorldHint TRUE; OpenAI description suffixes. Group parent -> error "is a command group, not a tool". Unnamed list in spec order.
+
+## 4.4
+
+- Status: done, commit ac576c8. `devtools::test(filter = "interop")`: no binary SKIP 1 / PASS 19; with TERRIO_BIN PASS 20.
+- Files: R/interop.R (generics `as_terra()`, `as_sf()` with default / terrio_job / terrio_result / character methods; internal `.first_input_arg`, `.first_output_arg`, `.set_default_output`, `.kind_of`, `.result_path`, `.require_pkg`); tests/testthat/test-interop.R.
+- Rules: jobs dispatch on output geo_type, results/paths on extension (raster tif/tiff/vrt/nc/img/asc; vector gpkg/shp/fgb/geojson/json/parquet; case-insensitive). Job without output -> `.default_output_path()` in a fresh `tempfile("terrio_")` dir. Dry-run or no-output results error. `default` method runs `terrio_run()` and errors (no recursion) if no `terrio_result` (works for pipelines, verified).
 
