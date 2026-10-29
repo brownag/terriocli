@@ -8,13 +8,15 @@
 
 Hi @giswqs, thanks for terrio. A single binary with no native libraries in the default build helps a lot with reproducible research and teaching.
 
-I wrote `gdalcli`, an R package that wraps GDAL's unified CLI. I'm now writing R bindings for terrio (`terriocli`/`rterrio`) for `terra`, `sf` and `wk` users. To generate R functions and argument checks, I need a machine-readable description of every command. `terrio mcp` already builds its tool list by walking `Cli::command()` in `crates/terrio-cli/src/mcp.rs`. I'd like to expose the same walk on the CLI.
+terrio has no machine-readable description of its commands. `--help` is written for people. The MCP tool list gives each command its help text and an `args: string[]` schema, with nothing about each argument. Anything built on top of the CLI has to scrape help text: wrappers in other languages, generated docs, argument checks, test harnesses, agents that need more than prose. Scraped help text breaks whenever its wording changes.
+
+I'd like terrio to publish that description itself, with a version, so consumers can rely on it.
 
 #### Proposal
 
 1. **`terrio [cmd …] --json-usage`** prints a JSON description of the command: its name, path, description and subcommands. For each argument it gives the name, flag, type, default, choices, whether it is required, and how many values it takes.
    - At the root it prints the whole catalog: 76 top-level commands and 124 leaf commands, counting the `vsi`, `lineref` and `filter` subcommands. Like the MCP tool list, it leaves out `mcp` and `help`.
-   - It reuses `commands()` from `mcp.rs`, so the catalog and the MCP tool list stay in step.
+   - It is generated from the clap definitions. It shares `commands()` with `mcp.rs`, so the catalog and the MCP tool list stay in step.
    - An argument's `type` is a coarse kind: `string`, `integer`, `number`, `boolean`, `path` or `unknown`. Clap doesn't name a value parser's Rust type, and many arguments are strings that the command checks itself.
    - It works without positional arguments, e.g. `terrio vsi sync --json-usage`. A small argv pre-scan runs before `Cli::try_parse_from`, like the `calc` rewrite does. A clap `exclusive` flag alone can't handle the root or group commands.
    - It opens no dataset and does no I/O.
@@ -22,7 +24,7 @@ I wrote `gdalcli`, an R package that wraps GDAL's unified CLI. I'm now writing R
 
    The layout follows GDAL's `--json-usage` (`GDALAlgorithm::GetUsageAsJSON`). I'd credit that in `docs/acknowledgements.md`; no GDAL code is copied.
 
-   It doesn't aim to match GDAL exactly. GDAL's usage JSON has no version, changed between 3.11 and 3.13, and can't say whether an argument is opened for update. Tools that want GDAL's layout can convert terrio's output, and I'd do that in `terriocli`.
+   It doesn't aim to match GDAL exactly. GDAL's usage JSON has no version, changed between 3.11 and 3.13, and can't say whether an argument is opened for update. Tools that want GDAL's layout can convert terrio's output.
 3. **Follow-up PR: per-command effects.** A table covering every command would replace the `READ_ONLY` list in `mcp.rs`. For each command it records:
    - whether it only reads, creates output, updates in place or deletes. Where that depends on a flag (`--output`, `--update`, `--append`, `--overwrite`) or on the output being the input, the table gives the rule;
    - whether it is idempotent.
