@@ -1,0 +1,101 @@
+{
+  "warp": {
+    "steps": [
+      {
+        "gdal_step": "reproject",
+        "pipeline": "raster",
+        "always": true,
+        "args": {
+          "s_srs": "--src-crs",
+          "t_srs": "--dst-crs",
+          "te": "--bbox",
+          "te_srs": "--bbox-crs",
+          "et": "--error-threshold",
+          "srcnodata": "--src-nodata",
+          "dstnodata": "--dst-nodata",
+          "tap": "--target-aligned-pixels",
+          "wo": "--wo",
+          "to": "--to"
+        }
+      }
+    ]
+  },
+  "translate": {
+    "steps": [
+      {"gdal_step": "select", "pipeline": "raster", "args": {"band": "-b"}},
+      {"gdal_step": "set-type", "pipeline": "raster", "args": {"ot": "--ot"}}
+    ]
+  },
+  "unscale": {
+    "steps": [
+      {"gdal_step": "unscale", "pipeline": "raster", "always": true, "args": {"ot": "--ot"}}
+    ]
+  },
+  "reclassify": {
+    "steps": [
+      {"gdal_step": "reclassify", "pipeline": "raster", "always": true,
+       "args": {"mapping": "--mapping", "ot": "--ot"}}
+    ]
+  },
+  "buffer": {
+    "steps": [
+      {"gdal_step": "geom buffer", "pipeline": "vector", "always": true,
+       "args": {"distance": "--distance"}}
+    ]
+  },
+  "make-valid": {
+    "steps": [
+      {"gdal_step": "geom make-valid", "pipeline": "vector", "always": true, "args": {}}
+    ]
+  },
+  "singlepart": {
+    "steps": [
+      {"gdal_step": "geom explode-collections", "pipeline": "vector", "always": true, "args": {}}
+    ]
+  },
+  "sql": {
+    "steps": [
+      {"gdal_step": "sql", "pipeline": "vector", "always": true,
+       "args": {"query": "@positional"}}
+    ]
+  },
+  "dem": {
+    "modes": {
+      "hillshade": {
+        "steps": [
+          {"gdal_step": "hillshade", "pipeline": "raster", "always": true,
+           "args": {"band": "-b", "z_factor": "-z", "az": "--azimuth", "alt": "--altitude",
+                    "alg": "--gradient-alg", "xscale": "--xscale", "yscale": "--yscale"}}
+        ]
+      },
+      "slope": {
+        "steps": [
+          {"gdal_step": "slope", "pipeline": "raster", "always": true,
+           "args": {"band": "-b", "alg": "--gradient-alg", "xscale": "--xscale", "yscale": "--yscale"}}
+        ]
+      },
+      "aspect": {
+        "steps": [
+          {"gdal_step": "aspect", "pipeline": "raster", "always": true,
+           "args": {"band": "-b", "alg": "--gradient-alg", "zero_for_flat": "--zero-for-flat"}}
+        ]
+      },
+      "roughness": {
+        "steps": [
+          {"gdal_step": "roughness", "pipeline": "raster", "always": true, "args": {"band": "-b"}}
+        ]
+      },
+      "tpi": {
+        "steps": [
+          {"gdal_step": "tpi", "pipeline": "raster", "always": true, "args": {"band": "-b"}}
+        ]
+      },
+      "tri": {
+        "steps": [
+          {"gdal_step": "tri", "pipeline": "raster", "always": true,
+           "args": {"band": "-b", "alg": "--algorithm"}}
+        ]
+      }
+    }
+  }
+}
