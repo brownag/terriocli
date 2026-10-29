@@ -1,0 +1,38 @@
+Package: terriocli
+Type: Package
+Title: R Interface and Agent-Safe Pipeline Engine for 'terrio'
+Version: 0.0.0.9000
+Authors@R:
+    person("Andrew", "Brown", role = c("aut", "cre"),
+           email = "brown.andrewg@gmail.com",
+           comment = c(ORCID = "0000-0002-4565-533X"))
+Maintainer: Andrew Brown <brown.andrewg@gmail.com>
+Description: Provides an R interface to the 'terrio' command-line tool for
+    terrain and raster/vector processing. Builds a command specification from
+    'terrio' help output, runs commands with process isolation, and composes
+    lazy pipelines that can be exported for agents and for other geospatial
+    tools. Generated wrapper documentation derives from 'terrio' help text
+    (see COPYRIGHTS file for details).
+License: MIT + file LICENSE + file COPYRIGHTS
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1)
+Imports:
+    processx (>= 3.8.0),
+    jsonlite,
+    digest,
+    tools,
+    utils
+Suggests:
+    testthat (>= 3.0.0),
+    withr,
+    terra,
+    sf,
+    reticulate,
+    devtools
+SystemRequirements: terrio (static binary; see terrio_install())
+URL: https://github.com/brownag/terriocli
+BugReports: https://github.com/brownag/terriocli/issues
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

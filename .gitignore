@@ -1,0 +1,5 @@
+.development/
+.claude/
+.Rproj.user
+*.tar.gz
+terriocli.Rcheck/

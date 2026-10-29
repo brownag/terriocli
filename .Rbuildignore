@@ -1,0 +1,10 @@
+^planning$
+^build$
+^docs$
+^\.development$
+^\.claude$
+^Makefile$
+^AGENTS\.md$
+^README\.Rmd$
+^terriocli_.*\.tar\.gz$
+^terriocli\.Rcheck$

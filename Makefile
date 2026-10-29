@@ -1,0 +1,49 @@
+.PHONY: help spec regen docs test check clean
+
+# Variables
+R := Rscript
+
+# Default target
+help:
+	@echo "terriocli Development Makefile"
+	@echo "=============================="
+	@echo ""
+	@echo "Usage: make [target]"
+	@echo ""
+	@echo "  spec               Build inst/specs/terrio_usage.json from terrio help"
+	@echo "  regen              Regenerate R/terrio_*.R wrappers from the spec"
+	@echo "  docs               Build roxygen2 documentation (NAMESPACE, man/)"
+	@echo "  test               Run unit tests via testthat"
+	@echo "  check              Build tarball and run R CMD check"
+	@echo "  clean              Remove build artifacts"
+	@echo ""
+
+spec:
+	@echo "Building terrio usage spec..."
+	@$(R) build/build_specs.R
+	@echo "[OK] Spec built"
+
+regen:
+	@echo "Regenerating terrio wrappers..."
+	@$(R) build/generate_wrappers.R
+	@echo "[OK] Regeneration complete"
+
+docs:
+	@echo "Building roxygen2 documentation..."
+	@$(R) --quiet --slave -e "devtools::document()"
+	@echo "[OK] Documentation built"
+
+test:
+	@echo "Running unit tests..."
+	@$(R) --quiet --slave -e "devtools::test()"
+	@echo "[OK] Tests complete"
+
+check:
+	@echo "Running R CMD check..."
+	@R CMD build . && R CMD check --no-manual terriocli_*.tar.gz
+	@echo "[OK] Check complete"
+
+clean:
+	@echo "Cleaning build artifacts..."
+	@rm -rf terriocli.Rcheck terriocli_*.tar.gz .Rhistory .Rdata
+	@echo "[OK] Cleaned"
