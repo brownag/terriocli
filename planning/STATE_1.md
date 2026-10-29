@@ -17,9 +17,9 @@ Work branch: `feat/terriocli-core` (created in P1).
 
 | Task | Title | Wave | Depends on | Status |
 | --- | --- | --- | --- | --- |
-| 1.1 | Package scaffold | 1 | P1-P3 | pending |
+| 1.1 | Package scaffold | 1 | P1-P3 | done (39f1d23) |
 | 1.2 | Upstream proposal draft | 1 | P1 | dropped (D-15, opengeos/terrio#386) |
-| 1.3 | Spec contract doc + test fixtures | 1 | P1 | pending |
+| 1.3 | Spec contract doc + test fixtures | 1 | P1 | done (4001533) |
 | 2.1 | clap help parser | 2 | 1.1, 1.3 | pending |
 | 2.2 | Binary locate + version check | 2 | 1.1 | pending |
 | 2.3 | Registry, terrio_job, CLI rendering | 2 | 1.1, 1.3 | pending |
@@ -37,12 +37,31 @@ Work branch: `feat/terriocli-core` (created in P1).
 | 6.1 | End-to-end integration tests | 6 | 5.1, 5.2 | pending |
 | 6.2 | README, NEWS, package doc | 6 | 5.1, 5.2 | pending |
 
-Wave status: W1 pending · W2 pending · W3 pending · W4 pending · W5 pending · W6 pending
+Wave status: W1 done · W2 pending · W3 pending · W4 pending · W5 pending · W6 pending
 
 ## Wave-end verification log
 
 <!-- per wave: full test counts, R CMD check result (errors/warnings/notes), commit SHAs -->
 
+- **W1** (2026-10-29): `TERRIO_BIN=$PWD/.development/bin/terrio Rscript -e 'devtools::test()'` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 4. `R CMD build .` OK (R CMD check starts at W2). Commits: b920306 (plan re-pin), 39f1d23 (1.1), 4001533 (1.3). 1.2 dropped (D-15).
+
 ## Task reports
 
 <!-- Workers append `## <id>` sections here (<= 15 lines each). -->
+
+## 1.1
+
+- Status: done, commit 39f1d23. Targeted test `devtools::test(filter = "scaffold")`: FAIL 0 / SKIP 0 / PASS 4 (re-run by orchestrator). `R CMD build .` OK; tarball excludes planning/docs/build/.claude/.development.
+- Files: DESCRIPTION, LICENSE, LICENSE.md, COPYRIGHTS, .gitignore, .Rbuildignore, Makefile, AGENTS.md (45 lines), R/terriocli-package.R, tests/testthat.R, tests/testthat/{helper-terrio.R,test-scaffold.R}, inst/extdata/{sample_clay_content.tif,sample_mapunit_polygons.gpkg} (identical to gdalcli). Orchestrator ran `devtools::document()` -> NAMESPACE, man/terriocli-package.Rd.
+- Deviations: `.claude/` in .gitignore and `^\.claude$` in .Rbuildignore (agent worktrees live there; approved).
+- Gotchas: `skip_if_no_terrio()` lives in tests/testthat/helper-terrio.R and checks only `TERRIO_BIN`. Expect "Imports not imported from" NOTEs until core files use processx/jsonlite/digest. `make spec`/`make regen` fail until build/ scripts land (W3/W5).
+- Worktrees: gitignored `planning/ref2/` and `.development/` are absent in worker worktrees; prompts must give absolute paths into the main checkout.
+
+## 1.3
+
+- Status: done, commit 4001533. Acceptance re-run by orchestrator: `source(helper-specs.R)` + stopifnot OK (7 commands, rename-layer idempotent FALSE); `cmp` loop vs `planning/ref2/help-48844b1/` prints nothing.
+- Files: docs/spec-format.md (127 lines, pin 48844b1); tests/testthat/helper-specs.R (`.fx_arg()`, `.fx_command()` buckets args by access_mode, `fixture_spec()`, `fixture_help()`); tests/testthat/fixtures/help/{warp,update-raster,rename-layer,edit-raster,info,dem,vsi-delete,convert,translate,_root}.txt.
+- Decisions (orchestrator answers): families `info`=meta, `convert`=manage; `convert` semantics idempotent F, mutates_in_place F (mutation only via `update_when_arg_present`, resolved by guardrails), streamable T; `warp` streamable T; multi-token metavars space-joined ("XRES YRES"); subcommand `name` is the leaf ("delete"), key "vsi delete", `full_path` "terrio vsi delete".
+- Gotchas: fixtures are post-override subsets (spec-named args + required positionals), not every help flag. Dataset args have `type: "dataset"`. `fixture_help()` returns lines (`readLines`), not one string. NULL fields are kept as list elements (as `read_json(simplifyVector = FALSE)` gives for JSON null).
+- Deviations: none.
+
