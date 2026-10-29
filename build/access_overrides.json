@@ -1,0 +1,3915 @@
+{
+  "as-features": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "blend": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "overlay",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "buffer": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "calc": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "input": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      },
+      "outfile": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "type": "dataset",
+        "update_when_arg_present": []
+      }
+    },
+    "_comment": "[OUTPUT] and --outfile both name the output (create_or_overwrite); --input is the read source."
+  },
+  "catalog": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "index",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "centroid": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "clean": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "clean-collar": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "conditional_update",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "create_when_arg_present": "output"
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "Without OUTPUT, --update edits INPUT in place (a local GeoTIFF). With OUTPUT, INPUT is only read."
+  },
+  "combine": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "compare": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "reference",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "concat": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "Variadic <INPUT... OUTPUT>: the inputs, then the output as the last positional."
+  },
+  "concave-hull": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "contour": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "convert": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "convex-hull": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "create": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite",
+          "update"
+        ]
+      }
+    ],
+    "args": {
+      "schema": {
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "type": "dataset"
+      },
+      "like": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    },
+    "_comment": "--update adds layers to an existing GeoPackage; --overwrite replaces layers. Both are updates under the literal rule."
+  },
+  "create-raster": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "like": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "crs": {
+    "family": "crs",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "crs",
+        "access_mode": "none",
+        "geo_type": "crs",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "coords",
+        "access_mode": "none",
+        "geo_type": "string",
+        "required": false,
+        "repeatable": true,
+        "min_count": 0,
+        "max_count": 2147483647
+      }
+    ]
+  },
+  "dem": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "mode",
+        "access_mode": "none",
+        "geo_type": "string",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "Variadic slot: for color-relief the color file comes after the DEM and before the output. input repeats (DEM plus color file, max 2); output is the last positional."
+  },
+  "dissolve": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "conditional_update",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "create_when_arg_present": "output"
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "Without OUTPUT, a GeoPackage INPUT is changed in place. Idempotent per spec."
+  },
+  "edit-raster": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "update_in_place",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "enhance": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "config": {
+        "access_mode": "none",
+        "geo_type": "path",
+        "type": "dataset"
+      }
+    },
+    "_comment": "--config is read normally, but --equalize writes without an output, so it is access none."
+  },
+  "export-schema": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ],
+    "args": {
+      "output": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "type": "dataset",
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    },
+    "_comment": "Writes to stdout unless -o/--output is set. --overwrite is an update under the literal rule."
+  },
+  "fill-nodata": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "mask": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "filter approximatecoplanar": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter assign": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter chipper": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter cluster": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter colorization": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "raster": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "filter covariancefeatures": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter crop": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter csf": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter dbscan": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter decimation": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter dem": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "raster": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "filter eigenvalues": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter elm": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter estimaterank": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter expression": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter hag_delaunay": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter hag_nn": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter head": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter hexbin": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "density": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "type": "dataset",
+        "update_when_arg_present": []
+      }
+    },
+    "_comment": "--density is a second output (create_or_overwrite)."
+  },
+  "filter iqr": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter locate": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter lof": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter mad": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter merge": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter miniball": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter nndistance": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter normal": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter outlier": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter overlay": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "datasource": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "filter pmf": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter radialdensity": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter range": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter reciprocity": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter sample": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter skewnessbalancing": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter smrf": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter sort": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter splitter": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter tail": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter voxelcenternearestneighbor": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter voxeldownsize": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "filter zsmooth": {
+    "family": "pointcloud",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "pointcloud_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "footprint": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ],
+    "args": {
+      "mask": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "formats": {
+    "family": "meta",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": []
+  },
+  "grid": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "gti-create": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ],
+    "args": {
+      "mask": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    },
+    "_comment": "Variadic <INPUT... OUTPUT>...: the inputs, then the output (index vector file)."
+  },
+  "identify": {
+    "family": "meta",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "inputs",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      }
+    ]
+  },
+  "info": {
+    "family": "meta",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "is-valid": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "lineref create": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "lines": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      },
+      "points": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "lineref get-coord": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [],
+    "args": {
+      "parts": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "lineref get-pos": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [],
+    "args": {
+      "parts": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "lineref get-subline": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "parts": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "make-point": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "make-valid": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "mdconvert": {
+    "family": "multidim",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "mdinfo": {
+    "family": "multidim",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "mdread": {
+    "family": "multidim",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "mosaic": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "nearblack": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "conditional_update",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "create_when_arg_present": "output"
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "Without OUTPUT, --update edits INPUT in place (a local GeoTIFF). With OUTPUT, INPUT is only read."
+  },
+  "neighbors": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "nodata-to-alpha": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "overlay": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "overlay",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "overviews": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "update_in_place",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "factors",
+        "access_mode": "none",
+        "geo_type": "string",
+        "required": false,
+        "repeatable": true,
+        "min_count": 0,
+        "max_count": 2147483647
+      }
+    ],
+    "args": {
+      "like": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "pansharpen": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "pan",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "spectral",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "PATHS x3: pan input, spectral inputs (PATH,band=N), then the output."
+  },
+  "partition": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "pixel-info": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "xy",
+        "access_mode": "none",
+        "geo_type": "string",
+        "required": false,
+        "repeatable": true,
+        "min_count": 0,
+        "max_count": 2147483647
+      }
+    ],
+    "args": {
+      "position_dataset": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      },
+      "output": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "type": "dataset",
+        "update_when_arg_present": []
+      }
+    },
+    "_comment": "-o/--output writes points, so this command is not read_only."
+  },
+  "polygonize": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ],
+    "args": {
+      "mask": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "proximity": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "raster-index": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ],
+    "args": {
+      "mask": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    },
+    "_comment": "Variadic <INPUT... OUTPUT>...: the inputs, then the output (index vector file)."
+  },
+  "rasterize": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "like": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "reclassify": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "rename-layer": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "conditional_update",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "create_when_arg_present": "output"
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "Without OUTPUT, a GeoPackage INPUT is changed in place."
+  },
+  "sample": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ],
+    "args": {
+      "raster": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "segmentize": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "set-field-type": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "set-geom-type": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "sieve": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "mask": {
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "type": "dataset"
+      }
+    }
+  },
+  "simplify": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "singlepart": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "sort": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "sql": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "swap-xy": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "translate": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "unscale": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "update": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "update_in_place",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ],
+    "_comment": "Default mode merge appends unmatched features, so repeated runs duplicate. update-only is idempotent."
+  },
+  "update-raster": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "update_in_place",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "validate-cog": {
+    "family": "meta",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "vector-grid": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "algorithm",
+        "access_mode": "none",
+        "geo_type": "string",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "vector-index": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "Variadic <INPUT... OUTPUT>...: the inputs, then the output (index vector file)."
+  },
+  "vertices": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "viewshed": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "vsi copy": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "source",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "destination",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "vsi delete": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "path",
+        "access_mode": "destructive_fs",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "vsi list": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "path",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "vsi move": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "source",
+        "access_mode": "destructive_fs",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "destination",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "The source is deleted only after a full copy."
+  },
+  "vsi sync": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "source",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "destination",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "Target files are created or replaced; nothing is deleted."
+  },
+  "warp": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "args": {
+      "cutline": {
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    },
+    "_comment": "Several inputs. Streamable per the 1.3 decision (warp streamable T)."
+  },
+  "xyz": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "[OUTPUT] omitted writes to stdout. Output is text, not a dataset."
+  },
+  "zonal-stats": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  }
+}
