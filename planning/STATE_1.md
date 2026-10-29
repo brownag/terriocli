@@ -34,10 +34,10 @@ Work branch: `feat/terriocli-core` (created in P1).
 | 4.4 | terra/sf file handoff | 4 | 3.1 | done (ac576c8) |
 | 5.1 | Wrapper generator + generated wrappers | 5 | 4.1, 4.2 | done (080b295) |
 | 5.2 | .gdalg.json export + step map | 5 | 4.2 | done (423c6ea) |
-| 6.1 | End-to-end integration tests | 6 | 5.1, 5.2 | pending |
-| 6.2 | README, NEWS, package doc | 6 | 5.1, 5.2 | pending |
+| 6.1 | End-to-end integration tests | 6 | 5.1, 5.2 | done (a82cc59) |
+| 6.2 | README, NEWS, package doc | 6 | 5.1, 5.2 | done (30e4ce6) |
 
-Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 pending
+Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 done
 
 ## Wave-end verification log
 
@@ -48,6 +48,7 @@ Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 pending
 - **W3** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 415. `R CMD check --no-manual`: Status OK (0/0/0). Trial `make spec` (TERRIO_COMMIT=48844b1) on the merged code: 128 entries (125 + 3 groups), in-place set matches §3; output not committed (4.1's deliverable). Commits: 1eacbe5 (3.1), cf6f088 (3.2), a23d624 (3.3), c708d9f (3.4).
 - **W4** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 520. `R CMD check --no-manual`: Status OK. Tarball 132K. End-to-end check (real spec + binary): `terrio_pipeline(warp t_srs=EPSG:4326, translate ot=Float32) |> as_terra()` -> SpatRaster EPSG:4326 FLT4S; rerun OK; mid-chain update-raster refused verbatim. Commits: b22441a (4.1), 9b66d8c (4.3), ac576c8 (4.4), 577777c (4.2).
 - **W5** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 598. `R CMD check --no-manual`: Status OK (first 5.1 check had 4 WARNINGs + 1 NOTE: non-ASCII literals in R/generate.R and double-escaped `%` -> fixed by worker on FAILED VERIFICATION). `make regen` in the main checkout reproduces the 125 wrappers byte-identically. End-to-end via wrappers: `terrio_warp(src, t_srs=) |> terrio_translate(ot=)` -> pipeline; `as_gdalg_json(terrio_warp(...))` -> `gdal raster pipeline read <src> ! reproject --dst-crs EPSG:4326`; `terrio_rename_layer(gpkg, input_layer=, output_layer=)` refused (`terriocli_in_place_error`), then runs with `.allow_update`/`.backup` and returns the backup path. Commits: 55e1564 (orchestrator fix: `.pipe_input_arg()`/`.first_input_arg()` pick the lowest-position DATASET positional, so dem `mode` is never wired; found by the 5.2 worker), 423c6ea (5.2), 080b295 (5.1).
+- **W6 / final** (2026-10-29): `devtools::test()` with TERRIO_BIN -> FAIL 0 / WARN 0 / SKIP 0 / PASS 625; without TERRIO_BIN -> SKIP 11 / PASS 595 (binary-gated tests skip cleanly). `R CMD check --no-manual`: Status OK. Tarball ships README.md, NEWS.md, inst/COPYRIGHTS; excludes planning/, .claude/, .development/, README.Rmd/html. Commits: d8086f1 (.Rbuildignore README.html), a82cc59 (6.1), 30e4ce6 (6.2). Orchestration 1 complete.
 
 ## Task reports
 
@@ -171,4 +172,22 @@ Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 pending
 - Map shape: `{"<key>": {"steps": [{"gdal_step", "pipeline", "always"?, "args": {"<terrio arg>": "<gdal flag>" | "@positional"}}]}}`, plus `{"modes": {...}}` for dem. Mapped: warp -> reproject (s_srs, t_srs, te, te_srs, et, src/dstnodata, tap, wo, to); translate -> select (band) / set-type (ot); unscale; reclassify; buffer -> `geom buffer`; make-valid -> `geom make-valid`; singlepart -> `geom explode-collections`; sql (query positional); dem hillshade/slope/aspect/roughness/tpi/tri (flag-to-flag; alg -> --gradient-alg/--algorithm).
 - Unmapped on purpose (classed `terriocli_gdalg_error`): calc, sieve, fill-nodata, nodata-to-alpha, dem color-relief (no GDAL 3.11 step); output-side options (format, compress, co, ...); value-transform args (warp tr/ts/resampling (`near` vs `nearest`), translate outsize/projwin/scale/srcwin, dem compute_edges/variants, convert select). Multi-value args are comma-joined.
 - Gotchas: a step with no mapped args supplied and no `always` emits nothing (e.g. bare translate -> "No GDAL steps were emitted" when alone). Mixed raster/vector pipelines error.
+
+## 6.1
+
+- Status: done, commit a82cc59. `TERRIO_BIN=$PWD/.development/bin/terrio Rscript -e 'devtools::test(filter = "integration")'`: 8 tests, PASS 27, SKIP 0 (re-run by orchestrator in the main checkout; `inst/extdata` unmodified).
+- Cases (generated wrappers + real spec + pinned binary, sample copies in `withr::local_tempdir()`): `terrio_info(json = TRUE)`; `terrio_warp |> terrio_translate` to a final file; rename-layer refused (`terriocli_in_place_error`) -> runs with `.allow_update`/`.backup` -> layer renamed (sf::st_layers) -> identical rerun fails `terriocli_run_error` (non-idempotent); edit-raster nodata gated + backup; convert overwrite refusal then `.overwrite = TRUE`; `terrio_tool_schema("update-raster")` annotations; pipeline `.gdalg.json` accepted by `gdal raster info`; `terrio_check_version()` silent.
+
+## 6.2
+
+- Status: done, commit 30e4ce6. Files: README.Rmd, README.md (rendered under `load_all()`; no local paths; pin read inline from `.terrio_spec_meta()`; issue #386 linked), NEWS.md, R/terriocli-package.R (`@section Options:`).
+- Orchestrator revision: the README says a wrapper `overwrite`/`append` argument is terrio's layer-level flag; on an existing output it is an in-place update needing `.allow_update = TRUE` (`.overwrite` is not enough). Worker first wrote the opposite after checking the flag args instead of the output arg's `update_when_arg_present` (36 output args carry it); verified in code before correcting.
+- Orchestrator: added `^README\.html$` to .Rbuildignore (d8086f1).
+
+## Follow-ups (next orchestration)
+
+- Description overrides for re-split positionals (warp/mosaic `input` keeps "The input rasters, then the output path"; also dem, concat, pansharpen, ...).
+- Re-pin when terrio v0.6.0 ships or opengeos/terrio#386 lands (swap help-parse for `--json-usage`; D-02, D-15).
+- `.gdalg.json`: value-transform mappings (warp tr/ts/resampling `near`->`nearest`, translate outsize/projwin/scale, dem compute_edges/variants), `.gdalg.json` import (out of scope here).
+- Optional: run adr-distillation (access-mode contract, overwrite refusal, help-parse stopgap, fail-closed positionals) into docs/decisions/.
 
