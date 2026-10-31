@@ -1,6 +1,6 @@
 # Draft: upstream issue for opengeos/terrio
 
-> Status: draft, not filed. Basis: `/home/andrew/AI/research/Terrio json-usage and TerrioMeta Feasibility.md` (sections D, F, G, H). Counts and code references checked against terrio `main` at 48844b1 (after #375 added `identify`). Open PRs #378, #382, #383 and #384 add more commands, so the counts will grow. Re-check them if `main` has moved before filing.
+> Status: draft, not filed. Basis: `/home/andrew/AI/research/Terrio json-usage and TerrioMeta Feasibility.md` (sections D, F, G, H). PR 1 is already written on terrio branch `feat/cli-json-usage` (seven commits on `origin/main`, not pushed; the checks below have not been run on it yet). Counts are from that branch on 2026-10-31: 92 top-level and 144 leaf commands (they were 77 and 125 at 48844b1). Re-check them if `origin/main` has moved before filing.
 
 ---
 
@@ -15,7 +15,7 @@ I'd like terrio to publish that description itself, with a version, so consumers
 #### Proposal
 
 1. **`terrio [cmd …] --json-usage`** prints a JSON description of the command: its name, path, description and subcommands. For each argument it gives the name, flag, type, default, choices, whether it is required, and how many values it takes.
-   - At the root it prints the whole catalog: 77 top-level commands and 125 leaf commands today, counting the `vsi`, `lineref` and `filter` subcommands. Like the MCP tool list, it leaves out `mcp` and `help`.
+   - At the root it prints the whole catalog: 92 top-level commands and 144 leaf commands today, counting the subcommands of `vsi` (including `vsi sozip`), `lineref` and `filter`. Like the MCP tool list, it leaves out `mcp` and `help`.
    - It is generated from the clap definitions. It shares `commands()` with `mcp.rs`, so the catalog and the MCP tool list stay in step.
    - An argument's `type` is `string`, `integer`, `number`, `boolean`, `path` or `unknown`. The first four come from the value parser's `type_id()`. `path` needs a small side table, because positionals are all `String`. Anything else is `unknown`.
    - It works without positional arguments, e.g. `terrio vsi sync --json-usage`. A small argv pre-scan runs in the same step as `cmd::calc::rewrite_args`, before `Cli::try_parse_from`, rather than as a second special case. A clap `exclusive` flag alone can't handle the root or group commands.
@@ -53,7 +53,7 @@ The catalog would be the one machine-readable source. These could later be built
 #### Not proposed
 
 - No change to the MCP tool contract (`args: string[]`, set in PR #110).
-- No new crate or dependency in PR 1. Tests check leaf coverage and required keys with `serde_json`. I expect about 200–400 lines in `crates/terrio-cli`.
+- No new crate or dependency in PR 1. Tests check leaf coverage and required keys with `serde_json`. The branch adds about 930 lines across 12 files, most of them Rust and tests.
 - No pipeline metadata until a `terrio pipeline` command exists.
 
 #### Open questions
@@ -62,9 +62,9 @@ The catalog would be the one machine-readable source. These could later be built
 - Is `--json-usage` a good name, or would you prefer something like `terrio usage --json`? Do you have a preference for the schema name?
 - Would any of the complements above be welcome, and as follow-ups or separate issues?
 
-If this sounds reasonable, I'll open PR 1 with:
+If this sounds reasonable, PR 1 contains:
 
 - `--json-usage` and the schema file;
 - tests that every leaf command is described with the required keys, and a `python/tests/test_cli.py` case for `terrio --json-usage` through the Python package;
 - a `docs/cli.md` section and a `ROADMAP.md` entry;
-- the checks in `docs/contributing.md` passing: `cargo fmt --all -- --check`, workspace Clippy with `-D warnings`, `cargo test --workspace`, the wasm32 build, `cargo doc` with `-D warnings`, the Rust 1.90 check and `pre-commit run --all-files`.
+- the checks in `docs/contributing.md` (to run before filing): `cargo fmt --all -- --check`, workspace Clippy with `-D warnings`, `cargo test --workspace`, the wasm32 build, `cargo doc` with `-D warnings`, the Rust 1.90 check and `pre-commit run --all-files`.

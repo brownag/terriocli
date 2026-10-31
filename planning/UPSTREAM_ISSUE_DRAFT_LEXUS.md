@@ -1,6 +1,6 @@
 # Draft: upstream issue for opengeos/terrio (plain-language version)
 
-> Status: draft, not filed. Plain-language rewrite of `UPSTREAM_ISSUE_DRAFT.md`, same content. Basis: `/home/andrew/AI/research/Terrio json-usage and TerrioMeta Feasibility.md` (sections D, F, G, H). Checked against terrio `main` at 48844b1. Open PRs #378, #382, #383 and #384 add commands, so re-count before filing.
+> Status: draft, not filed. Plain-language rewrite of `UPSTREAM_ISSUE_DRAFT.md`, same content. Basis: `/home/andrew/AI/research/Terrio json-usage and TerrioMeta Feasibility.md` (sections D, F, G, H). PR 1 is already written on terrio branch `feat/cli-json-usage` (seven commits on `origin/main`, not pushed). Counts checked on that branch on 2026-10-31 (92 top-level, 144 leaf commands). Re-count before filing.
 
 ---
 
@@ -16,7 +16,7 @@ Today the only description is `--help`, which is written for people. The MCP too
 
 **1. `terrio [cmd …] --json-usage`** prints the command's name, path, description and subcommands. For each argument it prints the name, flag, type, default, choices, whether it's required, and how many values it takes.
 
-- At the root it prints every command: 77 top-level and 125 leaf commands today, counting the `vsi`, `lineref` and `filter` subcommands. It skips `mcp` and `help`, as the MCP tool list does.
+- At the root it prints every command: 92 top-level and 144 leaf commands today, counting the subcommands of `vsi` (including `vsi sozip`), `lineref` and `filter`. It skips `mcp` and `help`, as the MCP tool list does.
 - It reads the clap definitions through the same `commands()` that `mcp.rs` uses, so the two lists can't drift apart.
 - An argument's `type` is `string`, `integer`, `number`, `boolean`, `path` or `unknown`. The value parser's `type_id()` gives the first four. Positionals are all `String`, so `path` needs a small side table.
 - It works without positional arguments: `terrio vsi sync --json-usage`. A clap `exclusive` flag can't cover the root or group commands, so an argv pre-scan runs next to `cmd::calc::rewrite_args`, before `Cli::try_parse_from`.
@@ -54,7 +54,7 @@ The catalog would be the one machine-readable source. Each of these could be bui
 #### Not proposed
 
 - No change to the MCP tool contract (`args: string[]`, PR #110).
-- No new crate or dependency in PR 1. Tests check leaf coverage and required keys with `serde_json`. I expect 200–400 lines in `crates/terrio-cli`.
+- No new crate or dependency in PR 1. Tests check leaf coverage and required keys with `serde_json`. The branch adds about 930 lines across 12 files, most of them Rust and tests.
 - No pipeline metadata until a `terrio pipeline` command exists.
 
 #### Questions
@@ -63,7 +63,7 @@ The catalog would be the one machine-readable source. Each of these could be bui
 - Is `--json-usage` a good name, or would you prefer `terrio usage --json`? Any preference for the schema name?
 - Do you want any of the items under "Things it could feed later", as follow-ups or separate issues?
 
-If this works for you, PR 1 will include:
+If this works for you, PR 1 includes:
 
 - `--json-usage` and the schema file;
 - tests that every leaf command has the required keys, plus a `python/tests/test_cli.py` case through the Python package;
