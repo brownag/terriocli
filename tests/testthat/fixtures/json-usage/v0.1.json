@@ -1,0 +1,1320 @@
+{
+  "schema_version": "0.1",
+  "unstable": true,
+  "program": "terrio",
+  "version": "0.6.0",
+  "command": {
+    "name": "terrio",
+    "path": [
+      "terrio"
+    ],
+    "description": "Command-line interface for terrio: GDAL-style info, convert, translate and warp in pure Rust",
+    "aliases": [],
+    "arguments": [
+      {
+        "name": "json_usage",
+        "short": null,
+        "long": "json-usage",
+        "short_aliases": [],
+        "long_aliases": [],
+        "position": null,
+        "description": "Print the versioned command catalog as JSON, without opening datasets",
+        "type": "boolean",
+        "default": [
+          "false"
+        ],
+        "choices": [],
+        "required": false,
+        "num_args": {
+          "min": 0,
+          "max": 0
+        },
+        "action": "set_true",
+        "global": true,
+        "value_names": [
+          "json_usage"
+        ],
+        "value_delimiter": null,
+        "allow_hyphen_values": false
+      },
+      {
+        "name": "help",
+        "short": "h",
+        "long": "help",
+        "short_aliases": [],
+        "long_aliases": [],
+        "position": null,
+        "description": "Print help",
+        "type": "boolean",
+        "default": [],
+        "choices": [],
+        "required": false,
+        "num_args": {
+          "min": 0,
+          "max": 0
+        },
+        "action": "help",
+        "global": false,
+        "value_names": [],
+        "value_delimiter": null,
+        "allow_hyphen_values": false
+      },
+      {
+        "name": "version",
+        "short": "V",
+        "long": "version",
+        "short_aliases": [],
+        "long_aliases": [],
+        "position": null,
+        "description": "Print version",
+        "type": "boolean",
+        "default": [],
+        "choices": [],
+        "required": false,
+        "num_args": {
+          "min": 0,
+          "max": 0
+        },
+        "action": "version",
+        "global": false,
+        "value_names": [],
+        "value_delimiter": null,
+        "allow_hyphen_values": false
+      }
+    ],
+    "subcommands": [
+      {
+        "name": "sort",
+        "path": [
+          "terrio",
+          "sort"
+        ],
+        "description": "Sort features spatially.\n\nSorts along a Hilbert curve or an STR tree (like gdal vector sort).",
+        "aliases": [],
+        "arguments": [
+          {
+            "name": "input",
+            "short": null,
+            "long": null,
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": 1,
+            "description": "The input vector dataset",
+            "type": "path",
+            "default": [],
+            "choices": [],
+            "required": true,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "INPUT"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "layers",
+            "short": "l",
+            "long": "layer",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Read only this layer (repeat to choose multiple layers). By default, every layer",
+            "type": "string",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "append",
+            "global": false,
+            "value_names": [
+              "LAYERS"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "output",
+            "short": null,
+            "long": null,
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": 2,
+            "description": "The output vector dataset",
+            "type": "path",
+            "default": [],
+            "choices": [],
+            "required": true,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "OUTPUT"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "format",
+            "short": "f",
+            "long": "format",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "The output format's short name. By default, chosen from the output's extension",
+            "type": "string",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "FORMAT"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "nln",
+            "short": null,
+            "long": "nln",
+            "short_aliases": [],
+            "long_aliases": [
+              "output-layer"
+            ],
+            "position": null,
+            "description": "The output layer name (requires a single input layer)",
+            "type": "string",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "NAME"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "append",
+            "short": null,
+            "long": "append",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Append features to layers of the same name in an existing GeoPackage",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": false,
+            "value_names": [
+              "APPEND"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "overwrite",
+            "short": null,
+            "long": "overwrite",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Replace layers of the same name in an existing output, keeping other GeoPackage layers",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": false,
+            "value_names": [
+              "OVERWRITE"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "method",
+            "short": null,
+            "long": "method",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "hilbert: by the Hilbert code of the bounding box centres; strtree: in the leaf order of a sort-tile-recursive tree. Null and empty geometries go last",
+            "type": "unknown",
+            "default": [
+              "hilbert"
+            ],
+            "choices": [
+              "hilbert",
+              "strtree"
+            ],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "METHOD"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "json_usage",
+            "short": null,
+            "long": "json-usage",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print the versioned command catalog as JSON, without opening datasets",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": true,
+            "value_names": [
+              "json_usage"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "help",
+            "short": "h",
+            "long": "help",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print help (see a summary with '-h')",
+            "type": "boolean",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "help",
+            "global": false,
+            "value_names": [],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          }
+        ],
+        "subcommands": []
+      },
+      {
+        "name": "validate-cog",
+        "path": [
+          "terrio",
+          "validate-cog"
+        ],
+        "description": "Check that a GeoTIFF is a Cloud Optimized GeoTIFF.\n\nUses the checks and messages of rio-cogeo's cog_validate (GDAL's validate_cloud_optimized_geotiff.py): only headers and chunk offsets are read. The exit status is 1 when the file is not a valid COG.",
+        "aliases": [],
+        "arguments": [
+          {
+            "name": "input",
+            "short": null,
+            "long": null,
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": 1,
+            "description": "The file to check: a local path, a `/vsizip/` path or an HTTP(S) or S3 URL",
+            "type": "path",
+            "default": [],
+            "choices": [],
+            "required": true,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "INPUT"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "strict",
+            "short": null,
+            "long": "strict",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Treat the warnings (a large image without overviews) as errors",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": false,
+            "value_names": [
+              "STRICT"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "profile",
+            "short": null,
+            "long": "profile",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Validation rules: rio-cogeo compatibility or GDAL 3.13",
+            "type": "string",
+            "default": [
+              "rio-cogeo"
+            ],
+            "choices": [
+              "rio-cogeo",
+              "gdal"
+            ],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "PROFILE"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "full_check",
+            "short": null,
+            "long": "full-check",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "In the GDAL profile, inspect every block's leaders, trailers and ordering. Auto enables full checks locally and disables them for remote files. Malformed XML or GDAL metadata exceeding 4 MiB returns an error instead of a verdict",
+            "type": "string",
+            "default": [
+              "auto"
+            ],
+            "choices": [
+              "auto",
+              "yes",
+              "no"
+            ],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "FULL_CHECK"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "json",
+            "short": null,
+            "long": "json",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print the result as JSON: validity, errors, warnings, IFD and data offsets, overview factors, GDAL's structural metadata and layout notes",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": false,
+            "value_names": [
+              "JSON"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "json_usage",
+            "short": null,
+            "long": "json-usage",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print the versioned command catalog as JSON, without opening datasets",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": true,
+            "value_names": [
+              "json_usage"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "help",
+            "short": "h",
+            "long": "help",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print help (see a summary with '-h')",
+            "type": "boolean",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "help",
+            "global": false,
+            "value_names": [],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          }
+        ],
+        "subcommands": []
+      },
+      {
+        "name": "vsi",
+        "path": [
+          "terrio",
+          "vsi"
+        ],
+        "description": "Manage local, in-memory, cloud and archive files.\n\nWorks on local, in-memory (/vsimem/), cloud (S3, GCS, Azure), HTTP and archive (zip, tar) locations: list, copy, delete, move, sync (like `gdal vsi`).",
+        "aliases": [],
+        "arguments": [
+          {
+            "name": "json_usage",
+            "short": null,
+            "long": "json-usage",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print the versioned command catalog as JSON, without opening datasets",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": true,
+            "value_names": [
+              "json_usage"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "help",
+            "short": "h",
+            "long": "help",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print help (see a summary with '-h')",
+            "type": "boolean",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "help",
+            "global": false,
+            "value_names": [],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          }
+        ],
+        "subcommands": [
+          {
+            "name": "delete",
+            "path": [
+              "terrio",
+              "vsi",
+              "delete"
+            ],
+            "description": "Delete a file or directory.\n\nDirectories and their contents need -r (like `gdal vsi delete`). Refuses empty paths, roots, the home and current directories, whole buckets, archives and HTTP.",
+            "aliases": [
+              "rm",
+              "rmdir",
+              "del"
+            ],
+            "arguments": [
+              {
+                "name": "path",
+                "short": null,
+                "long": null,
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": 1,
+                "description": "The file or directory to delete",
+                "type": "path",
+                "default": [],
+                "choices": [],
+                "required": true,
+                "num_args": {
+                  "min": 1,
+                  "max": 1
+                },
+                "action": "set",
+                "global": false,
+                "value_names": [
+                  "PATH"
+                ],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              },
+              {
+                "name": "recursive",
+                "short": "r",
+                "long": "recursive",
+                "short_aliases": [
+                  "R"
+                ],
+                "long_aliases": [],
+                "position": null,
+                "description": "Delete a directory and everything below it",
+                "type": "boolean",
+                "default": [
+                  "false"
+                ],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "set_true",
+                "global": false,
+                "value_names": [
+                  "RECURSIVE"
+                ],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              },
+              {
+                "name": "quiet",
+                "short": "q",
+                "long": "quiet",
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": null,
+                "description": "Print nothing on success",
+                "type": "boolean",
+                "default": [
+                  "false"
+                ],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "set_true",
+                "global": false,
+                "value_names": [
+                  "QUIET"
+                ],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              },
+              {
+                "name": "json",
+                "short": null,
+                "long": "json",
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": null,
+                "description": "Print what was done as JSON on standard output",
+                "type": "boolean",
+                "default": [
+                  "false"
+                ],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "set_true",
+                "global": false,
+                "value_names": [
+                  "JSON"
+                ],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              },
+              {
+                "name": "stats",
+                "short": null,
+                "long": "stats",
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": null,
+                "description": "Print the HTTP requests sent and bytes received to standard error",
+                "type": "boolean",
+                "default": [
+                  "false"
+                ],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "set_true",
+                "global": false,
+                "value_names": [
+                  "STATS"
+                ],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              },
+              {
+                "name": "json_usage",
+                "short": null,
+                "long": "json-usage",
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": null,
+                "description": "Print the versioned command catalog as JSON, without opening datasets",
+                "type": "boolean",
+                "default": [
+                  "false"
+                ],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "set_true",
+                "global": true,
+                "value_names": [
+                  "json_usage"
+                ],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              },
+              {
+                "name": "help",
+                "short": "h",
+                "long": "help",
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": null,
+                "description": "Print help (see a summary with '-h')",
+                "type": "boolean",
+                "default": [],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "help",
+                "global": false,
+                "value_names": [],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              }
+            ],
+            "subcommands": []
+          },
+          {
+            "name": "sozip",
+            "path": [
+              "terrio",
+              "vsi",
+              "sozip"
+            ],
+            "description": "Seek-optimized ZIP (SOZip 1.0).\n\nCreate, list, optimize, validate (like `gdal vsi sozip`).",
+            "aliases": [],
+            "arguments": [
+              {
+                "name": "json_usage",
+                "short": null,
+                "long": "json-usage",
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": null,
+                "description": "Print the versioned command catalog as JSON, without opening datasets",
+                "type": "boolean",
+                "default": [
+                  "false"
+                ],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "set_true",
+                "global": true,
+                "value_names": [
+                  "json_usage"
+                ],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              },
+              {
+                "name": "help",
+                "short": "h",
+                "long": "help",
+                "short_aliases": [],
+                "long_aliases": [],
+                "position": null,
+                "description": "Print help (see a summary with '-h')",
+                "type": "boolean",
+                "default": [],
+                "choices": [],
+                "required": false,
+                "num_args": {
+                  "min": 0,
+                  "max": 0
+                },
+                "action": "help",
+                "global": false,
+                "value_names": [],
+                "value_delimiter": null,
+                "allow_hyphen_values": false
+              }
+            ],
+            "subcommands": [
+              {
+                "name": "create",
+                "path": [
+                  "terrio",
+                  "vsi",
+                  "sozip",
+                  "create"
+                ],
+                "description": "Create a SOZip archive, or add files to an existing one.\n\nLike `gdal vsi sozip create`.",
+                "aliases": [],
+                "arguments": [
+                  {
+                    "name": "paths",
+                    "short": null,
+                    "long": null,
+                    "short_aliases": [],
+                    "long_aliases": [],
+                    "position": 1,
+                    "description": "The files (or directories, with -r) to add, then the output archive",
+                    "type": "path",
+                    "default": [],
+                    "choices": [],
+                    "required": true,
+                    "num_args": {
+                      "min": 2,
+                      "max": null
+                    },
+                    "action": "append",
+                    "global": false,
+                    "value_names": [
+                      "INPUT",
+                      "OUTPUT"
+                    ],
+                    "value_delimiter": null,
+                    "allow_hyphen_values": false
+                  },
+                  {
+                    "name": "recursive",
+                    "short": "r",
+                    "long": "recursive",
+                    "short_aliases": [],
+                    "long_aliases": [],
+                    "position": null,
+                    "description": "Add the files of directories, recursively",
+                    "type": "boolean",
+                    "default": [
+                      "false"
+                    ],
+                    "choices": [],
+                    "required": false,
+                    "num_args": {
+                      "min": 0,
+                      "max": 0
+                    },
+                    "action": "set_true",
+                    "global": false,
+                    "value_names": [
+                      "RECURSIVE"
+                    ],
+                    "value_delimiter": null,
+                    "allow_hyphen_values": false
+                  },
+                  {
+                    "name": "junk_paths",
+                    "short": "j",
+                    "long": "junk-paths",
+                    "short_aliases": [],
+                    "long_aliases": [
+                      "no-paths"
+                    ],
+                    "position": null,
+                    "description": "Store files by their names alone, without directories",
+                    "type": "boolean",
+                    "default": [
+                      "false"
+                    ],
+                    "choices": [],
+                    "required": false,
+                    "num_args": {
+                      "min": 0,
+                      "max": 0
+                    },
+                    "action": "set_true",
+                    "global": false,
+                    "value_names": [
+                      "JUNK_PATHS"
+                    ],
+                    "value_delimiter": null,
+                    "allow_hyphen_values": false
+                  },
+                  {
+                    "name": "enable_sozip",
+                    "short": null,
+                    "long": "enable-sozip",
+                    "short_aliases": [],
+                    "long_aliases": [],
+                    "position": null,
+                    "description": "When to seek-optimize a file: auto (files of at least --sozip-min-file-size), yes (every file larger than a chunk) or no",
+                    "type": "string",
+                    "default": [
+                      "auto"
+                    ],
+                    "choices": [],
+                    "required": false,
+                    "num_args": {
+                      "min": 1,
+                      "max": 1
+                    },
+                    "action": "set",
+                    "global": false,
+                    "value_names": [
+                      "ENABLE_SOZIP"
+                    ],
+                    "value_delimiter": null,
+                    "allow_hyphen_values": false
+                  },
+                  {
+                    "name": "quiet",
+                    "short": "q",
+                    "long": "quiet",
+                    "short_aliases": [],
+                    "long_aliases": [],
+                    "position": null,
+                    "description": "Print nothing on success",
+                    "type": "boolean",
+                    "default": [
+                      "false"
+                    ],
+                    "choices": [],
+                    "required": false,
+                    "num_args": {
+                      "min": 0,
+                      "max": 0
+                    },
+                    "action": "set_true",
+                    "global": false,
+                    "value_names": [
+                      "QUIET"
+                    ],
+                    "value_delimiter": null,
+                    "allow_hyphen_values": false
+                  },
+                  {
+                    "name": "json_usage",
+                    "short": null,
+                    "long": "json-usage",
+                    "short_aliases": [],
+                    "long_aliases": [],
+                    "position": null,
+                    "description": "Print the versioned command catalog as JSON, without opening datasets",
+                    "type": "boolean",
+                    "default": [
+                      "false"
+                    ],
+                    "choices": [],
+                    "required": false,
+                    "num_args": {
+                      "min": 0,
+                      "max": 0
+                    },
+                    "action": "set_true",
+                    "global": true,
+                    "value_names": [
+                      "json_usage"
+                    ],
+                    "value_delimiter": null,
+                    "allow_hyphen_values": false
+                  },
+                  {
+                    "name": "help",
+                    "short": "h",
+                    "long": "help",
+                    "short_aliases": [],
+                    "long_aliases": [],
+                    "position": null,
+                    "description": "Print help (see a summary with '-h')",
+                    "type": "boolean",
+                    "default": [],
+                    "choices": [],
+                    "required": false,
+                    "num_args": {
+                      "min": 0,
+                      "max": 0
+                    },
+                    "action": "help",
+                    "global": false,
+                    "value_names": [],
+                    "value_delimiter": null,
+                    "allow_hyphen_values": false
+                  }
+                ],
+                "subcommands": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "warp",
+        "path": [
+          "terrio",
+          "warp"
+        ],
+        "description": "Reproject and resample rasters (like gdalwarp)",
+        "aliases": [],
+        "arguments": [
+          {
+            "name": "paths",
+            "short": null,
+            "long": null,
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": 1,
+            "description": "The input rasters, then the output path. `@FILE` reads input paths from FILE, one per line",
+            "type": "path",
+            "default": [],
+            "choices": [],
+            "required": true,
+            "num_args": {
+              "min": 2,
+              "max": null
+            },
+            "action": "append",
+            "global": false,
+            "value_names": [
+              "PATHS"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "tr",
+            "short": null,
+            "long": "tr",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "The output resolution, in output CRS units",
+            "type": "number",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 2,
+              "max": 2
+            },
+            "action": "append",
+            "global": false,
+            "value_names": [
+              "XRES",
+              "YRES"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "tap",
+            "short": null,
+            "long": "tap",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Align the output extent on multiples of `--tr`",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": false,
+            "value_names": [
+              "TAP"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "resampling",
+            "short": "r",
+            "long": "resampling",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Resampling: near, bilinear, cubic, cubicspline, lanczos, average, rms, mode, min, max, med, q1, q3, sum",
+            "type": "string",
+            "default": [
+              "near"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "RESAMPLING"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "overview",
+            "short": null,
+            "long": "overview",
+            "short_aliases": [],
+            "long_aliases": [
+              "ovr"
+            ],
+            "position": null,
+            "description": "Source overview: AUTO, AUTO-n, NONE, or a level numbered from 0",
+            "type": "string",
+            "default": [
+              "AUTO"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "OVERVIEW"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "ot",
+            "short": null,
+            "long": "ot",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "The output data type (Byte, Int16, UInt16, Int32, UInt32, Float32, Float64...)",
+            "type": "string",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "OT"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "cutline",
+            "short": null,
+            "long": "cutline",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "A vector file whose polygons mask the sources",
+            "type": "path",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "CUTLINE"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "format",
+            "short": "f",
+            "long": "format",
+            "short_aliases": [],
+            "long_aliases": [
+              "of"
+            ],
+            "position": null,
+            "description": "The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension",
+            "type": "string",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 1,
+              "max": 1
+            },
+            "action": "set",
+            "global": false,
+            "value_names": [
+              "FORMAT"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "json_usage",
+            "short": null,
+            "long": "json-usage",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print the versioned command catalog as JSON, without opening datasets",
+            "type": "boolean",
+            "default": [
+              "false"
+            ],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "set_true",
+            "global": true,
+            "value_names": [
+              "json_usage"
+            ],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          },
+          {
+            "name": "help",
+            "short": "h",
+            "long": "help",
+            "short_aliases": [],
+            "long_aliases": [],
+            "position": null,
+            "description": "Print help",
+            "type": "boolean",
+            "default": [],
+            "choices": [],
+            "required": false,
+            "num_args": {
+              "min": 0,
+              "max": 0
+            },
+            "action": "help",
+            "global": false,
+            "value_names": [],
+            "value_delimiter": null,
+            "allow_hyphen_values": false
+          }
+        ],
+        "subcommands": []
+      }
+    ]
+  }
+}
