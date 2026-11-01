@@ -1,14 +1,23 @@
 # Project Goals (`planning/GOALS.md`)
 
 Last Updated: 2026-10-31
-Source State: `STATE_1.md`, `STATE_2.md`, `BACKLOG.md`, plus a fresh read of
+Source State: `STATE_1.md`, `STATE_2.md`, `STATE_3.md`, `BACKLOG.md`, plus a fresh read of
 `/home/andrew/AI/terrio` (`feat/cli-json-usage1` at `f39700f`, rebased on `origin/main` `0baba2f`).
 
 Selection heuristic: unblocking leverage, system-wide value, cost of delay, 24h feasibility.
 Custom weight agreed with the user: **upstream work ranks higher** than the default heuristic would
 put it.
 
-Status: G1 is done (orchestration 2). This revision circles **G19** and absorbs the former G13.
+Status (after orchestration 3): **G19 is done.** The native build path works and parity is quantified.
+Headline: D-02's "swapping the parser must not change generated wrappers" is **false** -- 122 of 125
+wrappers change, overwhelmingly because native declares types the help parser could only guess and
+because command descriptions differ by a trailing period (clap `about` vs `long_about`). The payload's
+real gaps are short-flag aliases, `repeatable`, string-coded enum `choices`, and value ranges.
+`planning/ref2/native-usage-gap.md` has the full accounting. Found and fixed on the way: terrio
+0.6.0's long `--help` layout was unparseable, so nothing could be re-pinned at all.
+
+Next ranking decision: **G2** (v0.6.0 re-pin, now unblocked), **G20** (file the upstream PR with its
+scope corrected by the gap report), or **G4** (remote and CI).
 
 ## Circled Goal (Active)
 
@@ -35,6 +44,11 @@ Status: G1 is done (orchestration 2). This revision circles **G19** and absorbs 
     `repeatable`.
   - Out of scope: any change in `/home/andrew/AI/terrio`; switching the default source (stays
     help-parse until a release ships the flag); G2's re-pin.
+  - **Status: done (2026-10-31, orchestration 3).** `TERRIO_USAGE_SOURCE=native` builds the spec from
+    one call; parity is measured field by field and in regenerated wrappers: `differs` 279,
+    `native-missing` 38, of which only 76 are true payload gaps on `crs`/`sieve`; every remaining row
+    is explained in `planning/ref2/native-usage-gap.md`. The "identical wrappers" criterion was
+    replaced by an allowlisted delta (D-34) because native types are strictly more precise.
 
 ## Sequenced Goals (Dependency DAG)
 
@@ -69,9 +83,7 @@ Status: G1 is done (orchestration 2). This revision circles **G19** and absorbs 
 
 - **[G12]** terriocli derives MCP annotations from an upstream effects table instead of its own
   overrides.
-  - Depends on: G10, G20
-  - Status at risk: G19 is expected to show that access modes and semantics are terriocli policy
-    rather than CLI facts. If so, G12 should be pruned rather than pursued.
+  - Depends on: nothing (pruned).
 
 ## Independent Backlog
 
@@ -111,3 +123,10 @@ Status: G1 is done (orchestration 2). This revision circles **G19** and absorbs 
 - **[G1]** Spec drift is reproducible.
   - Status: Done (2026-10-31, orchestration 2)
   - Reason: `make capture` / `make drift` shipped; `planning/ref2/drift-704f4d6.md` produced.
+
+- **[G12]** terriocli derives MCP annotations from an upstream effects table.
+  - Status: Pruned (2026-10-31, after G19)
+  - Reason: the parity run confirms `--json-usage` carries no access modes, no semantics and no
+    command family, and those are consumer policy rather than CLI facts. Keeping them in
+    `build/access_overrides.json` is the correct design, not a stopgap (D-31). An upstream effects
+    table would duplicate the file for no gain.
