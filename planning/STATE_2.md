@@ -10,8 +10,9 @@ Circled goal: `G1` in `GOALS.md`. Branch: `feat/terriocli-core` (existing; not p
       -> FAIL 0 / WARN 0 / SKIP 0 / PASS 625
 - [x] Pinned binary: `.development/bin/terrio` -> `terrio 0.5.0` (main @ 48844b1)
 - [x] P1: re-run on the branch tip `cf2627e` before W1 -> FAIL 0 / WARN 0 / SKIP 0 / PASS 625
-- [ ] P2: terrio `v0.6.0` (`704f4d6`) built at `/home/andrew/AI/terrio-targets/v0.6.0`;
-      absolute binary path -> **TBD** (needed before wave 3 only)
+- [x] P2: terrio `v0.6.0` (`704f4d6`) built at `/home/andrew/AI/terrio-targets/v0.6.0` (worktree
+      `/home/andrew/AI/terrio-v0.6.0`) -> `/home/andrew/AI/terrio-targets/v0.6.0/debug/terrio`,
+      `terrio 0.6.0`, no `--json-usage` (H6 confirmed), built 2026-10-31
 - [x] P3: `withr`, `processx`, `jsonlite` present; no new dependency in this plan
 - [x] P4: byte-identical replay on 2026-10-31 -- all 128 spec commands plus `mcp --help` and the root
       reproduce `planning/ref2/help-48844b1/` exactly (132/132)
@@ -37,9 +38,9 @@ Circled goal: `G1` in `GOALS.md`. Branch: `feat/terriocli-core` (existing; not p
 | 2.1.2 | Stage the `48844b1` help baseline | 1 | -- | done (6ee3a0c) |
 | 2.2.1 | `make capture` and `make drift` | 2 | 2.1.1, 2.1.2 | done (12cc6df) |
 | 2.2.2 | `tests/testthat/test-drift.R` | 2 | 2.1.1 | done (0098ea5) |
-| 2.3.1 | Capture `v0.6.0` and write the re-pin worklist | 3 | 2.1.2, 2.2.1, 2.2.2 | pending |
+| 2.3.1 | Capture `v0.6.0` and write the re-pin worklist | 3 | 2.1.2, 2.2.1, 2.2.2 | done (77893dd) |
 
-Wave status: W1 done · W2 done · W3 pending
+Wave status: W1 done · W2 done · W3 done · **orchestration 2 complete**
 
 ## Wave-end verification log
 
@@ -116,3 +117,22 @@ Wave status: W1 done · W2 done · W3 pending
   mock uses an explicit `<root>` sentinel and maps a bare `--help` to the root help file.
 - Gotcha: fixtures must satisfy the strict parser (two-space separators, `<META>` tokens,
   `[default: ...]`); a fixture that only tests key recovery still needs a valid `Usage:` line.
+
+## 2.3.1
+
+- Status: done, commit 77893dd. `planning/ref2/drift-704f4d6.md` (81 lines): 25 commands added, 0
+  removed, 4 options added, 0 removed, 2 changed descriptions, 0 parse failures, root changed, MCP
+  unchanged. Capture at `.development/help-704f4d6/` (155 files, ignored, not committed -- D-25).
+- `v0.6.0` adds: attach-palette, check, check-coverage, clean-coverage, dataset-copy, dataset-delete,
+  dataset-files, dataset-rename, gpkg-repack, gpkg-validate, layer-algebra, mdmosaic,
+  palette-to-rgb, parquet-create-metadata, pipeline, retile, rgb-to-palette, simplify-coverage, tile,
+  vector-clip, and the `vsi sozip` group with create/list/optimize/validate.
+- Options added: `convert --kmz-resource`, `info --oo`, `validate-cog --full-check`/`--profile`.
+- All 25 are absent from `build/access_overrides.json`. Orchestrator note added to the worklist:
+  `vsi sozip` is a group and groups need no override, so **24 leaves** need classification in G2.
+- Verified by orchestrator: 155-file capture, drift re-run to a scratch file reproduces the counts,
+  `make drift` exit 2, worklist staged alone, baseline untouched.
+- Gotcha for G2: `--oo` and `--kmz-resource` are new *options* on existing commands; the changed
+  `convert --oo`/`--lco` descriptions mention HEC-RAS and GeoJSON ID fields, which is the re-split
+  description work G3 covers.
+- Orchestration 2 closed: `PASS 697`, `R CMD check` Status OK.

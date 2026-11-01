@@ -52,6 +52,10 @@
 
 Added commands missing from `build/access_overrides.json`: 25 of 25 added; none of the added commands are already present.
 
+`vsi sozip` is a command group, and groups carry no override today (`.apply_overrides(u, NULL)` in
+`build/build_specs.R`; only leaf commands are checked against the overrides). It is listed for
+completeness, so **24 leaf commands** need classification in G2, not 25.
+
 | key | description | in overrides? |
 | --- | --- | --- |
 | `attach-palette` | Attach a palette without changing index values | no |
