@@ -1,0 +1,31 @@
+Fill raster holes by interpolation, as gdal_fillnodata
+
+Usage: terrio fill-nodata [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input raster
+  <OUTPUT>  The output path
+
+Options:
+  -b, --band <BAND>
+          The band to fill, from 1. The output contains only this band [default: 1]
+      --max-distance <MAX_DISTANCE>
+          Maximum search distance in pixels; 0 searches the whole image [default: 100]
+      --interpolation <INTERPOLATION>
+          Interpolation: inv_dist or nearest [default: inv_dist]
+      --smoothing-iterations <SMOOTHING_ITERATIONS>
+          Number of 3x3 smoothing passes on filled pixels [default: 0]
+      --mask <MASK>
+          Raster whose band 1 is zero at holes and nonzero at valid donor pixels
+  -f, --format <FORMAT>
+          The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>
+          GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>
+          GeoTIFF/COG tile size
+      --bigtiff
+          Write BigTIFF
+      --co <KEY=VALUE>
+          A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help
+          Print help

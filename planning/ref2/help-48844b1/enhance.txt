@@ -1,0 +1,20 @@
+Contrast enhancement by lookup tables: histogram equalization and LUT files (like gdalenhance)
+
+Usage: terrio enhance [OPTIONS] <INPUT> [OUTPUT]
+
+Arguments:
+  <INPUT>   The input raster
+  [OUTPUT]  The output path. Without it, the tables are written to --config (or printed)
+
+Options:
+      --equalize               Compute histogram-equalization tables
+      --config <CONFIG>        A LUT file, as gdalenhance writes it: read when not equalizing; written by --equalize without an output
+      --src-scale <MIN> <MAX>  Stretch this source range linearly over the bins, without tables (gdalenhance parses -src_scale but ignores it)
+      --lut-bins <LUT_BINS>    The number of bins of the tables (256, as in gdalenhance) [default: 256]
+      --ot <OT>                The output data type (Byte by default; gdalenhance writes only Byte) [default: Byte]
+  -f, --format <FORMAT>        The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>    GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>  GeoTIFF/COG tile size
+      --bigtiff                Write BigTIFF
+      --co <KEY=VALUE>         A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help                   Print help

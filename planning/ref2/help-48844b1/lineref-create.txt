@@ -1,0 +1,20 @@
+Cut a route into parts of equal position length from reference points with known positions (ogrlineref -create)
+
+Usage: terrio lineref create [OPTIONS] --lines <PATH> --points <PATH> --position-field <FIELD> --step <STEP> <OUTPUT>
+
+Arguments:
+  <OUTPUT>  The output vector dataset
+
+Options:
+      --lines <PATH>            The route lines (ogrlineref -l): the first feature, or each route with --line-field
+      --lines-layer <NAME>      The layer of the route lines (-ln). By default, the first
+      --line-field <FIELD>      The field identifying routes (-lf), with --point-field
+      --points <PATH>           The reference points (repers, milestones) with known positions (-p)
+      --points-layer <NAME>     The layer of the reference points (-pn). By default, the first
+      --position-field <FIELD>  The field of the points' positions (-pm)
+      --point-field <FIELD>     The field identifying each point's route (-pf), with --line-field
+      --id-field <FIELD>        The output field receiving route identifiers (-of) [default: uniq_uid]
+  -s, --step <STEP>             The length of the parts, in position units (-s)
+  -f, --format <FORMAT>         The output format's short name. By default, chosen from the output's extension
+      --layer-name <NAME>       The output layer name (ogrlineref -on). By default, the output file's name
+  -h, --help                    Print help

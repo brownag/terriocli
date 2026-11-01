@@ -1,0 +1,13 @@
+Linear referencing (like ogrlineref): cut a route into parts from reference points, and convert between positions along it and coordinates
+
+Usage: terrio lineref <COMMAND>
+
+Commands:
+  create       Cut a route into parts of equal position length from reference points with known positions (ogrlineref -create)
+  get-pos      The position of coordinates on the parts (ogrlineref -get_pos)
+  get-coord    The coordinates of a position on the parts (ogrlineref -get_coord)
+  get-subline  The route between two positions (ogrlineref -get_subline)
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help

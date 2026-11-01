@@ -1,0 +1,29 @@
+Write raster pixels as XYZ text: one line of coordinates and band values per pixel (like gdal2xyz.py)
+
+Usage: terrio xyz [OPTIONS] <INPUT> [OUTPUT]
+
+Arguments:
+  <INPUT>   The raster
+  [OUTPUT]  The output text file; standard output when omitted or `-`
+
+Options:
+  -b, --band <BANDS>
+          Bands to write, from 1 (repeat, or comma-separated). By default, band 1
+      --allbands
+          Write all bands
+      --skip <N|X,Y>
+          Write every Nth column and row: `N`, or `X,Y` for columns and rows [default: 1]
+      --srcwin <XOFF> <YOFF> <XSIZE> <YSIZE>
+          Write only this window, in pixels
+      --skipnodata
+          Leave out pixels whose values all equal the source nodata [alias: --skip-nodata]
+      --srcnodata <VALUE>
+          The source nodata: one value, or one per band (comma-separated). By default, the bands'
+      --dstnodata <VALUE>
+          Write these values for nodata pixels: one, or one per band (comma-separated)
+      --csv
+          Separate values with commas rather than spaces
+      --delimiter <DELIMITER>
+          Separate values with this text
+  -h, --help
+          Print help

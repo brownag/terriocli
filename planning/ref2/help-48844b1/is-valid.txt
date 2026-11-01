@@ -1,0 +1,15 @@
+Report geometry validity and the first reason for each feature
+
+Usage: terrio is-valid [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input vector dataset
+  <OUTPUT>  The output vector dataset
+
+Options:
+  -l, --layer <LAYERS>   Read only this layer (repeat to choose multiple layers). By default, every layer
+  -f, --format <FORMAT>  The output format's short name. By default, chosen from the output's extension
+      --nln <NAME>       The output layer name (requires a single input layer) [alias: --output-layer]
+      --append           Append features to layers of the same name in an existing GeoPackage
+      --overwrite        Replace layers of the same name in an existing output, keeping other GeoPackage layers
+  -h, --help             Print help

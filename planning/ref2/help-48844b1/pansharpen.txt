@@ -1,0 +1,22 @@
+Weighted Brovey pansharpening of panchromatic and spectral bands
+
+Usage: terrio pansharpen [OPTIONS] <PATHS> <PATHS> <PATHS>...
+
+Arguments:
+  <PATHS> <PATHS> <PATHS>...  Panchromatic input, spectral inputs (optionally PATH,band=N), then output
+
+Options:
+  -w, --weight <WEIGHTS>           Weight per spectral input band; repeat for all bands. Defaults to equal weights
+  -b, --band <BANDS>               Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity
+      --pan-band <PAN_BAND>        Panchromatic band, from 1 [default: 1]
+  -r, --resampling <RESAMPLING>    Spectral upsampling: nearest, bilinear, cubic, cubicspline, lanczos or average [default: cubic]
+      --bitdepth <BITDEPTH>        Clamp unsigned samples to this bit depth (1..31, fitting the input type)
+      --nodata <NODATA>            Common nodata, or none to disable. Default: infer from the selected pan band
+      --spat-adjust <SPAT_ADJUST>  How unequal footprints are handled: union, intersection or none [default: union]
+      --ot <OT>                    Output data type; defaults to the first selected spectral band's type
+  -f, --format <FORMAT>            The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>        GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>      GeoTIFF/COG tile size
+      --bigtiff                    Write BigTIFF
+      --co <KEY=VALUE>             A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help                       Print help

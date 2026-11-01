@@ -1,0 +1,54 @@
+Create a raster footprint index, with optional GTI metadata
+
+Usage: terrio raster-index [OPTIONS] <INPUT... OUTPUT>...
+
+Arguments:
+  <INPUT... OUTPUT>...  Input datasets/directories followed by the output. `@FILE` reads input paths
+
+Options:
+  -f, --format <FORMAT>
+          Output vector format (otherwise inferred from the filename) [alias: --of]
+      --output-layer <OUTPUT_LAYER>
+          Output layer name. Raster: output basename; vector: tileindex [alias: --nln]
+      --location-name <LOCATION_NAME>
+          Field containing source locations [default: location]
+      --absolute-path
+          Store absolute local source paths
+      --recursive
+          Scan subdirectories too
+      --filename-filter <FILENAME_FILTERS>
+          Filename pattern (* and ?) for directory entries, repeatable
+      --output-crs <OUTPUT_CRS>
+          Target CRS (warped raster extent or transformed vector corners)
+      --source-crs-field-name <SOURCE_CRS_FIELD>
+          Add a field containing each original source CRS
+      --source-crs-format <SOURCE_CRS_FORMAT>
+          auto, WKT, EPSG or PROJ [default: auto]
+      --metadata <METADATA>
+          Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable
+      --overwrite
+          Atomically replace a single-file output. Multi-file formats need a new basename
+      --skip-errors
+          Skip unsupported/unreadable raster inputs with a warning
+      --min-pixel-size <MIN_PIXEL_SIZE>
+          Minimum sqrt(envelope area / pixel count) after reprojection
+      --max-pixel-size <MAX_PIXEL_SIZE>
+          Maximum envelope-based pixel size in index coordinates
+      --fetch-metadata <FETCH_METADATA>
+          Copy metadata: KEY,FIELD,TYPE (String, Integer or Real), repeatable
+      --resolution <RESOLUTION>
+          GTI virtual mosaic resolution in index CRS units (x,y)
+      --bbox <BBOX>
+          GTI virtual mosaic extent xmin,ymin,xmax,ymax
+      --ot <OT>
+          GTI output sample type (otherwise inferred by the reader) [alias: --datatype]
+      --band-count <BAND_COUNT>
+          GTI virtual raster band count
+      --nodata <NODATA>
+          GTI nodata value, repeatable or comma separated (one or one per band)
+      --color-interpretation <COLOR_INTERPRETATIONS>
+          GTI band color interpretations (gray,red,green,blue,alpha,undefined)
+      --mask
+          Declare a GTI dataset mask
+  -h, --help
+          Print help

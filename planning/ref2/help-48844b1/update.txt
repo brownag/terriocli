@@ -1,0 +1,14 @@
+Update an existing vector dataset from another, matching features by FID or key fields (like gdal vector update)
+
+Usage: terrio update [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input vector dataset, whose features update the output
+  <OUTPUT>  The existing dataset to update (in place)
+
+Options:
+  -l, --input-layer <INPUT_LAYER>    The input layer (needed when the input has several) [alias: --layer]
+      --output-layer <OUTPUT_LAYER>  The output layer (needed when the output has several) [alias: --nln]
+      --key <KEY>                    A key field matching features (repeat for several). By default, feature ids
+      --mode <MODE>                  merge (update matched features, append the others), update-only or append-only [default: merge]
+  -h, --help                         Print help

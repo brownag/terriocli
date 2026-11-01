@@ -1,0 +1,15 @@
+The route between two positions (ogrlineref -get_subline)
+
+Usage: terrio lineref get-subline [OPTIONS] --parts <PATH> --begin <BEGIN> --end <END> <OUTPUT>
+
+Arguments:
+  <OUTPUT>  The output vector dataset
+
+Options:
+      --parts <PATH>        The parts, from `lineref create` or ogrlineref (-r)
+      --parts-layer <NAME>  The layer of the parts (-rn). By default, the first
+      --begin <BEGIN>       The first position (-mb)
+      --end <END>           The last position (-me)
+  -f, --format <FORMAT>     The output format's short name. By default, chosen from the output's extension
+      --layer-name <NAME>   The output layer name (ogrlineref -on). By default, the output file's name
+  -h, --help                Print help

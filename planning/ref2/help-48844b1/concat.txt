@@ -1,0 +1,33 @@
+Concatenate vector layers and datasets into one or several layers (like gdal vector concat and ogrmerge.py)
+
+Usage: terrio concat [OPTIONS] <INPUT... OUTPUT> <INPUT... OUTPUT>...
+
+Arguments:
+  <INPUT... OUTPUT> <INPUT... OUTPUT>...
+          The input vector datasets, then the output dataset. `@FILE` reads input paths from FILE, one per line
+
+Options:
+  -l, --layer <LAYERS>
+          Read only this layer of each input (repeat for several). By default, every layer [alias: --input-layer]
+  -f, --format <FORMAT>
+          The output format's short name. By default, chosen from the output's extension [alias: --of]
+      --mode <MODE>
+          merge-per-layer-name (one output layer per layer name), stack (one per input layer) or single (one output layer) [default: merge-per-layer-name]
+      --output-layer <NAME>
+          The output layer name (single mode, "merged" by default), or name template (stack mode, "{AUTO_NAME}" by default) with {AUTO_NAME}, {DS_NAME}, {DS_BASENAME}, {DS_INDEX}, {LAYER_NAME} and {LAYER_INDEX} [alias: --nln]
+      --source-layer-field-name <NAME>
+          Add a field naming each feature's source layer (first in the output layer)
+      --source-layer-field-content <TEMPLATE>
+          The template of that field's values ("{AUTO_NAME}" by default); alone, it adds a field named source_ds_lyr
+      --field-strategy <FIELD_STRATEGY>
+          union (every source field) or intersection (the fields of every source layer) [default: union]
+  -s, --src-crs <CRS>
+          The CRS of the inputs, overriding what they declare [alias: --s-srs]
+  -d, --dst-crs <CRS>
+          Reproject every input to this CRS [alias: --t-srs]
+      --append
+          Append features to layers of the same name in an existing GeoPackage
+      --overwrite
+          Replace layers of the same name in an existing output, keeping other GeoPackage layers
+  -h, --help
+          Print help

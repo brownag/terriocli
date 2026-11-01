@@ -1,0 +1,51 @@
+Filter a point cloud as PDAL's filters do: ground classification (SMRF, PMF, CSF), noise, heights above ground, crops, expressions, assignments, tiles, normals, clusters, sampling, covariance features, outlier factors, raster values and polygon attributes
+
+Usage: terrio filter <COMMAND>
+
+Commands:
+  smrf                        Classify ground points with the Simple Morphological Filter (PDAL's filters.smrf): of the returns classified, ground points become class 2 and others class 1
+  outlier                     Classify outliers as noise (PDAL's filters.outlier): statistical (mean distance to the nearest neighbours) or radius (too few neighbours within a radius)
+  range                       Keep the points within ranges of dimensions (PDAL's filters.range), read and written in chunks
+  sample                      Poisson sampling (PDAL's filters.sample): keep the points at least a radius from those kept before them
+  voxeldownsize               Keep the first point of each voxel (PDAL's filters.voxeldownsize)
+  voxelcenternearestneighbor  Keep the point nearest the center of each voxel (PDAL's filters.voxelcenternearestneighbor)
+  pmf                         Classify ground points with the Progressive Morphological Filter (PDAL's filters.pmf): of the returns classified, ground points become class 2 and others class 1
+  csf                         Classify ground points with the Cloth Simulation Filter (PDAL's filters.csf): of the returns classified, ground points become class 2 and others class 1
+  elm                         Classify low noise with the Extended Local Minimum (PDAL's filters.elm)
+  hag_nn                      Compute heights above the nearest ground points, in HeightAboveGround (PDAL's filters.hag_nn)
+  hag_delaunay                Compute heights above a Delaunay triangulation of the nearest ground points, in HeightAboveGround (PDAL's filters.hag_delaunay)
+  crop                        Keep the points in boxes, polygons, circles or spheres (PDAL's filters.crop)
+  decimation                  Keep every n-th point (PDAL's filters.decimation)
+  expression                  Keep the points for which an expression is true (PDAL's filters.expression), read and written in chunks, such as "Classification == 2 && Z > 100"
+  assign                      Assign values to dimensions (PDAL's filters.assign)
+  merge                       Merge point clouds into one (PDAL's filters.merge)
+  splitter                    Split points into squares (PDAL's filters.splitter): a file per square when the output's file name has a '#' (replaced by 1, 2...), else all in one file, square after square
+  chipper                     Split points into squarish chips of at most a number of points (PDAL's filters.chipper): a file per chip when the output's file name has a '#', else all in one file
+  normal                      Compute normals and curvature (PDAL's filters.normal): NormalX, NormalY, NormalZ and Curvature
+  cluster                     Label Euclidean clusters (PDAL's filters.cluster), in ClusterID
+  dbscan                      Label density-based clusters (PDAL's filters.dbscan), in ClusterID: from 0, -1 for noise
+  covariancefeatures          Compute features of the covariance of each point's neighbours (PDAL's filters.covariancefeatures): Linearity, Planarity, Scattering, Verticality and others
+  eigenvalues                 Compute the eigenvalues of the covariance of each point's neighbours (PDAL's filters.eigenvalues): Eigenvalue0, Eigenvalue1 and Eigenvalue2, ascending
+  approximatecoplanar         Label approximately coplanar points (PDAL's filters.approximatecoplanar), in Coplanar
+  estimaterank                Estimate the rank of each point's neighbourhood (PDAL's filters.estimaterank), in Rank
+  lof                         Compute local outlier factors (PDAL's filters.lof): NNDistance, LocalReachabilityDistance and LocalOutlierFactor
+  nndistance                  Compute the distance to each point's nearest neighbours (PDAL's filters.nndistance), in NNDistance
+  radialdensity               Compute the density of points around each point (PDAL's filters.radialdensity), in RadialDensity
+  reciprocity                 Compute the share of each point's neighbours that do not have it as theirs, in percent (PDAL's filters.reciprocity), in Reciprocity
+  miniball                    Compute how far each point is from the centre of the smallest ball around its neighbours (PDAL's filters.miniball), in Miniball
+  zsmooth                     Smooth elevations (PDAL's filters.zsmooth): a percentile of the Z of the neighbours in x and y, in a dimension
+  skewnessbalancing           Classify ground points by skewness balancing (PDAL's filters.skewnessbalancing); the points come out sorted by Z, as PDAL writes them
+  head                        Keep the first points (PDAL's filters.head)
+  tail                        Keep the last points (PDAL's filters.tail)
+  sort                        Sort the points (PDAL's filters.sort): by the first dimension, then stably by each of the others in turn
+  locate                      Keep the point of the largest (or smallest) value of a dimension (PDAL's filters.locate)
+  iqr                         Keep the points within the interquartile fences of a dimension (PDAL's filters.iqr)
+  mad                         Keep the points within median absolute deviations of the median of a dimension (PDAL's filters.mad)
+  dem                         Keep the points within a range of a raster's values (PDAL's filters.dem); the raster is taken to be in the points' CRS
+  colorization                Set dimensions from raster bands (PDAL's filters.colorization): Red, Green and Blue from bands 1, 2 and 3 by default; the raster is taken to be in the points' CRS
+  overlay                     Set a dimension from an attribute of the polygons the points are in (PDAL's filters.overlay)
+  hexbin                      Trace the boundary of the points on a grid of hexagons (PDAL's filters.hexbin), read in chunks: the union of the hexagons with at least --threshold points, polygons with holes, written to a vector dataset as one multipolygon feature (with its area, density, point and hexagon counts). The grid is anchored at the first point, as PDAL's
+  help                        Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help

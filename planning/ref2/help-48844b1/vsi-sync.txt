@@ -1,0 +1,15 @@
+Copy the files missing or out of date in the target; nothing is deleted (like `gdal vsi sync`)
+
+Usage: terrio vsi sync [OPTIONS] <SOURCE> <DESTINATION>
+
+Arguments:
+  <SOURCE>       The source file or directory; with a trailing slash, its contents are synchronized into the destination, without one the directory itself
+  <DESTINATION>  The destination directory (or file)
+
+Options:
+  -r, --recursive            Synchronize subdirectories too
+      --strategy <STRATEGY>  When a target is up to date: timestamp (size and date), ETag (entity tags, or a local file's MD5 against an S3 object's) or overwrite (always copy) [default: timestamp]
+  -q, --quiet                Print nothing on success
+      --json                 Print what was done as JSON on standard output
+      --stats                Print the HTTP requests sent and bytes received to standard error
+  -h, --help                 Print help

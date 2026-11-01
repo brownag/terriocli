@@ -1,0 +1,24 @@
+Read a native multidimensional hyperslab with named-axis slicing and transposition
+
+Usage: terrio mdread [OPTIONS] --array <ARRAY> <INPUT>
+
+Arguments:
+  <INPUT>  netCDF/HDF5 file or local/remote Zarr store
+
+Options:
+      --array <ARRAY>
+          Absolute array path, such as /science/temperature
+      --isel <DIM=INDEX>
+          Select and remove an axis: dimension=index. May be repeated. Selections run in this order: --isel, --slice, --isel-axis, --slice-axis, then --transpose, regardless of their order on the command line
+      --slice <DIM=START,COUNT[,STEP]>
+          Positive-stride range after indexing: dimension=start,count[,step]. May be repeated
+      --isel-axis <AXIS=INDEX>
+          Select/remove a zero-based axis after all named selections and earlier --isel-axis entries: axis=index. Useful for repeated names
+      --slice-axis <AXIS=START,COUNT[,STEP]>
+          Slice a zero-based axis after all indexing: axis=start,count[,step]
+      --max-elements <MAX_ELEMENTS>
+          Maximum JSON element count; 0 explicitly permits an unlimited selection [default: 1000000]
+      --transpose <TRANSPOSE>
+          Reorder all remaining dimensions, by their comma-separated names
+  -h, --help
+          Print help

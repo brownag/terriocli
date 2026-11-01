@@ -1,0 +1,10 @@
+The coordinates of a position on the parts (ogrlineref -get_coord)
+
+Usage: terrio lineref get-coord [OPTIONS] --parts <PATH> --position <POSITION>
+
+Options:
+      --parts <PATH>         The parts, from `lineref create` or ogrlineref (-r)
+      --parts-layer <NAME>   The layer of the parts (-rn). By default, the first
+  -m, --position <POSITION>  The position (-m)
+      --json                 Print JSON with full precision, rather than ogrlineref -quiet's "x,y,z" with six decimals
+  -h, --help                 Print help

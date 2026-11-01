@@ -1,0 +1,20 @@
+Split a vector dataset into files by field values, Hive-style or flat (like gdal vector partition)
+
+Usage: terrio partition [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input vector dataset
+  <OUTPUT>  The output directory
+
+Options:
+  -l, --layer <LAYERS>          Read only this layer (repeat to choose multiple layers). By default, every layer
+  -f, --format <FORMAT>         The output format's short name. By default, the input's format [alias: --of]
+      --field <FIELDS>          Partition on this field (repeat for nested partitions): String or Integer fields, or OGR_GEOMETRY for the geometry type
+      --scheme <SCHEME>         hive (field=value directories) or flat (files named from the field values) [default: hive]
+      --pattern <PATTERN>       The file name pattern, with {LAYER_NAME}, {FIELD_VALUE} and one %d part number ("part_%010d" for hive, "{LAYER_NAME}_{FIELD_VALUE}_%010d" for flat)
+      --feature-limit <N>       The most features per file
+      --max-file-size <SIZE>    The largest estimated file size (MB or GB suffix), as GDAL estimates it
+      --omit-partitioned-field  Leave the partitioning fields out of the files (automatic for Hive GeoParquet)
+      --overwrite               Replace an existing output directory that looks like a partitioned dataset
+      --append                  Add files to an existing output directory
+  -h, --help                    Print help

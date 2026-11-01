@@ -1,0 +1,24 @@
+Single-observer visibility or minimum visible height (like gdal_viewshed)
+
+Usage: terrio viewshed [OPTIONS] --ox <OX> --oy <OY> <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   Projected DEM, then output path
+  <OUTPUT>  
+
+Options:
+      --ox <OX>                Observer easting in the DEM CRS
+      --oy <OY>                Observer northing in the DEM CRS
+      --oz <OZ>                Observer height above the DEM, in elevation units [default: 2]
+      --tz <TZ>                Target height above the DEM (NORMAL only) [default: 0]
+      --md <MD>                Maximum distance in projected CRS units; zero is unlimited. Also crops the output [default: 0]
+      --cc <CC>                Curvature coefficient (1 minus refraction). 0 disables curvature, 1 disables refraction
+      --om <OM>                NORMAL visibility, DEM minimum visible elevation, or GROUND minimum height above DEM [default: NORMAL]
+      --ov <OV>                Output value outside the maximum distance [default: 0]
+  -b, --band <BAND>            Input band, from 1. Numeric nodata is treated as elevation, as in GDAL [default: 1]
+  -f, --format <FORMAT>        The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>    GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>  GeoTIFF/COG tile size
+      --bigtiff                Write BigTIFF
+      --co <KEY=VALUE>         A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help                   Print help

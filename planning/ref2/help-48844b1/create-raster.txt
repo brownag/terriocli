@@ -1,0 +1,26 @@
+Create a raster filled with burn values, from scratch or like a template (like gdal raster create and gdal_create)
+
+Usage: terrio create-raster [OPTIONS] <OUTPUT>
+
+Arguments:
+  <OUTPUT>  The output raster
+
+Options:
+      --like <LIKE>              The template raster: its size, bands, data type, CRS, extent and nodata, unless given
+      --size <SIZE>              The size in pixels: `WIDTH,HEIGHT`
+      --band-count <BAND_COUNT>  The number of bands (default 1)
+      --ot <OT>                  The data type: Byte, Int8, UInt16, Int16, UInt32, Int32, UInt64, Int64, Float32, Float64 (default Byte)
+      --crs <CRS>                The CRS
+      --bbox <BBOX>              The extent: `xmin,ymin,xmax,ymax`
+      --nodata <NODATA>          The nodata value of every band (a number, nan, inf, -inf, or none)
+      --burn <BURN>              The value of every pixel: once for every band, or once per band (repeatable)
+      --metadata <KEY=VALUE>     A dataset metadata item `KEY=VALUE` (repeatable)
+      --copy-metadata            Copy the template's dataset and band metadata
+      --copy-overviews           Build the template's overview levels (GeoTIFF outputs)
+      --overwrite                Replace an existing output
+  -f, --format <FORMAT>          The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>      GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>    GeoTIFF/COG tile size
+      --bigtiff                  Write BigTIFF
+      --co <KEY=VALUE>           A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help                     Print help

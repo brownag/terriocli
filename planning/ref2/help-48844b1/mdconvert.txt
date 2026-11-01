@@ -1,0 +1,10 @@
+Snapshot native numeric groups, coordinates and chunks between netCDF-4 and Zarr
+
+Usage: terrio mdconvert <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   Source netCDF/HDF5 file or local/remote Zarr store
+  <OUTPUT>  New .nc (netCDF-4) file or .zarr (Zarr v2) store; must not exist
+
+Options:
+  -h, --help  Print help

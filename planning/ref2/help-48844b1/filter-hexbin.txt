@@ -1,0 +1,49 @@
+Trace the boundary of the points on a grid of hexagons (PDAL's filters.hexbin), read in chunks: the union of the hexagons with at least --threshold points, polygons with holes, written to a vector dataset as one multipolygon feature (with its area, density, point and hexagon counts). The grid is anchored at the first point, as PDAL's
+
+Usage: terrio filter hexbin [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The point cloud (LAS, LAZ, COPC, EPT, PLY or E57; a path, URL or `s3://` object)
+  <OUTPUT>  The boundary's vector dataset (GeoJSON, GeoPackage, FlatGeobuf...), by its extension
+
+Options:
+      --edge-length <LENGTH>
+          The hexagons' edge length (PDAL's edge_length, or edge_size). By default, estimated as PDAL estimates it: the hexagons' height is --threshold times the mean distance between consecutive points of the first --sample-size [default: 0] [alias: --edge-size]
+      --sample-size <N>
+          The points the edge length is estimated from [default: 5000]
+      --threshold <THRESHOLD>
+          The fewest points of a hexagon in the boundary [default: 15]
+      --no-smooth
+          Do not smooth the boundary (PDAL's smooth=false): keep every hexagon edge
+      --hole-cull-area-tolerance <AREA>
+          When smoothing, drop polygons and holes smaller than this (by default 6 × tolerance², the tolerance 1.1 × √3 × edge length / 2)
+      --origin <X> <Y>
+          The grid's origin, a hexagon's lower-left corner (by default, the first point)
+      --precision <PRECISION>
+          The decimals of the boundary's coordinates (as PDAL rounds them, before smoothing) [default: 8]
+      --density <OUTPUT>
+          Also write the hexagons with at least --threshold points, with their counts, to this vector dataset (PDAL's density)
+  -f, --format <FORMAT>
+          The output format's short name, for the boundary and --density. By default, chosen from each output's extension
+  -h, --help
+          Print help
+
+Point cloud options:
+      --a-srs <CRS>
+          Assign this CRS to the points (when the file has none or a wrong one)
+      --bounds <XMIN> <YMIN> <XMAX> <YMAX>
+          Keep the points in these bounds, in the input's CRS
+      --z-range <MIN> <MAX>
+          Keep the points with z in this range
+      --class <CLASSES>
+          Keep the points of these classifications (comma-separated, such as 2,6)
+      --returns <RETURNS>
+          Keep these returns of each pulse (comma-separated): first, last, intermediate, only
+      --max-level <LEVEL>
+          COPC and EPT: read down to this octree level (0 is the root)
+      --resolution <SPACING>
+          COPC and EPT: read the octree levels needed for this point spacing
+      --max-points <N>
+          Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point
+      --chunk-points <N>
+          The points read at a time (about a million by default) [default: 0]

@@ -1,0 +1,37 @@
+Set the noisy, nearly black or white collar of an image to exact black or white, optionally transparent, by flood fill from the edges (like gdal raster clean-collar)
+
+Usage: terrio clean-collar [OPTIONS] <INPUT> [OUTPUT]
+
+Arguments:
+  <INPUT>   The input raster (normally of Byte bands)
+  [OUTPUT]  The output path (a new Byte raster). Without it, --update updates the input in place
+
+Options:
+      --update
+          Update the input in place (a local GeoTIFF), rather than writing a new raster
+      --color <COLORS>
+          A collar color: black, white, or a value per non-alpha band (r,g,b). Repeatable
+      --white
+          Search for nearly white pixels, set to 255 (nearblack's -white)
+      --color-threshold <COLOR_THRESHOLD>
+          How far from the colors values can be and still be part of the collar [default: 15]
+      --pixel-distance <PIXEL_DISTANCE>
+          How many consecutive non-collar pixels the search inwards goes past [default: 2]
+      --add-alpha
+          Add an alpha band, transparent in the collar (or update the input's last alpha band)
+      --add-mask
+          Add a mask, invalid in the collar
+      --algorithm <ALGORITHM>
+          The algorithm: floodfill (the clean-collar default) or twopasses (the nearblack default)
+  -f, --format <FORMAT>
+          The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>
+          GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>
+          GeoTIFF/COG tile size
+      --bigtiff
+          Write BigTIFF
+      --co <KEY=VALUE>
+          A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help
+          Print help

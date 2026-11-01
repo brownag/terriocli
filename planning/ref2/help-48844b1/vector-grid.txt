@@ -1,0 +1,68 @@
+Grid scattered vector points into a raster: inverse distance, nearest neighbour, moving average, linear (Delaunay) or data metrics in a search ellipse (like gdal vector grid and gdal_grid)
+
+Usage: terrio vector-grid [OPTIONS] <ALGORITHM> <INPUT> <OUTPUT>
+
+Arguments:
+  <ALGORITHM>  The algorithm: invdist, invdistnn, average, nearest, linear, minimum, maximum, range, count, average-distance or average-distance-points. A GDAL algorithm string (`invdist:power=3:radius1=500:radius2=500`) is accepted too; options override it
+  <INPUT>      The vector dataset of points (the vertices of lines and polygons count as points)
+  <OUTPUT>     The output raster
+
+Options:
+      --zfield <FIELD>
+          Take the values from this field rather than from the geometries' Z [alias: --z-field]
+      --zoffset <ZOFFSET>
+          Add this to the values (before --zmultiply) [default: 0] [alias: --z-offset]
+      --zmultiply <ZMULTIPLY>
+          Multiply the values by this (after --zoffset) [default: 1] [alias: --z-multiply]
+  -l, --layer <LAYERS>
+          The layers to grid, one band each. Needed when the dataset has several
+      --sql <STATEMENT>
+          Grid the result of "SELECT fields FROM layer [WHERE ...]" instead of a layer
+      --where <EXPR>
+          Only grid the features matching this OGR SQL expression
+      --bbox <XMIN> <YMIN> <XMAX> <YMAX>
+          Only grid the points strictly inside this rectangle (gdal_grid's -clipsrc)
+      --extent <XMIN> <YMIN> <XMAX> <YMAX>
+          The extent of the grid. By default, that of the layer
+      --size <WIDTH> <HEIGHT>
+          The size in pixels (256 x 256 by default)
+      --resolution <XRES> <YRES>
+          The pixel size, with --extent: (|max - min| + res / 2) / res pixels each way
+      --ot <TYPE>
+          The output data type: Byte, Int8, UInt16, Int16, UInt32, Int32, UInt64, Int64, Float32 or Float64 (the default)
+      --crs <CRS>
+          The output CRS (by default, the layer's). Points are not reprojected [alias: --a-srs]
+      --power <POWER>
+          The weighting power (invdist, invdistnn; 2 by default)
+      --smoothing <SMOOTHING>
+          The smoothing (invdist, invdistnn; 0 by default)
+      --radius <RADIUS>
+          The search radius: of a circle (both radius1 and radius2), or invdistnn's (1 by default) and linear's nearest-neighbour fallback (0: nodata outside the triangulation; by default the nearest point however far)
+      --radius1 <RADIUS1>
+          The first semi-axis of the search ellipse (with --radius2). 0 searches every point
+      --radius2 <RADIUS2>
+          The second semi-axis of the search ellipse (with --radius1)
+      --angle <ANGLE>
+          The rotation of the search ellipse, in degrees counter-clockwise
+      --min-points <MIN_POINTS>
+          The fewest points for a value; with fewer, the nodata value
+      --max-points <MAX_POINTS>
+          The most points used (invdist with a radius, invdistnn: 12 by default, and average with per-quadrant limits)
+      --min-points-per-quadrant <MIN_POINTS_PER_QUADRANT>
+          The fewest points in each quadrant around the node
+      --max-points-per-quadrant <MAX_POINTS_PER_QUADRANT>
+          The most points used from each quadrant
+      --nodata <NODATA>
+          The value of nodes without enough points (0 by default). When given (here or in the algorithm string), it is declared as the bands' nodata value, as gdal_grid does
+  -f, --format <FORMAT>
+          The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>
+          GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>
+          GeoTIFF/COG tile size
+      --bigtiff
+          Write BigTIFF
+      --co <KEY=VALUE>
+          A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help
+          Print help

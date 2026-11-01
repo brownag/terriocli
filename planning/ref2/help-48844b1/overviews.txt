@@ -1,0 +1,20 @@
+Build, delete or refresh the overviews of a GeoTIFF in place or in its .ovr sidecar (like gdaladdo and gdal raster overview add/delete/refresh)
+
+Usage: terrio overviews [OPTIONS] <INPUT> [FACTORS]...
+
+Arguments:
+  <INPUT>       The GeoTIFF
+  [FACTORS]...  Decimation factors, as gdaladdo takes them (`2 4 8 16`). Without them (or `--levels`), factors of 2, 4, 8... until the overview fits in `--min-size` pixels
+
+Options:
+      --levels <LEVELS>          Decimation factors, comma-separated (`2,4,8`), as `gdal raster overview` takes them
+  -r, --resampling <RESAMPLING>  The resampling: nearest, average, min, max or mode. Refreshing defaults to each overview's own method (its RESAMPLING metadata item)
+      --min-size <MIN_SIZE>      Automatic levels stop at the first overview that fits in this many pixels [default: 256]
+      --external                 Use the external `.ovr` sidecar (gdaladdo's `-ro`) instead of internal overviews
+      --compress <COMPRESS>      The overviews' compression (COMPRESS_OVERVIEW): by default the image's for internal overviews, NONE for external ones
+      --clean                    Delete the overviews (gdaladdo's `-clean`)
+      --refresh                  Recompute existing overviews instead of building new ones
+      --bbox <BBOX>              With `--refresh`, recompute only the overviews over this extent: `xmin,ymin,xmax,ymax` in the raster's CRS (repeatable)
+      --like <LIKE>              With `--refresh`, recompute only the overviews over the extent of these rasters (sources that changed), repeatable
+      --ignore-cog-layout-break  Update a Cloud Optimized GeoTIFF even though that breaks its layout (GDAL's IGNORE_COG_LAYOUT_BREAK=YES open option): it stays a valid GeoTIFF
+  -h, --help                     Print help

@@ -1,0 +1,33 @@
+Exact valid-data footprint of a raster, with holes and disconnected regions
+
+Usage: terrio footprint [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input raster. Its finite, non-nodata pixels define the footprint
+  <OUTPUT>  The output vector dataset
+
+Options:
+  -f, --format <FORMAT>
+          The output format's short name. By default, chosen from the output's extension
+      --nln <NAME>
+          The output layer name (requires a single input layer) [alias: --output-layer]
+      --append
+          Append features to layers of the same name in an existing GeoPackage
+      --overwrite
+          Replace layers of the same name in an existing output, keeping other GeoPackage layers
+  -b, --band <BANDS>
+          Bands from 1, comma-separated. By default, every band
+      --intersection
+          Require every selected band to be valid. By default, at least one must be valid
+      --mask <RASTER>
+          Include only finite, nonzero, non-nodata pixels of this mask's first band, on the input grid
+      --singlepart
+          Emit one polygon feature per connected region, preserving holes and attributes
+      --attribute <NAME=VALUE>
+          Add a text attribute to every feature (repeat for multiple fields)
+      --location-field <LOCATION_FIELD>
+          Field holding the input path (remote URL credentials, query and fragment omitted) [default: location]
+      --no-location
+          Omit the default source-path attribute
+  -h, --help
+          Print help

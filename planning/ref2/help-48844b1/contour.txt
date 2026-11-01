@@ -1,0 +1,22 @@
+Contour lines from a raster band, with interval or fixed elevation levels
+
+Usage: terrio contour [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input elevation raster
+  <OUTPUT>  The output vector dataset
+
+Options:
+  -f, --format <FORMAT>      The output format's short name. By default, chosen from the output's extension
+      --nln <NAME>           The output layer name (requires a single input layer) [alias: --output-layer]
+      --append               Append features to layers of the same name in an existing GeoPackage
+      --overwrite            Replace layers of the same name in an existing output, keeping other GeoPackage layers
+  -b, --band <BAND>          Band to contour, from 1 [default: 1]
+  -i, --interval <INTERVAL>  Positive elevation interval. Supply an interval or fixed levels
+      --offset <OFFSET>      Offset for interval levels [default: 0]
+      --levels <LEVELS>      Fixed elevation levels, comma-separated. Can be combined with an interval
+  -a, --field <FIELD>        Elevation field name [default: ELEV]
+      --3d                   Include elevation in each vertex's Z coordinate
+      --nodata <NODATA>      Override the input nodata value
+      --ignore-nodata        Include declared nodata pixels as data. Non-finite values are always excluded
+  -h, --help                 Print help

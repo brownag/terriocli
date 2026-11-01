@@ -1,0 +1,10 @@
+Inspect native scientific groups, named dimensions and arrays without reading payloads
+
+Usage: terrio mdinfo [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>  netCDF/HDF5 file or local/remote Zarr store
+
+Options:
+      --json  Print the complete group/dimension/array metadata as JSON
+  -h, --help  Print help

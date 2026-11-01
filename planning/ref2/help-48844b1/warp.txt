@@ -1,0 +1,66 @@
+Reproject and resample rasters (like gdalwarp)
+
+Usage: terrio warp [OPTIONS] <PATHS> <PATHS>...
+
+Arguments:
+  <PATHS> <PATHS>...  The input rasters, then the output path. `@FILE` reads input paths from FILE, one per line
+
+Options:
+      --s-srs <CRS>
+          The sources' CRS, overriding what they declare
+      --t-srs <CRS>
+          The output CRS: `EPSG:4326`, WKT, a PROJ string, or a file holding one. By default, the first input's
+      --tr <XRES> <YRES>
+          The output resolution, in output CRS units
+      --te <XMIN> <YMIN> <XMAX> <YMAX>
+          The output extent, in output CRS units (or `--te-srs`)
+      --te-srs <CRS>
+          The CRS of `--te`
+      --ts <WIDTH> <HEIGHT>
+          The output size in pixels; 0 computes one dimension from the other
+      --dst-transform <X0> <A> <B> <Y0> <D> <E>
+          The output geotransform, in GDAL's order, for a rotated output grid (or any affine one): needs `--ts`, and excludes `--te`, `--tr` and `--tap`
+      --tap
+          Align the output extent on multiples of `--tr`
+  -r, --resampling <RESAMPLING>
+          Resampling: near, bilinear, cubic, cubicspline, lanczos, average, rms, mode, min, max, med, q1, q3, sum [default: near]
+      --kernel-version <KERNEL_VERSION>
+          GDAL resampling behavior to reproduce: 3.12 (default) or 3.13 [default: 3.12]
+      --overview <OVERVIEW>
+          Source overview: AUTO, AUTO-n, NONE, or a level numbered from 0 [default: AUTO]
+      --srcnodata <SRCNODATA>
+          Source nodata values (one, or one per band), or `none` to ignore the sources'
+      --dstnodata <DSTNODATA>
+          Output nodata values, or `none`. By default, the source nodata
+      --ot <OT>
+          The output data type (Byte, Int16, UInt16, Int32, UInt32, Float32, Float64...)
+      --cutline <CUTLINE>
+          A vector file whose polygons mask the sources
+      --crop-to-cutline
+          Set the output extent to the cutline's
+      --et <ET>
+          Maximum error of the approximate transformer, in pixels (0: exact). By default 0.125, or 0 with an RPC DEM (`--to RPC_DEM=...`), as gdalwarp
+      --order <ORDER>
+          The order of the polynomial fitted to the first source's GCPs (1, 2 or 3), as `gdalwarp -order`. By default, GDAL's choice
+      --tps
+          Fit thin plate splines to the first source's GCPs, as `gdalwarp -tps`
+      --rpc
+          Georeference the first source by its RPCs (the GeoTIFF RPC tag, or a `_RPC.TXT` or `.RPB` sidecar), as `gdalwarp -rpc`
+      --geoloc
+          Require longitude/latitude geolocation arrays, as `gdalwarp -geoloc`
+      --to <KEY=VALUE>
+          A transformer option, as `gdalwarp -to` takes it: `RPC_HEIGHT=`, `RPC_HEIGHT_SCALE=`, `RPC_DEM=`, `RPC_DEMINTERPOLATION=near|bilinear|cubic`, `RPC_DEM_MISSING_VALUE=`, `RPC_DEM_SRS=`, `RPC_DEM_APPLY_VDATUM_SHIFT=`, `RPC_PIXEL_ERROR_THRESHOLD=`, `RPC_MAX_ITERATIONS=`, or `METHOD=RPC` (as `--rpc`)
+      --wo <KEY=VALUE>
+          A warp option, as `gdalwarp -wo` takes it: `SOURCE_EXTRA=n`, `SAMPLE_STEPS=ALL`, `UNIFIED_SRC_NODATA=YES|NO|PARTIAL`, `SKIP_NOSOURCE=NO` (to warp beyond the footprint of a source with RPCs; `YES` is the default and changes nothing)
+  -f, --format <FORMAT>
+          The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>
+          GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>
+          GeoTIFF/COG tile size
+      --bigtiff
+          Write BigTIFF
+      --co <KEY=VALUE>
+          A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help
+          Print help

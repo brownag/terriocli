@@ -1,0 +1,51 @@
+Read an indexed raster catalog, selecting tiles spatially and compositing in z-order
+
+Usage: terrio catalog [OPTIONS] <INDEX> <OUTPUT>
+
+Arguments:
+  <INDEX>   A GeoPackage/FlatGeobuf tile index or a GTI XML descriptor
+  <OUTPUT>  The raster output
+
+Options:
+      --layer <LAYER>
+          The index layer, required for an index of several layers
+      --location-field <LOCATION_FIELD>
+          String field containing source paths (default location)
+      --sort-field <SORT_FIELD>
+          Z-order field: larger values are drawn last by default
+      --sort-descending
+          Draw smaller sort-field values last
+      --tr <XRES> <YRES>
+          Output pixel resolution in the index CRS
+      --te <XMIN> <YMIN> <XMAX> <YMAX>
+          Output extent in the index CRS
+      --srs <SRS>
+          Assign the index CRS if missing; otherwise must match the index CRS
+      --band-count <BAND_COUNT>
+          Number of output bands (default from the first tile)
+      --ot <OT>
+          Output data type (from an inspected tile; otherwise Byte)
+      --nodata <NODATA>
+          Output nodata, allowing NaN (catalog metadata or an inspected tile; otherwise zero fill)
+      --alpha-band <ALPHA_BAND>
+          An output alpha band, numbered from 1; zero alpha masks the source
+      --cache-size <CACHE_SIZE>
+          Maximum cached source datasets (default 32)
+  -r, --resampling <RESAMPLING>
+          Resampling for mixed grids and CRSs
+      --window <XOFF> <YOFF> <WIDTH> <HEIGHT>
+          Read only this output pixel window
+      --stats
+          Print logical I/O counters as JSON after a window read
+  -f, --format <FORMAT>
+          The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>
+          GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>
+          GeoTIFF/COG tile size
+      --bigtiff
+          Write BigTIFF
+      --co <KEY=VALUE>
+          A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help
+          Print help

@@ -1,0 +1,42 @@
+Create a vector envelope index of vector dataset layers
+
+Usage: terrio vector-index [OPTIONS] <INPUT... OUTPUT>...
+
+Arguments:
+  <INPUT... OUTPUT>...  Input datasets/directories followed by the output. `@FILE` reads input paths
+
+Options:
+  -f, --format <FORMAT>
+          Output vector format (otherwise inferred from the filename) [alias: --of]
+      --output-layer <OUTPUT_LAYER>
+          Output layer name. Raster: output basename; vector: tileindex [alias: --nln]
+      --location-name <LOCATION_NAME>
+          Field containing source locations [default: location]
+      --absolute-path
+          Store absolute local source paths
+      --recursive
+          Scan subdirectories too
+      --filename-filter <FILENAME_FILTERS>
+          Filename pattern (* and ?) for directory entries, repeatable
+      --output-crs <OUTPUT_CRS>
+          Target CRS (warped raster extent or transformed vector corners)
+      --source-crs-field-name <SOURCE_CRS_FIELD>
+          Add a field containing each original source CRS
+      --source-crs-format <SOURCE_CRS_FORMAT>
+          auto, WKT, EPSG or PROJ [default: auto]
+      --metadata <METADATA>
+          Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable
+      --overwrite
+          Atomically replace a single-file output. Multi-file formats need a new basename
+      --source-layer-name <LAYERS>
+          Select layers with these names across the inputs, repeatable
+      --source-layer-index <LAYER_INDEXES>
+          Add original zero-based source layer numbers, repeatable
+      --accept-different-crs
+          Accept differing source CRSs without reprojection
+      --accept-different-schemas
+          Accept differing source field schemas
+      --dataset-name-only
+          Omit the comma and layer index from locations
+  -h, --help
+          Print help

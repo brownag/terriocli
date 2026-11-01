@@ -1,0 +1,13 @@
+Move or rename a file or directory (like `gdal vsi move`): the source is deleted only once it was copied in full
+
+Usage: terrio vsi move [OPTIONS] <SOURCE> <DESTINATION>
+
+Arguments:
+  <SOURCE>       The file or directory to move
+  <DESTINATION>  The destination: an existing directory to move into, or the new name
+
+Options:
+  -q, --quiet  Print nothing on success
+      --json   Print what was done as JSON on standard output
+      --stats  Print the HTTP requests sent and bytes received to standard error
+  -h, --help   Print help

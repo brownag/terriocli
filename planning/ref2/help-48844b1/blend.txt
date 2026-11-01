@@ -1,0 +1,18 @@
+Blend two Byte images with alpha and opacity
+
+Usage: terrio blend [OPTIONS] <INPUT> <OVERLAY> <OUTPUT>
+
+Arguments:
+  <INPUT>    Color input raster
+  <OVERLAY>  Overlay raster (same dimensions)
+  <OUTPUT>   Output raster
+
+Options:
+      --operator <OPERATOR>    src-over, hsv-value, multiply, screen, overlay, hard-light, darken, lighten, color-dodge or color-burn [default: src-over]
+      --opacity <OPACITY>      Overlay opacity percentage (0..100) [default: 100]
+  -f, --format <FORMAT>        The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>    GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>  GeoTIFF/COG tile size
+      --bigtiff                Write BigTIFF
+      --co <KEY=VALUE>         A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help                   Print help

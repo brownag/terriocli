@@ -1,0 +1,20 @@
+Create a vector dataset or layer from an OGR_SCHEMA, a template dataset or explicit fields (like gdal vector create)
+
+Usage: terrio create [OPTIONS] <OUTPUT>
+
+Arguments:
+  <OUTPUT>  The dataset to create
+
+Options:
+  -f, --format <FORMAT>                The output format's short name. By default, chosen from the output's extension [alias: --of]
+      --schema <SCHEMA>                An OGR_SCHEMA document, or a file holding one (as `terrio export-schema` writes)
+      --like <DATASET>                 Use the layers of this dataset as templates (their fields, geometry types and CRSs) [alias: --input]
+  -l, --layer <LAYERS>                 The template layers of --like or --schema (repeat for several). By default, every layer [alias: --input-layer]
+      --output-layer <NAME>            The layer name (a single layer; required without --like or --schema) [alias: --nln]
+      --geometry-type <GEOMETRY_TYPE>  The geometry type: GEOMETRY, POINT, LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON or GEOMETRYCOLLECTION (Z, M or ZM suffixes are accepted, not recorded)
+      --crs <CRS>                      The CRS of the layer
+      --fid <FID>                      The FID column name (GeoPackage)
+      --field <NAME:TYPE>              A field, NAME:TYPE[(WIDTH[,PRECISION])], TYPE one of INTEGER, INTEGER64, REAL, STRING, DATE, TIME, DATETIME, BINARY (repeat for several)
+      --update                         Add the layers to an existing GeoPackage
+      --overwrite                      Replace an existing dataset
+  -h, --help                           Print help

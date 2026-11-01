@@ -1,0 +1,17 @@
+List a directory (or describe a file): local, /vsimem/, S3, GCS, Azure, HTTP index pages, zip and tar archives (like `gdal vsi list`)
+
+Usage: terrio vsi list [OPTIONS] <PATH>
+
+Arguments:
+  <PATH>  The directory or file
+
+Options:
+  -l, --long           Use a long listing format: permissions, size, date [alias: --long-listing]
+  -R, --recursive      List subdirectories recursively
+      --depth <DEPTH>  The deepest level listed with -R (1: the directory's own entries)
+      --abs            Print absolute paths [alias: --absolute-path]
+  -f, --of <FORMAT>    Output format: text or json [default: text] [aliases: --format, --output-format]
+      --json           JSON output (as -f json)
+      --tree           With JSON output, nest the entries of directories (`{"name", "entries"}`)
+      --stats          Print the HTTP requests sent and bytes received to standard error
+  -h, --help           Print help

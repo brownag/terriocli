@@ -1,0 +1,20 @@
+Edit the CRS, geometry type and metadata of vector layers, in place in GeoPackages or on output (like gdal vector edit)
+
+Usage: terrio edit [OPTIONS] <INPUT> [OUTPUT]
+
+Arguments:
+  <INPUT>   The input vector dataset
+  [OUTPUT]  The output dataset. Without it, a GeoPackage input is changed in place
+
+Options:
+  -f, --format <FORMAT>                The output format's short name. By default, chosen from the output's extension [alias: --of]
+  -l, --active-layer <NAME>            Change only this layer. By default, every layer [alias: --layer]
+      --crs <CRS>                      Assign this CRS without reprojecting ("none" removes it) [alias: --a-srs]
+      --geometry-type <GEOMETRY_TYPE>  The declared geometry type (GEOMETRY, POINT, LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON, GEOMETRYCOLLECTION, with Z, M or ZM). Geometries are not changed
+      --metadata <KEY=VALUE>           Set a dataset metadata item (repeat for several)
+      --unset-metadata <KEY>           Remove a dataset metadata item (repeat for several)
+      --layer-metadata <KEY=VALUE>     Set a layer metadata item (repeat for several)
+      --unset-layer-metadata <KEY>     Remove a layer metadata item (repeat for several)
+      --unset-fid                      Renumber the features and drop the FID column name (with an output)
+      --overwrite                      Replace an existing output
+  -h, --help                           Print help

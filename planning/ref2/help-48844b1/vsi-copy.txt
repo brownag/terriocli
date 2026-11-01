@@ -1,0 +1,15 @@
+Copy a file, or a directory with -r, between locations; archive members can be copied out (like `gdal vsi copy`)
+
+Usage: terrio vsi copy [OPTIONS] <SOURCE> <DESTINATION>
+
+Arguments:
+  <SOURCE>       The file or directory to copy
+  <DESTINATION>  The destination: an existing directory to copy into, or the new name
+
+Options:
+  -r, --recursive    Copy directories recursively
+      --skip-errors  Go on after a file fails to copy, reporting it
+  -q, --quiet        Print nothing on success
+      --json         Print what was done as JSON on standard output
+      --stats        Print the HTTP requests sent and bytes received to standard error
+  -h, --help         Print help

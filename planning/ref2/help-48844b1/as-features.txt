@@ -1,0 +1,19 @@
+One vector feature per pixel, with band values as fields (like gdal raster as-features)
+
+Usage: terrio as-features [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input raster
+  <OUTPUT>  The output vector dataset
+
+Options:
+  -b, --band <BANDS>                   A band to report, from 1 (repeatable). All bands by default
+      --geometry-type <GEOMETRY_TYPE>  The geometry of the features: none (an attribute table), point (pixel centres) or polygon (pixel squares) [default: none]
+      --skip-nodata                    Leave out the pixels whose first reported band has its nodata value
+      --include-xy                     Add CENTER_X and CENTER_Y fields with the pixel centres
+      --include-row-col                Add ROW and COL fields
+      --output-layer <OUTPUT_LAYER>    The output layer name [default: pixels] [alias: --nln]
+  -f, --format <FORMAT>                The output format's short name. By default, chosen from the output's extension
+      --append                         Add the features to the layer of the same name in an existing output
+      --overwrite                      Replace the layer of the same name in an existing output (other GeoPackage layers stay)
+  -h, --help                           Print help

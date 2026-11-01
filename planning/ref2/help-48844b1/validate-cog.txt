@@ -1,0 +1,11 @@
+Check that a GeoTIFF is a Cloud Optimized GeoTIFF, with the checks and messages of rio-cogeo's cog_validate (GDAL's validate_cloud_optimized_geotiff.py): only headers and chunk offsets are read. The exit status is 1 when the file is not a valid COG
+
+Usage: terrio validate-cog [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>  The file to check: a local path, a `/vsizip/` path or an HTTP(S) or S3 URL
+
+Options:
+      --strict  Treat the warnings (a large image without overviews) as errors
+      --json    Print the result as JSON: validity, errors, warnings, IFD and data offsets, overview factors, GDAL's structural metadata and layout notes
+  -h, --help    Print help

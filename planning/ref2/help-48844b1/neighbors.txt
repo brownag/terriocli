@@ -1,0 +1,21 @@
+Focal statistics and convolution kernels over each pixel's neighbourhood (like gdal raster neighbors)
+
+Usage: terrio neighbors [OPTIONS] --kernel <KERNELS> <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input raster
+  <OUTPUT>  The output path
+
+Options:
+  -b, --band <BAND>            The band to filter, from 1. By default every band is filtered
+      --kernel <KERNELS>       A kernel: u, v, edge1, edge2, sharpen, gaussian, unsharp-masking, equal, or a matrix such as [[0,1,0],[1,1,1],[0,1,0]] (rows in order). Repeat for several output bands per input band
+      --method <METHODS>       How weighted neighbours are combined: sum, mean, min, max, stddev, median or mode. Once for every kernel, or once per kernel. By default sum for kernels whose coefficients sum to zero (u, v, edge1, edge2), mean for others
+      --size <SIZE>            The neighbourhood size: an odd number from 3 to 99 (any for equal; 3 or 5 for gaussian; 5 for unsharp-masking; 3 for the other named kernels)
+      --ot <OT>                The output data type (Float64 by default) [default: Float64]
+      --nodata <NODATA>        The output nodata value: a number, nan, inf, -inf or none. By default the input band's
+  -f, --format <FORMAT>        The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>    GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>  GeoTIFF/COG tile size
+      --bigtiff                Write BigTIFF
+      --co <KEY=VALUE>         A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help                   Print help

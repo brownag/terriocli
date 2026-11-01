@@ -1,0 +1,6 @@
+Serve these commands to AI agents (Claude Code, Claude Desktop, Cursor, VS Code…) as a Model Context Protocol server over standard input and output
+
+Usage: terrio mcp
+
+Options:
+  -h, --help  Print help

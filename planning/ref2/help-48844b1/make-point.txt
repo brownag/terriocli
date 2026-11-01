@@ -1,0 +1,20 @@
+Point geometries from coordinate fields (like gdal vector make-point)
+
+Usage: terrio make-point [OPTIONS] --x <X> --y <Y> <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input vector dataset
+  <OUTPUT>  The output vector dataset
+
+Options:
+  -f, --format <FORMAT>  The output format's short name. By default, chosen from the output's extension
+      --nln <NAME>       The output layer name (requires a single input layer) [alias: --output-layer]
+      --append           Append features to layers of the same name in an existing GeoPackage
+      --overwrite        Replace layers of the same name in an existing output, keeping other GeoPackage layers
+  -l, --layer <LAYER>    The layer to read. By default, the first [alias: --input-layer]
+      --x <X>            The field holding X coordinates
+      --y <Y>            The field holding Y coordinates
+      --z <Z>            The field holding Z coordinates
+      --m <M>            The field holding M values
+      --dst-crs <CRS>    The CRS of the points (assigned, not reprojected). By default, none [aliases: --output-crs, --a-srs]
+  -h, --help             Print help

@@ -1,0 +1,20 @@
+Compare two rasters: files, CRS, geotransform, sizes, bands, pixels, overviews, masks, metadata and subdatasets (like gdal raster compare and gdalcompare.py). The exit status is the number of differences
+
+Usage: terrio compare [OPTIONS] <REFERENCE> <INPUT>
+
+Arguments:
+  <REFERENCE>  The reference (golden) raster
+  <INPUT>      The raster compared with it
+
+Options:
+      --skip-all-optional  Skip every optional comparison: only sizes, band counts, band descriptions, data types, color interpretations, nodata values and pixels are compared. Takes precedence over individual skip flags
+      --skip-binary        Skip the byte-by-byte comparison of the files
+      --skip-crs           Skip the CRS comparison
+      --skip-geotransform  Skip the geotransform comparison
+      --skip-overview      Skip the overview comparison
+      --skip-metadata      Skip the dataset and band metadata comparison (default domain)
+      --skip-rpc           Skip the RPC metadata comparison
+      --skip-geolocation   Skip the GEOLOCATION metadata comparison
+      --skip-subdataset    Skip the subdataset comparison
+      --json               Print the report as JSON: the difference count, the differences, and the pixels compared, differing and the largest absolute difference of every band, overview and mask
+  -h, --help               Print help

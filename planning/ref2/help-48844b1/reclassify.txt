@@ -1,0 +1,17 @@
+Map values or ranges of values to new values (like gdal raster reclassify)
+
+Usage: terrio reclassify [OPTIONS] --mapping <MAPPING> <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The input raster
+  <OUTPUT>  The output path
+
+Options:
+  -m, --mapping <MAPPING>      The mapping, as GDAL writes it: `from=to` entries separated by `;`. `from` is a value, an interval (`[a,b)`, `(a,b]`, `(-inf,b]`...), NO_DATA, NAN or DEFAULT; `to` is a value, NO_DATA or PASS_THROUGH. `@file` reads the entries from a file, one per line (`#` starts a comment)
+      --ot <OT>                The output data type. By default that of the input [alias: --datatype]
+  -f, --format <FORMAT>        The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension [alias: --of]
+      --compress <COMPRESS>    GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG
+      --tile-size <TILE_SIZE>  GeoTIFF/COG tile size
+      --bigtiff                Write BigTIFF
+      --co <KEY=VALUE>         A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO)
+  -h, --help                   Print help

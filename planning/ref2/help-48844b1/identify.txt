@@ -1,0 +1,14 @@
+Identify many datasets from bounded headers, without decoding their payloads
+
+Usage: terrio identify [OPTIONS] <INPUTS>...
+
+Arguments:
+  <INPUTS>...  Input files, local dataset directories or individual remote objects
+
+Options:
+  -r, --recursive        Recursively scan local directories, stopping at recognized dataset directories
+      --force-recursive  Also descend into recognized directories, such as Zarr stores
+      --deep             Permit dataset readers when a bounded header cannot identify the format. Fallback readers may materialize formats without lazy metadata support
+      --report-failures  Include unidentified inputs and I/O failures
+      --json             Emit structured records as JSON
+  -h, --help             Print help

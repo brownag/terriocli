@@ -1,0 +1,35 @@
+Query pixel values at pixel/line or georeferenced positions, from arguments, standard input or a vector dataset (like gdal raster pixel-info and gdallocationinfo)
+
+Usage: terrio pixel-info [OPTIONS] <INPUT> [X Y]...
+
+Arguments:
+  <INPUT>   The raster to query
+  [X Y]...  Positions: column and line (or X and Y with --position-crs), as `X Y` pairs or `X,Y`. Read from standard input (an `X Y` pair per line, with any text after it reported as extra input) when neither these nor --position-dataset are given
+
+Options:
+  -p, --position <X,Y>
+          A position, `X,Y` (repeat for several) [alias: --pos]
+      --position-crs <pixel|dataset|CRS>
+          What positions are in: `pixel` (column, line; the default), `dataset` (the raster's CRS) or a CRS (`EPSG:4326`, `WGS84`, WKT...), X being the longitude or easting. For --position-dataset, the layer's CRS by default
+      --position-dataset <PATH>
+          A vector dataset whose points (or the centroids of other geometries) are the positions
+  -l, --layer <LAYER>
+          The layer of --position-dataset (required when it has several) [alias: --input-layer]
+      --include-field <INCLUDE_FIELDS>
+          Fields of --position-dataset copied to the output: names, `ALL` (the default) or `NONE`
+  -b, --band <BANDS>
+          Bands to query, from 1 (repeat, or comma-separated). By default, all bands
+      --overview <OVERVIEW>
+          Query this overview (from 0) instead of full resolution; positions stay full-resolution [alias: --ovr]
+  -r, --resampling <RESAMPLING>
+          nearest (the default), bilinear, cubic or cubicspline [default: nearest]
+      --promote-pixel-value-to-z
+          Put the pixel value as the Z of GeoJSON points (a single band)
+  -f, --format <FORMAT>
+          The output format: geojson (gdal raster pixel-info's default), csv, text (gdallocationinfo's report), value (gdallocationinfo -valonly) or json. With --output, a vector format's short name, by default from the output's extension [alias: --of]
+      --field-sep <SEP>
+          The separator of values for `--format value` (a line break by default)
+  -o, --output <OUTPUT>
+          Write to this file rather than standard output: GeoJSON (`.json`, `.geojson`), CSV (`.csv`) or another vector format, as a layer of points
+  -h, --help
+          Print help

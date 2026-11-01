@@ -1,0 +1,12 @@
+Print the OGR_SCHEMA JSON of a vector dataset (like gdal vector export-schema)
+
+Usage: terrio export-schema [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>  The input vector dataset
+
+Options:
+  -l, --layer <LAYERS>   Only these layers (repeat for several). By default, every layer [alias: --input-layer]
+  -o, --output <OUTPUT>  Write the schema to this file instead of standard output
+      --overwrite        Replace an existing schema output
+  -h, --help             Print help
