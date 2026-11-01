@@ -32,7 +32,7 @@ Circled goal: `G21` in `GOALS.md`. Repo: `/home/andrew/AI/terriocli`, branch `fe
 | 4.2.1 | Classify the complete current terrio command tree | 2 | 4.1.1, 4.1.2 | done (`491bd0a`) |
 | 4.3.1 | Default to native usage and dogfood the full catalog | 3 | 4.1.1, 4.1.2, 4.2.1 | done (`9204c14`) |
 | 4.3.2 | Resolve generated wrapper name collisions and regenerate wrappers | 3 | 4.3.1 | done (`3886d36`) |
-| 4.4.1 | Produce the effects crosswalk and terrio coding-agent prompt | 4 | 4.3.1, 4.3.2 | in progress |
+| 4.4.1 | Produce the effects crosswalk and terrio coding-agent prompt | 4 | 4.3.1, 4.3.2 | done (`8f03b1b`) |
 
 Re-scope 2026-11-01 (user-approved): D-47 adds task 4.3.2 because the `pipeline` leaf's generated
 `terrio_pipeline` name collides with the exported constructor.
@@ -52,6 +52,10 @@ full-catalog acceptance under a blanket fail-closed rule. D-46 records committin
   `R CMD build` + `R CMD check --no-manual` -> Status OK (0 errors/warnings/notes).
   Commits `9204c14`, `3886d36`. `.development/bin/terrio` updated to the 0.6.0 build (the old 0.5.0
   pin now trips the by-design version gate).
+- Wave 4 (2026-11-01): report/prompt only; 150/150 leaf rows verified. Commit `8f03b1b` (plus
+  planning docs `5ab2576`). GOALS.md G21 marked done; G10 left as external watch.
+- Pre-wave drift note: P2 verified terrio HEAD `48efb49` at 11:20; by wave 4 it was `93d8917`
+  (catalog 0.1.1). Built binary/spec remain pinned to `48efb49`; no retargeting.
 
 ## Task reports
 
@@ -111,3 +115,18 @@ full-catalog acceptance under a blanket fail-closed rule. D-46 records committin
 - `make regen` twice: 150 wrappers, byte-identical; `R/terrio_pipeline_cmd.R` present,
   `R/terrio_pipeline.R` absent, `R/pipeline.R` untouched. `make docs` added 25 Rd files and 25
   NAMESPACE exports (including `terrio_pipeline_cmd`).
+
+### 4.4.1 -- Produce the effects crosswalk and terrio coding-agent prompt
+
+- Status: done; commit `8f03b1b`.
+- `planning/ref3/json-usage-effects-crosswalk.md` (535 lines): 150-row leaf table (150 unique keys,
+  0 missing/extra; wrapper column incl. `terrio_pipeline_cmd`), v0.1 field inventory (no effects),
+  three-surface comparison, `vsi`/`lineref`/`filter` mixed groups, conditional/aliasing/idempotency
+  cases, test matrix, bounded upstream model, 10 open questions, evidence index.
+  Statuses: create 116, aligned-read 11, conditional 8, mixed-group-divergence 5, in-place 5,
+  destructive 4, aliasing 1.
+- `planning/TERRIO_EFFECTS_AGENT_PROMPT.md` (140 lines): plan-first handoff with repo boundary,
+  inspect-first step, behavior-based test requirements, full-suite gate, and explicit no push/PR/issue.
+- Findings reported, not fixed: `as-features` input typed `vector_dataset` though terrio reads a
+  raster; terrio HEAD moved `48efb49` -> `93d8917` (catalog 0.1.1) during the orchestration
+  (artifacts stay pinned to the dogfood snapshot).
