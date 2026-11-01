@@ -35,11 +35,11 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
 | Task | Title | Wave | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | 3.1.1 | `R/spec_native.R`: map a `--json-usage` document to spec Usages | 1 | -- | done (b0c889b) |
-| 3.2.1 | `TERRIO_USAGE_SOURCE`: build the spec from either source | 2 | 3.1.1 | pending |
+| 3.2.1 | `TERRIO_USAGE_SOURCE`: build the spec from either source | 2 | 3.1.1 | done (a48e0dd) |
 | 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | pending |
 | 3.4.1 | Parity run and the gap report | 4 | 3.2.1, 3.2.2 | pending |
 
-Wave status: W1 done · W2 pending · W3 pending · W4 pending
+Wave status: W1 done · W2 done · W3 pending · W4 pending
 
 Execution is **serial** (D-33): `.development/` is gitignored, so the binary and the saved dump are
 invisible in worktrees, and `devtools::load_all()` in one worker can load `R/spec_build.R` while
@@ -53,6 +53,9 @@ another writes it. No two workers run at once in this orchestration.
   SKIP 0 / PASS 697. `R CMD check --no-manual`: Status OK. Orchestrator re-ran the acceptance:
   155 native nodes, filtered keys `c("warp","vsi","vsi delete")`, full override set -> 128 entries
   (125 leaves + 3 groups), matching the committed spec count. Commit b0c889b.
+- **W2** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 697. `R CMD check
+  --no-manual`: Status OK. H11 re-verified by the orchestrator (byte-identical apart from `generated`).
+  Commit a48e0dd.
 
 ## Task reports
 
@@ -75,3 +78,21 @@ another writes it. No two workers run at once in this orchestration.
   `nargs 0`, `min 0`, `max 1`, `metavar NULL`; `max_count: null` becomes `2147483647L`; the single
   array default (`retile --tile-size`) stays a list of strings.
 - Deviations: `.native_usage()` takes two arguments, per the task block (the plan prose said three).
+
+## 3.2.1
+
+- Status: done, commit a48e0dd. `R/spec_build.R` (166 lines): `.help_spec(bin, keys)`,
+  `.native_spec_from_bin(bin, keys)`, `.build_spec(bin, source, keys, commit)`,
+  `.spec_document(commands, version, commit, source, date)`. `build/build_specs.R` is now a 40-line
+  wrapper reading `TERRIO_BIN`, `TERRIO_COMMIT`, `TERRIO_USAGE_SOURCE`, `TERRIO_SPEC_KEYS`,
+  `SPEC_OUT`; `make spec-native` added; one `AGENTS.md` line.
+- H11 verified by orchestrator: `SPEC_OUT` rebuild from the 0.5.0 binary == committed spec apart from
+  the `generated` line (exactly 2 diff lines, both that field); `inst/specs/` never modified.
+- Native path verified by orchestrator: `TERRIO_SPEC_KEYS="warp,vsi delete"` -> keys
+  `warp, vsi, vsi delete`, `source: "json-usage"`, `terrio_version: 0.6.0`, and overrides still apply
+  (`warp` family `raster`, `--tr` type `real`, access `none`).
+- `make spec-native` without keys against the 0.5.0 binary fails cleanly (`unexpected argument
+  '--json-usage'`, exit 2, no output file).
+- Gotcha for 3.4.1: the override set is intersected with the leaf filter before
+  `.check_override_keys()`, so a partial build does not report the unbuilt commands as `extra`.
+- `terrio --version` is called once per build, outside the source helpers.
