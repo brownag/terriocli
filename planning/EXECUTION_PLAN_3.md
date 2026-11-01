@@ -52,6 +52,7 @@ means "identical except an enumerated allowlist", not "identical".
 | D-33 | **Serial execution: one worker at a time.** Waves 2-4 each hold a single task. | `.development/` is gitignored (binary and dump are invisible in worktrees), and `devtools::load_all()` in one worker can load `R/spec_build.R` while another writes it. Supersedes the 2-concurrent rule for this orchestration. |
 | D-34 | Parity is a **normalized spec comparison plus an allowlisted wrapper diff**, not a bare `diff -r`. Allowlist classes: precise numeric `type`/`geo_type`, missing `aliases`, missing `repeatable` on open-count options. | A wrapper-only diff cannot see `flag`/`nargs`/`geo_type`/`repeatable`, which `R/job.R` and `R/mcp_schema.R` consume. |
 | D-35 | The mapper emits parser-equivalent types for paths (`string`), letting overrides promote to `dataset`. | `.apply_overrides()` resets `dataset` back to `string` unless `geo_type` is a dataset type; promoting in the mapper would silently break parity. |
+| D-36 | **Re-scope:** terrio 0.6.0's clap long `--help` layout is in scope. `R/spec_parse.R` learns it (task 3.5.1) before the parity run (3.6.1). The build keeps using `--help`, never `-h`. | `-h` prints truncated descriptions, which would silently degrade every wrapper description. The parser must handle what terrio actually prints, and G2 is blocked by the same gap. |
 
 ## 3. Recon notes and hazards
 
@@ -109,6 +110,12 @@ Hazards:
   string-coded enums such as `--resampling` carry only `default: "near"` and no `choices`. The mapper
   must handle both shapes, and the gap report must list the string-coded enums as a coverage gap
   (this is terrio GOALS G8 on the upstream side).
+- **H13 -- terrio 0.6.0 changed the `--help` layout.** `--help` now prints clap's *long* form: the
+  flag line carries no description, the description sits on following indented lines, `[default: ...]`
+  and `[possible values: ...]` occupy their own blocks, and entries are separated by blank lines.
+  `-h` still prints the old condensed form, but with truncated descriptions. `R/spec_parse.R` must
+  learn the long layout from `--help`; switching the build to `-h` would silently degrade every
+  wrapper description. Task 3.5.1 fixes the parser; 3.6.1 re-runs parity.
 
 ## 4. Wave table
 
@@ -117,7 +124,16 @@ Hazards:
 | 1 | Mapper | 3.1.1 `R/spec_native.R` | pre-wave P1-P3 |
 | 2 | Source switch | 3.2.1 `R/spec_build.R`, `build_specs.R`, `Makefile`, `AGENTS.md` | 3.1.1 |
 | 3 | Mapper tests | 3.2.2 `test-spec_native.R` + fixtures | 3.1.1 |
-| 4 | Prove it | 3.3.1 `build/compare_sources.R`, `test-spec_build.R`, `native-usage-gap.md`, `planning/ref2/.gitignore` | 3.2.1, 3.2.2 |
+| 4 | Parity harness | 3.4.1 `build/compare_sources.R`, `test-spec_build.R`, `planning/ref2/.gitignore` | 3.2.1, 3.2.2 |
+| 5 | **Re-scoped: long help layout** | 3.5.1 `R/spec_parse.R` + long-layout fixtures | 3.4.1 |
+| 6 | Prove it | 3.6.1 parity run + `native-usage-gap.md` | 3.5.1 |
+
+**Re-scope record (2026-10-31).** Task 3.4.1 aborted the parity run: terrio 0.6.0 prints clap's *long*
+`--help` layout, and `R/spec_parse.R` only understands the 0.5.0 condensed layout. Measured on the
+125-key set: help 651 args vs native 1974, 106 of 128 commands mismatched, 1333 args present only
+natively; a read-only `-h` walk parses 1973/1974. `--help` is what the spec is built from, so this is
+a parser gap, not a mapper bug. The table gained 3.5.1 (parser) and 3.6.1 (the original parity run and
+report); 3.4.1 keeps the harness and unit tests it had already completed. See H13.
 
 Waves are serial by D-33, so no file-disjointness constraint binds. Each wave still owns one task's
 files exclusively; no two tasks edit the same path (checked against §5 scopes).
@@ -275,11 +291,18 @@ Pre-wave steps (orchestrator):
 - **Acceptance:** `Rscript -e 'devtools::test(filter = "spec_native")'` -> FAIL 0 / SKIP 0, PASS >= 14.
 - **Targeted test:** the same command.
 
-### 3.4.1 -- Parity run and the gap report
+### 3.4.1 -- Parity harness and builder tests (done)
 
+- **Status: done 2026-10-31, commit ea676be.** Delivered `build/compare_sources.R`,
+  `tests/testthat/test-spec_build.R` (21 assertions) and the `!native-usage-gap.md` negation in
+  `planning/ref2/.gitignore`.
+- **Superseded here:** the original steps 3 (run the parity) and 4 (write the gap report) moved to
+  **3.6.1** after the re-scope recorded in §4. Steps 1, 2 and 5 below are the delivered scope; the
+  harness gained an early guard that stops with an explicit message when the built help spec has
+  fewer than half the native argument count (the H13 symptom).
 - **Repo:** `/home/andrew/AI/terriocli`
-- **Files in scope:** create `build/compare_sources.R`, `tests/testthat/test-spec_build.R`,
-  `planning/ref2/native-usage-gap.md`; edit `planning/ref2/.gitignore`. Scratch: `.development/3.4.1/`.
+- **Files in scope:** create `build/compare_sources.R`, `tests/testthat/test-spec_build.R`;
+  edit `planning/ref2/.gitignore`. Scratch: `.development/3.4.1/`.
 - **Depends on:** 3.2.1, 3.2.2.
 - **Spec:**
   1. `planning/ref2/.gitignore`: add `!native-usage-gap.md` so the deliverable is tracked (H10).
@@ -334,11 +357,101 @@ Pre-wave steps (orchestrator):
   explains every `differs` row. `exit=0` must be accompanied by `differs == 0` in the report.
 - **Targeted test:** the acceptance block.
 
+### 3.5.1 -- `R/spec_parse.R` understands clap's long `--help` layout
+
+- **Repo:** `/home/andrew/AI/terriocli`
+- **Files in scope:** edit `R/spec_parse.R`, `tests/testthat/test-spec_parse.R`; create
+  `tests/testthat/fixtures/help-long/` (2-3 captures from the 0.6.0 branch binary). Scratch:
+  `.development/3.5.1/`.
+- **Depends on:** 3.4.1.
+- **Spec:** terrio 0.6.0 prints clap's long layout (H13). Support both layouts in
+  `.parse_terrio_help()`:
+  - an argument or option entry may have its label line alone, with the description on the following
+    indented lines, and entries separated by blank lines;
+  - `[default: ...]` and `[possible values: ...]` may appear as their own indented blocks after the
+    description, and must feed `default_value` and `choices` exactly as the condensed form does;
+  - multi-line descriptions join with a single space; a blank line inside an entry must not truncate
+    the description.
+  Keep the condensed (0.5.0) path byte-identical: the committed captures must parse to the same
+  values as today.
+  Capture three commands with the branch binary directly (`as-features`, `warp`, `vsi delete`) into
+  `tests/testthat/fixtures/help-long/`; the condensed fixtures already in `tests/testthat/fixtures/help/`
+  remain the regression path.
+- **Constraints:** do not change the spec field names or the semantics of the condensed layout. Do not
+  edit `build/`, the overrides, the wrappers, or `inst/specs/`. Do not touch `R/spec_native.R` or
+  `R/spec_build.R`.
+- **Anchors:** `R/spec_parse.R` (`.help_args`, `.help_option_lines`, `.help_block`, `.help_lines`);
+  `tests/testthat/test-spec_parse.R` (187 assertions, the regression baseline);
+  `tests/testthat/fixtures/help/` (condensed captures).
+- **Acceptance:**
+  ```
+  Rscript -e 'devtools::test(filter = "spec_parse")'          # FAIL 0, SKIP 0, PASS >= 187
+  mkdir -p .development/3.5.1
+  TERRIO_BIN=/home/andrew/AI/terriocli/.development/bin/terrio TERRIO_COMMIT=48844b1 \
+    SPEC_OUT=.development/3.5.1/help-050.json make spec
+  diff <(grep -v '"generated"' .development/3.5.1/help-050.json) \
+       <(grep -v '"generated"' inst/specs/terrio_usage.json) > /dev/null && echo "0.5.0 unchanged"
+  TERRIO_BIN=/home/andrew/AI/terrio-targets/main/debug/terrio \
+    TERRIO_USAGE_SOURCE=help SPEC_OUT=.development/3.5.1/help-060.json make spec
+  Rscript -e 'x <- jsonlite::read_json(".development/3.5.1/help-060.json", simplifyVector = FALSE);
+    n <- sum(vapply(x$commands, function(u)
+           length(u$input_arguments) + length(u$output_arguments) +
+           length(u$input_output_arguments), integer(1)));
+    cat("entries:", length(x$commands), "args:", n, "\n");
+    stopifnot(length(x$commands) >= 128, n > 1900)'      # 0.5.0 has 1969
+  ```
+  Both builds must succeed; the 0.5.0 spec must be unchanged; the 0.6.0 help build must produce at
+  least 128 entries and well over 1900 arguments (the pre-fix count was 651).
+- **Targeted test:** `devtools::test(filter = "spec_parse")` plus the acceptance block.
+
+### 3.6.1 -- Parity run and the gap report
+
+- **Repo:** `/home/andrew/AI/terriocli`
+- **Files in scope:** edit `build/compare_sources.R` (only if the run needs it); create
+  `planning/ref2/native-usage-gap.md`. Scratch: `.development/3.6.1/`.
+- **Depends on:** 3.5.1.
+- **Spec:** the original 3.4.1 steps 3 and 4, plus the questions resolved in `STATE_3.md`:
+  1. Run `build/compare_sources.R` against the branch binary and record the exact exit code, counts
+     and the `-version` string.
+  2. `planning/ref2/native-usage-gap.md` with exactly `## Binary`, `## Summary`, `## Fields`,
+     `## Wrapper diff`, `## For the upstream PR`, in that order. `## Fields` has one row per spec
+     field with `supplied`/`derivable`/`not supplied` and the owner (mapper, overrides, upstream).
+     `## For the upstream PR` lists only what terrio must add, with the terriocli consequence.
+  3. Report every `differs` row. The three known residual command mismatches from the worker's `-h`
+     probe (`crs` `s`/`t` vs `s_coord_epoch`/`t_coord_epoch`, `dem` bucket placement, `sieve`
+     numeric flags `-4`/`-8`) are expected to appear if 3.5.1 did not cover them; record them rather
+     than patching the mapper.
+- **Constraints:** do not edit `R/spec_parse.R`, `R/spec_native.R`, `R/spec_build.R`,
+  `R/generate.R`, `build/access_overrides.json`, `inst/specs/`, the wrappers, or anything in
+  `/home/andrew/AI/terrio`. Do not widen the D-34 allowlist to make the run green.
+- **Anchors:** `build/compare_sources.R`; `planning/ref2/drift-704f4d6.md` (report style);
+  `R/spec_build.R`; `docs/spec-format.md` §Arg.
+- **Acceptance:** the original 3.4.1 block (steps 3-4), unchanged:
+  ```
+  rc=0
+  TERRIO_BIN=/home/andrew/AI/terrio-targets/main/debug/terrio TERRIO_COMMIT=f39700f \
+    Rscript build/compare_sources.R || rc=$?
+  echo "exit=$rc"; echo "rc=$rc" > .development/3.6.1/rc
+  test -s planning/ref2/native-usage-gap.md
+  for h in '## Binary' '## Summary' '## Fields' '## Wrapper diff' '## For the upstream PR'; do
+    grep -q "^$h" planning/ref2/native-usage-gap.md || echo "missing: $h";
+  done
+  Rscript -e 'devtools::test(filter = "spec_build")'   # FAIL 0, SKIP 0
+  test -z "$(git status --porcelain inst/specs/ R/terrio_*.R)"
+  git check-ignore -q planning/ref2/native-usage-gap.md && echo "STILL IGNORED (H10)" || echo "tracked"
+  ```
+  `exit=1` is acceptable **only if** `## Summary` states the `differs` count and `## Fields` explains
+  every `differs` row. `exit=0` requires `differs == 0`. `missing:` lines are failures.
+- **Targeted test:** the acceptance block.
+
 ## 6. Wave-end checks (orchestrator)
 
 - After W1: `devtools::test()` still 697 PASS; `R CMD check --no-manual` 0/0.
 - After W2: 697 PASS; re-run H11 with `SPEC_OUT` yourself; `R CMD check` 0/0.
 - After W3: 697 + new tests; `R CMD check` 0/0.
-- After W4: same, plus the W4 acceptance block and the observed exit code.
+- After W4: harness and builder tests green; `R CMD check` 0/0.
+- After W5: `devtools::test(filter = "spec_parse")` green; 0.5.0 spec unchanged (re-run yourself);
+  the 0.6.0 help build succeeds with >1900 arguments.
+- After W6: same, plus the W6 acceptance block and the observed exit code.
 - One commit per task, conventional message, no wave numbers.
 - `STATE_3.md` is orchestrator-owned; workers report text only.

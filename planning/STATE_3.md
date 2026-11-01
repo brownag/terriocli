@@ -37,9 +37,17 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
 | 3.1.1 | `R/spec_native.R`: map a `--json-usage` document to spec Usages | 1 | -- | done (b0c889b) |
 | 3.2.1 | `TERRIO_USAGE_SOURCE`: build the spec from either source | 2 | 3.1.1 | done (a48e0dd) |
 | 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | done (40fe442) |
-| 3.4.1 | Parity run and the gap report | 4 | 3.2.1, 3.2.2 | pending |
+| 3.4.1 | Parity harness and builder tests | 4 | 3.2.1, 3.2.2 | done (ea676be) |
+| 3.5.1 | `R/spec_parse.R` understands clap's long `--help` layout | 5 | 3.4.1 | pending |
+| 3.6.1 | Parity run and the gap report | 6 | 3.5.1 | pending |
 
-Wave status: W1 done · W2 done · W3 done · W4 pending
+Wave status: W1 done · W2 done · W3 done · W4 done · W5 pending · W6 pending
+
+**Re-scope (2026-10-31):** 3.4.1 aborted the parity run because terrio 0.6.0 prints clap's long
+`--help` layout and `R/spec_parse.R` only knows the 0.5.0 condensed layout (help 651 args vs native
+1974; 106/128 commands mismatched; 1333 args native-only). 3.5.1 fixes the parser, 3.6.1 runs parity
+and writes the report. See `EXECUTION_PLAN_3.md` §4 and H13. This also means the parser cannot read
+any terrio >= 0.6.0 at all, so G2 is blocked on the same fix.
 
 Execution is **serial** (D-33): `.development/` is gitignored, so the binary and the saved dump are
 invisible in worktrees, and `devtools::load_all()` in one worker can load `R/spec_build.R` while
@@ -58,6 +66,9 @@ another writes it. No two workers run at once in this orchestration.
   Commit a48e0dd.
 - **W3** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 784; the drift and
   spec_native filters alone stay green. `R CMD check --no-manual`: Status OK. Commit 40fe442.
+- **W4** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 805; `spec_build` filter
+  alone -> PASS 21. Commit ea676be. **Parity run blocked**: terrio 0.6.0's long `--help` layout is
+  unreadable by `R/spec_parse.R`. Re-scoped: 3.5.1 (parser) then 3.6.1 (parity + report).
 
 ## Task reports
 
@@ -113,3 +124,19 @@ another writes it. No two workers run at once in this orchestration.
 - No `skip()`, no binary, no network, no writes.
 - Gotcha for 3.4.1: the fixture proves the mapper contract only; real-document quirks (332
   `max_count: null` arguments, one array default) are exercised by the parity run, not here.
+
+## 3.4.1
+
+- Status: done (narrowed), commit ea676be. `build/compare_sources.R`: builds both specs, asserts the
+  key set, emits the 19-field + command-level delta (`same`/`intended`/`differs`/`native-missing`),
+  regenerates wrappers into two `tempfile()` dirs, classifies hunks (all `#' ... Type:` = intended),
+  prints a summary and exits 0/1. `tests/testthat/test-spec_build.R`: 21 assertions.
+  `planning/ref2/.gitignore` now allows `!native-usage-gap.md`.
+- **Blocker found:** the branch binary's `--help` is clap's long layout; the parity run aborted with
+  `Invalid usage 'terrio as-features': arg 'output': update_when_arg_present 'append' names no arg`.
+  Measured on the 125-key set: help 651 args vs native 1974; 106/128 commands mismatched; 1333 args
+  exist only natively. A read-only `-h` walk parses 1973/1974 (residual: `crs`, `dem`, `sieve`).
+- Added an early guard in the harness: if the help spec has fewer than half the native argument
+  count, stop naming `R/spec_parse.R` and the long-layout hypothesis.
+- Re-scoped by the orchestrator: parser fix = 3.5.1, parity + gap report = 3.6.1. The gap report was
+  deliberately not written without run numbers.
