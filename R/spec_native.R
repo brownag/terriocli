@@ -14,6 +14,35 @@
       a$action %in% c("help", "help_short", "help_long", "version"))
 }
 
+# The registry key for an `unknown` argument is the command key plus the clap
+# id, e.g. `sort.method`. Without a command the pair cannot be named, so the
+# argument keeps failing closed.
+.native_fallback_key <- function(a, command) {
+  if (is.null(command) || is.null(a$name)) {
+    NA_character_
+  } else {
+    paste0(command, ".", a$name)
+  }
+}
+
+# Every `unknown`-typed argument in a command tree, keyed `command.arg`, in
+# document order. Used to reject stale registry entries before mapping.
+.native_unknown_ids <- function(tree) {
+  ids <- character()
+  for (key in names(tree)) {
+    node <- tree[[key]]
+    if (length(node$subcommands)) {
+      next
+    }
+    for (a in node$arguments) {
+      if (!.native_metadata_arg(a) && identical(a$type, "unknown")) {
+        ids <- c(ids, paste0(key, ".", a$name))
+      }
+    }
+  }
+  ids
+}
+
 #' Walk a `--json-usage` document depth first, keyed by command path
 #'
 #' Internal. Returns `key -> node` in document order, where `key` is the
@@ -65,9 +94,11 @@
 #' Map one native argument to a spec Arg
 #'
 #' Internal. `position` is the 0-based positional index, or `NULL` for options.
-#' `command` is the flattened command key used in error messages.
+#' `command` is the flattened command key used in error messages and in the
+#' `command.arg` lookup into `fallbacks`, a named character vector of explicitly
+#' resolved spec types for `unknown` payload types.
 #' @noRd
-.native_arg <- function(a, position, command = NULL) {
+.native_arg <- function(a, position, command = NULL, fallbacks = character()) {
   positional <- !is.null(a$position)
   short <- if (is.null(a$short) || !nzchar(a$short)) NULL else paste0("-", a$short)
   long <- if (is.null(a$long) || !nzchar(a$long)) NULL else paste0("--", a$long)
@@ -79,6 +110,14 @@
   )
   raw_type <- if (is.null(a$type)) "string" else a$type
   type <- unname(types[raw_type])
+  if (identical(raw_type, "unknown")) {
+    # An explicit exception only, never an inferred type. `.native_spec()`
+    # rejects entries that do not name a real `unknown` argument.
+    key <- .native_fallback_key(a, command)
+    if (!is.na(key) && key %in% names(fallbacks)) {
+      type <- unname(fallbacks[[key]])
+    }
+  }
   if (length(type) != 1L || is.na(type)) {
     stop("Unknown native argument type `", raw_type, "` for argument `",
          if (is.null(a$name)) "" else a$name, "`",
@@ -172,7 +211,7 @@
 #' subcommands) carry `subalgorithms` and no arguments. Flat `arguments` land
 #' in `input_arguments` as a draft; the override layer owns the final buckets.
 #' @noRd
-.native_usage <- function(node, key) {
+.native_usage <- function(node, key, fallbacks = character()) {
   subs <- node$subcommands
   group <- length(subs) > 0L
 
@@ -187,7 +226,7 @@
       pos <- counter
       counter <- counter + 1L
     }
-    args[[length(args) + 1L]] <- .native_arg(a, pos, key)
+    args[[length(args) + 1L]] <- .native_arg(a, pos, key, fallbacks)
   }
 
   path <- unlist(node$path, use.names = FALSE)
@@ -219,12 +258,24 @@
 #' Map a `--json-usage` document to a spec command list
 #'
 #' Internal. `keep` is the set of leaf command keys to build; group parents with
-#' a kept descendant are included. Overrides are applied later.
+#' a kept descendant are included. `fallbacks` maps explicit `command.arg`
+#' exceptions for `unknown` payload types to spec types; every key must name an
+#' `unknown` argument in the document or it is a stale exception. Overrides are
+#' applied later.
 #' @noRd
-.native_spec <- function(doc, keep) {
+.native_spec <- function(doc, keep, fallbacks = character()) {
   tree <- .native_tree(doc)
+  stale <- setdiff(names(fallbacks), .native_unknown_ids(tree))
+  if (length(stale)) {
+    stop(
+      "Native type fallback keys do not name unknown-typed arguments in the ",
+      "usage document:\n",
+      paste0("  - ", stale, collapse = "\n"),
+      call. = FALSE
+    )
+  }
   keys <- .native_key_set(names(tree), keep)
-  commands <- lapply(keys, function(k) .native_usage(tree[[k]], k))
+  commands <- lapply(keys, function(k) .native_usage(tree[[k]], k, fallbacks))
   names(commands) <- keys
   list(commands = commands)
 }

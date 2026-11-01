@@ -400,3 +400,88 @@ test_that("native_usage does not mutate its input node", {
   expect_identical(first, second)
   expect_identical(node$arguments[[1]]$name, "paths")
 })
+
+test_that("native_arg resolves only explicitly registered unknown types", {
+  method <- list(
+    name = "method", long = "method", type = "unknown",
+    choices = list("hilbert", "strtree")
+  )
+
+  resolved <- .native_arg(method, NULL, "sort", c("sort.method" = "string"))
+  expect_identical(resolved$type, "string")
+  expect_identical(resolved$geo_type, "string")
+  expect_identical(resolved$choices, list("hilbert", "strtree"))
+
+  # A registry is an exact `command.arg` exception, never a blanket switch.
+  expect_error(
+    .native_arg(method, NULL, "overlay", c("sort.method" = "string")),
+    "Unknown native argument type `unknown` for argument `method` in command `overlay`.",
+    fixed = TRUE
+  )
+  expect_error(
+    .native_arg(method, NULL, "sort", c("sort.other" = "string")),
+    "Unknown native argument type `unknown` for argument `method` in command `sort`.",
+    fixed = TRUE
+  )
+  # Without a command the pair cannot be named, so it cannot be resolved.
+  expect_error(
+    .native_arg(method, NULL, NULL, c("sort.method" = "string")),
+    "Unknown native argument type `unknown` for argument `method`.",
+    fixed = TRUE
+  )
+})
+
+test_that("native_usage and native_spec apply registered unknown types", {
+  usage <- .native_usage(
+    native_tree()[["sort"]], "sort", c("sort.method" = "string")
+  )
+  method <- Filter(function(a) a$name == "method", usage$input_arguments)[[1]]
+  expect_identical(method$type, "string")
+  expect_identical(method$choices, list("hilbert", "strtree"))
+  expect_identical(method$default_value, "hilbert")
+  expect_identical(method$nargs, 1L)
+
+  spec <- .native_spec(
+    native_fixture(), "sort", c("sort.method" = "string")
+  )
+  expect_identical(names(spec$commands), "sort")
+  expect_identical(
+    spec$commands[["sort"]]$input_arguments[[1]]$type,
+    "string"
+  )
+
+  # An unlisted `unknown` still fails with command and argument named (D-40).
+  expect_error(
+    .native_spec(native_fixture(), "sort"),
+    "Unknown native argument type `unknown` for argument `method` in command `sort`.",
+    fixed = TRUE
+  )
+})
+
+test_that("native_spec rejects fallback keys that are not unknown arguments", {
+  # Known non-unknown argument: a stale exception.
+  expect_error(
+    .native_spec(
+      native_fixture(), "warp", c("validate-cog.profile" = "string")
+    ),
+    paste0(
+      "Native type fallback keys do not name unknown-typed arguments in the ",
+      "usage document:\n  - validate-cog.profile"
+    ),
+    fixed = TRUE
+  )
+
+  # Absent argument: also stale, and the key is named.
+  expect_error(
+    .native_spec(native_fixture(), "warp", c("nope.missing" = "string")),
+    "  - nope.missing",
+    fixed = TRUE
+  )
+
+  # Validation covers the whole document, so an unknown outside `keep` is a
+  # valid (not stale) registry key.
+  spec <- .native_spec(
+    native_fixture(), "warp", c("sort.method" = "string")
+  )
+  expect_identical(names(spec$commands), "warp")
+})

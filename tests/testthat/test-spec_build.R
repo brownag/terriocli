@@ -139,3 +139,143 @@ test_that("build_spec rejects an unknown source without a call", {
   expect_match(conditionMessage(cnd), "must be one of")
   expect_null(conditionCall(cnd))
 })
+
+# Write a `build/native_type_fallbacks.json` registry and switch into it.
+fallback_root <- function(registry, env = parent.frame()) {
+  root <- withr::local_tempdir(.local_envir = env)
+  dir.create(file.path(root, "build"), recursive = TRUE)
+  jsonlite::write_json(
+    registry, file.path(root, "build", "native_type_fallbacks.json"),
+    auto_unbox = TRUE, pretty = TRUE, null = "null"
+  )
+  withr::local_dir(root, .local_envir = env)
+  invisible(root)
+}
+
+# Captured v0.1 document text for the mocked `--json-usage` call.
+native_usage_text <- function() {
+  paste(
+    readLines(testthat::test_path("fixtures/json-usage/v0.1.json")),
+    collapse = "\n"
+  )
+}
+
+test_that("native_fallbacks loads a flat command.arg registry", {
+  fallback_root(list(
+    "sort.method" = list(type = "string", reason = "Method value_enum."),
+    "overlay.operation" = list(type = "string", reason = "OverlayOperation.")
+  ))
+
+  fb <- .native_fallbacks()
+  expect_identical(
+    fb,
+    c("sort.method" = "string", "overlay.operation" = "string")
+  )
+  expect_identical(.native_fallbacks("build/native_type_fallbacks.json"), fb)
+})
+
+test_that("native_fallbacks rejects malformed entries", {
+  malformed <- function(registry, pattern) {
+    fallback_root(registry)
+    expect_error(.native_fallbacks(), pattern, fixed = TRUE)
+  }
+
+  # The entry itself must be an object.
+  malformed(list("sort.method" = "string"), "must be an object")
+
+  # Only `type` and `reason` are entry keys.
+  malformed(
+    list("sort.method" = list(type = "string", reason = "x", policy = "y")),
+    "has unknown entry key(s): `policy`"
+  )
+
+  # `type` must be one string in the spec vocabulary.
+  malformed(
+    list("sort.method" = list(type = 1, reason = "x")),
+    "needs a `type` in the spec type vocabulary"
+  )
+  malformed(
+    list("sort.method" = list(type = "float", reason = "x")),
+    "needs a `type` in the spec type vocabulary"
+  )
+  malformed(
+    list("sort.method" = list(reason = "x")),
+    "needs a `type` in the spec type vocabulary"
+  )
+
+  # `reason` is required and non-empty.
+  malformed(
+    list("sort.method" = list(type = "string")),
+    "needs a non-empty `reason`"
+  )
+  malformed(
+    list("sort.method" = list(type = "string", reason = "")),
+    "needs a non-empty `reason`"
+  )
+
+  # The registry itself must be an object, not an array.
+  malformed(list("a", "b"), "must be an object keyed by `command.arg`")
+})
+
+test_that("native_fallbacks reports a missing registry", {
+  root <- withr::local_tempdir()
+  withr::local_dir(root)
+
+  expect_error(.native_fallbacks(), "registry not found", fixed = TRUE)
+})
+
+test_that("native_spec_from_bin forwards the fallback registry", {
+  testthat::local_mocked_bindings(
+    run = function(command, args = NULL, ...) {
+      if (!identical(args, "--json-usage")) {
+        stop("unexpected binary call: ", paste(args, collapse = " "))
+      }
+      list(status = 0L, stdout = native_usage_text(), stderr = "")
+    },
+    .package = "processx"
+  )
+
+  spec <- .native_spec_from_bin(
+    "fake-terrio", keys = "sort", fallbacks = c("sort.method" = "string")
+  )
+  expect_identical(names(spec$commands), "sort")
+  method <- Filter(
+    function(a) a$name == "method",
+    spec$commands[["sort"]]$input_arguments
+  )[[1]]
+  expect_identical(method$type, "string")
+  expect_identical(method$choices, list("hilbert", "strtree"))
+
+  # Without the registry entry the same document still fails closed.
+  expect_error(
+    .native_spec_from_bin(
+      "fake-terrio", keys = "sort", fallbacks = character()
+    ),
+    "Unknown native argument type `unknown` for argument `method` in command `sort`.",
+    fixed = TRUE
+  )
+})
+
+test_that("native_spec_from_bin defaults to the loaded registry", {
+  testthat::local_mocked_bindings(
+    .native_fallbacks = function(path = NULL) c("sort.method" = "string"),
+    .package = "terriocli"
+  )
+  testthat::local_mocked_bindings(
+    run = function(command, args = NULL, ...) {
+      list(status = 0L, stdout = native_usage_text(), stderr = "")
+    },
+    .package = "processx"
+  )
+
+  spec <- .native_spec_from_bin("fake-terrio", keys = "sort")
+  expect_identical(
+    spec$commands[["sort"]]$input_arguments[[1]]$name,
+    "input"
+  )
+  method <- Filter(
+    function(a) a$name == "method",
+    spec$commands[["sort"]]$input_arguments
+  )[[1]]
+  expect_identical(method$type, "string")
+})

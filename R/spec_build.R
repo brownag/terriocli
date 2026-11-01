@@ -56,12 +56,63 @@
   list(commands = commands)
 }
 
+#' Load the explicit `unknown` native type fallback registry
+#'
+#' Internal. Reads the tracked `build/native_type_fallbacks.json` registry of
+#' `command.arg -> {type, reason}` entries and returns a named character vector
+#' of spec types. Fails on malformed entries so the mapper only ever resolves
+#' types the registry spells out explicitly.
+#' @noRd
+.native_fallbacks <- function(path = "build/native_type_fallbacks.json") {
+  if (!file.exists(path)) {
+    stop("Native type fallback registry not found: ", path, call. = FALSE)
+  }
+  raw <- jsonlite::read_json(path, simplifyVector = FALSE)
+  if (!is.list(raw) || (length(raw) && is.null(names(raw)))) {
+    stop("Native type fallback registry must be an object keyed by ",
+         "`command.arg`: ", path, call. = FALSE)
+  }
+
+  out <- character(length(raw))
+  names(out) <- names(raw)
+  for (i in seq_along(raw)) {
+    key <- names(raw)[[i]]
+    entry <- raw[[i]]
+    if (!is.list(entry) || is.null(names(entry))) {
+      stop("Native type fallback `", key, "` must be an object with `type` ",
+           "and `reason`.", call. = FALSE)
+    }
+    extra <- setdiff(names(entry), c("type", "reason"))
+    if (length(extra)) {
+      stop("Native type fallback `", key, "` has unknown entry key(s): ",
+           paste0("`", extra, "`", collapse = ", "), ".", call. = FALSE)
+    }
+    type <- entry$type
+    if (!is.character(type) || length(type) != 1L || is.na(type) ||
+        !type %in% .arg_types) {
+      stop("Native type fallback `", key, "` needs a `type` in the spec type ",
+           "vocabulary (", paste(.arg_types, collapse = ", "), ").",
+           call. = FALSE)
+    }
+    reason <- entry$reason
+    if (!is.character(reason) || length(reason) != 1L || is.na(reason) ||
+        !nzchar(trimws(reason))) {
+      stop("Native type fallback `", key, "` needs a non-empty `reason`.",
+           call. = FALSE)
+    }
+    out[[i]] <- type
+  }
+  out
+}
+
 #' Build spec commands from terrio's `--json-usage` output
 #'
 #' Internal. Runs the binary once and maps the document with `.native_spec()`.
-#' A NULL `keys` keeps every leaf command.
+#' A NULL `keys` keeps every leaf command. `fallbacks` is the explicit
+#' `command.arg` type registry for `unknown` payload types.
 #' @noRd
-.native_spec_from_bin <- function(bin, keys = NULL) {
+.native_spec_from_bin <- function(bin, keys = NULL,
+                                  fallbacks = .native_fallbacks()) {
   res <- processx::run(bin, "--json-usage", error_on_status = FALSE)
   if (res$status != 0L) {
     msg <- trimws(res$stderr)
@@ -76,7 +127,7 @@
       tree, function(node) length(node$sub_algorithms) == 0L, logical(1)
     )]
   }
-  .native_spec(doc, keys)
+  .native_spec(doc, keys, fallbacks)
 }
 
 #' Build a complete terrio spec from one source

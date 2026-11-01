@@ -1,0 +1,46 @@
+{
+  "clean-coverage.merge_strategy": {
+    "type": "string",
+    "reason": "clap id merge_strategy binds terrio::ops::coverage_clean::CoverageMergeStrategy, parsed by its FromStr impl (longest-border, max-area, min-area, min-index); a textual grammar choice, not a clap value_enum."
+  },
+  "footprint.attributes": {
+    "type": "string",
+    "reason": "clap id attributes is Vec<(String, String)> with value_name = \"NAME=VALUE\" and value_parser = parse_footprint_attribute; each value is a textual NAME=VALUE pair."
+  },
+  "gti-create.resolution": {
+    "type": "string",
+    "reason": "GtiOptions.resolution is Option<[f64; 2]> parsed by value_parser = pair; the surface spelling is a textual x,y pair."
+  },
+  "gti-create.bbox": {
+    "type": "string",
+    "reason": "GtiOptions.bbox is Option<[f64; 4]> parsed by value_parser = bounds, the GDAL xmin,ymin,xmax,ymax textual form."
+  },
+  "layer-algebra.operation": {
+    "type": "string",
+    "reason": "layer-algebra operation binds terrio::ops::layer_algebra::LayerAlgebraOperation without value_enum; the parser is its FromStr impl over textual operation names (intersection, union, sym-difference, identity, update, clip, erase)."
+  },
+  "overlay.operation": {
+    "type": "string",
+    "reason": "overlay operation binds OverlayOperation with value_enum; clap reports the enum parser as unknown, and the payload choices (intersection, union, difference, symmetric-difference) are preserved."
+  },
+  "pipeline.input_kind": {
+    "type": "string",
+    "reason": "pipeline input_kind is Option<InputKind> from terrio::ops::pipeline, parsed by its FromStr impl over textual family names (auto, raster, vector)."
+  },
+  "raster-index.resolution": {
+    "type": "string",
+    "reason": "RasterIndexOptions.resolution is Option<[f64; 2]> parsed by value_parser = pair; the surface spelling is a textual x,y pair."
+  },
+  "raster-index.bbox": {
+    "type": "string",
+    "reason": "RasterIndexOptions.bbox is Option<[f64; 4]> parsed by value_parser = bounds, the GDAL xmin,ymin,xmax,ymax textual form."
+  },
+  "rename-layer.replacement_character": {
+    "type": "string",
+    "reason": "rename-layer replacement_character is Option<char> with value_name = \"CHAR\"; clap reports the char parser as unknown, and one character is textual input."
+  },
+  "sort.method": {
+    "type": "string",
+    "reason": "sort method binds the Method enum with value_enum (hilbert, strtree); clap reports the enum parser as unknown, and the payload choices are preserved."
+  }
+}
