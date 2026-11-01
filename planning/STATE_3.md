@@ -39,10 +39,11 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
 | 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | done (40fe442) |
 | 3.4.1 | Parity harness and builder tests | 4 | 3.2.1, 3.2.2 | done (ea676be) |
 | 3.5.1 | `R/spec_parse.R` understands clap's long `--help` layout | 5 | 3.4.1 | done (74cb514) |
-| 3.6.1 | Parity run and the gap report | 6 | 3.5.1 | done (report written, exit 1) |
-| 3.7.1 | Correct the count-field mapping and re-run parity | 7 | 3.6.1 | pending |
+| 3.6.1 | Parity run and the gap report | 6 | 3.5.1 | done (9eeb895) |
+| 3.7.1 | Correct the count-field mapping and re-run parity | 7 | 3.6.1 | done (4feb5c4) |
 
-Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 done · W7 pending
+Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 done · W7 done ·
+**orchestration 3 complete**
 
 **Re-scope (2026-10-31):** 3.4.1 aborted the parity run because terrio 0.6.0 prints clap's long
 `--help` layout and `R/spec_parse.R` only knows the 0.5.0 condensed layout (help 651 args vs native
@@ -73,6 +74,11 @@ another writes it. No two workers run at once in this orchestration.
 - **W5** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 854; `spec_parse` filter
   alone -> PASS 236. `R CMD check --no-manual`: Status OK. 0.5.0 spec byte-identical; 0.6.0 help
   build 128 entries / 1982 args. Commit 74cb514.
+- **W6** (2026-10-31): parity run exit 1; 128 keys; `differs` 1974 dominated by the count-field defect.
+  Report written. Commit 9eeb895.
+- **W7** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 870; `spec_native` filter
+  alone -> PASS 103. `R CMD check --no-manual`: Status OK. Post-fix parity: `differs` 279,
+  `native-missing` 38, exit 1 (explained). Commit 4feb5c4.
 
 ## Task reports
 
@@ -162,3 +168,35 @@ another writes it. No two workers run at once in this orchestration.
   bucket placement, `sieve` numeric short flags `-4`/`-8`); record, do not patch.
 - Note: unfiltered `make spec` against a 0.6.0 binary still stops on the 25 unclassified commands --
   that is the intended safety net, and G2's job.
+
+## 3.6.1
+
+- Status: done, commit 9eeb895. `planning/ref2/native-usage-gap.md` written with the five sections;
+  artifacts in `.development/3.6.1/` (`run.log`, `delta.tsv`, `wrapper-diff.txt`).
+- Run: exit 1, `terrio 0.6.0` @ `f39700f`, 128 keys, args help 1982 / native 1984.
+- First-pass numbers: `same` 34770, `intended` 1464, `differs` 1974, `native-missing` 38; wrappers
+  122/125 changed, 240 `differs` hunks.
+- Dominant row class: 1697 `min_count`/`max_count` rows caused by the mapper conflating clap
+  `num_args` (values per occurrence) with the spec's occurrence bounds -- a mapper defect, not a
+  payload gap. Re-scoped to 3.7.1 rather than widening the allowlist.
+
+## 3.7.1
+
+- Status: done, commit 4feb5c4. `.native_arg()` now maps native counts to `nargs` only (unbounded ->
+  `nargs 1`, Q1 (c)) and emits occurrence bounds `1/1` positionals, `1/1` required options, `0/1`
+  otherwise. `build/compare_sources.R` gained a `SCRATCH` env var so the post-fix run does not
+  overwrite the pre-fix evidence.
+- Final numbers: `same` 36465, `intended` 1464, `differs` **279**, `native-missing` 38, exit 1.
+  Count-field rows: 1697 -> 0 shared; 8 remain on the four native-only `crs`/`sieve` arguments.
+  Wrapper result unchanged (122/125 files, 240 `differs` hunks) -- the generator reads neither counts
+  nor `nargs`, so this fix cannot change wrappers.
+- Remaining `differs`: 76 on the native-only `crs`/`sieve` arguments, 112 command `description` (110
+  are a trailing period; native emits clap `about`, help carries `long_about`), 39 `type` + 39
+  `geo_type` (36 `integer`->`real`, 3 numeric->`string`), 8 `metavar`, 2 `nargs` (value ranges),
+  3 `subalgorithms`.
+- Conclusion for G20: D-02's "swapping the parser must not change generated wrappers" is false --
+  122 of 125 wrappers change. The changes are overwhelmingly desirable (native declares types) or
+  cosmetic (description punctuation), not evidence of a broken payload. The only true payload gaps
+  are short-flag aliases, explicit `repeatable`, string-coded enum `choices`, and the inability to
+  express value ranges.
+- Orchestration 3 closed: `PASS 870`, `R CMD check` Status OK.
