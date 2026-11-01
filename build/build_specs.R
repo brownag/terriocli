@@ -1,8 +1,8 @@
-# Build inst/specs/terrio_usage.json from either terrio's --help output or its
-# --json-usage document. Run from the package root:
+# Build inst/specs/terrio_usage.json from terrio's --json-usage document (the
+# default) or, explicitly, from its --help output. Run from the package root:
 #   TERRIO_BIN=/path/to/terrio Rscript build/build_specs.R
 # Optional:
-#   TERRIO_USAGE_SOURCE=help|native (default help)
+#   TERRIO_USAGE_SOURCE=native|help (default native; no automatic fallback)
 #   TERRIO_SPEC_KEYS="warp,vsi delete" (default all commands)
 #   SPEC_OUT=path/to/spec.json (default inst/specs/terrio_usage.json)
 # Not part of the installed package. Tests must not source this file.
@@ -15,7 +15,7 @@ if (!nzchar(bin) || !file.exists(bin)) {
 }
 
 source <- Sys.getenv("TERRIO_USAGE_SOURCE", unset = "")
-if (!nzchar(source)) source <- "help"
+if (!nzchar(source)) source <- "native"
 
 keys_raw <- Sys.getenv("TERRIO_SPEC_KEYS", unset = "")
 keys <- if (nzchar(keys_raw)) {

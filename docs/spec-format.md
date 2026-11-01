@@ -2,23 +2,39 @@
 
 The spec file `inst/specs/terrio_usage.json` describes every terrio command that terriocli wraps. Wrappers, argument validation, and the MCP and OpenAI tool schemas are all generated from it. This page is the contract for that file.
 
-The spec is pinned to terrio **main @ 48844b1** (`terrio 0.5.0`).
+The spec is pinned to terrio **main @ 48efb49** (`terrio 0.6.0`), built from the v0.1
+`--json-usage` catalog.
+
+## Spec sources
+
+Native usage JSON is the default source. `make spec` runs `build/build_specs.R`, which calls the
+selected binary once with `--json-usage` and maps the v0.1 document (`schema_version: "0.1"`,
+`program`, `version`, one recursive `command` tree). The resulting spec records
+`source: "json-usage"`.
+
+`TERRIO_USAGE_SOURCE=help` is the explicit alternate. It walks the binary's `--help` text and records
+`source: "help-parse"`. There is no automatic fallback: if the binary rejects `--json-usage`, emits
+non-JSON output, or reports a `schema_version` other than `0.1`, the build stops with an error naming
+the status or observed value and pointing at `TERRIO_USAGE_SOURCE=help`. The native mapper only
+produces parser-level drafts; policy such as `family`, `semantics`, `geo_type`, and `access_mode`
+comes from the overrides file (below).
 
 ## File shape
 
 ```json
 {
-  "terrio_version": "0.5.0",
-  "terrio_commit": "48844b1",
-  "source": "help-parse",
-  "generated": "2026-10-28",
+  "terrio_version": "0.6.0",
+  "terrio_commit": "48efb49",
+  "source": "json-usage",
+  "generated": "2026-11-01",
   "commands": { "<key>": <Usage>, "...": "..." }
 }
 ```
 
 - `<key>` is the command path after `terrio`, space-separated: `"warp"`, `"vsi delete"`, `"filter smrf"`.
 - Group parents (`filter`, `vsi`, `lineref`) appear with `subalgorithms` and no arguments.
-- `source` is `"help-parse"` for specs built from `--help` text. A later version will use `"json-usage"` when terrio emits usage JSON natively.
+- `source` is `"json-usage"` for the default native build and `"help-parse"` for the explicit
+  `TERRIO_USAGE_SOURCE=help` alternate.
 
 ## Usage (one per command)
 
@@ -106,7 +122,10 @@ Used to turn a job into a command line.
 
 ## Overrides file
 
-`build/access_overrides.json` is hand-curated and not generated. Every non-group command key must appear in it. Parsed help supplies the defaults, and the overrides replace them:
+`build/access_overrides.json` is hand-curated and not generated, and it is the policy authority:
+whatever the source, it decides `family`, `semantics`, dataset `geo_type`s, and `access_mode`s.
+Every non-group command key must appear in it. The source supplies parser-level defaults, and the
+overrides replace them:
 
 ```json
 {
@@ -125,3 +144,25 @@ Used to turn a job into a command line.
 - `positionals` (optional) replaces the parsed positionals, in order.
 - `args` patches named options.
 - Arguments not listed default to `access_mode: "none"` with a parser-inferred `geo_type`.
+
+## Native type fallbacks
+
+The v0.1 catalog reports `type: "unknown"` for a few clap arguments whose parsers carry a textual
+grammar. `build/native_type_fallbacks.json` is the hand-curated exception registry and is the only
+way those arguments can be mapped:
+
+```json
+{
+  "sort.method": {
+    "type": "string",
+    "reason": "Method value_enum."
+  }
+}
+```
+
+- Keys are the exact `command.arg` pair (`"overlay.operation"`, not a bare argument name).
+- Every entry is `{type, reason}`; `type` must be in the spec type vocabulary and `reason` must say
+  why the payload cannot type the argument.
+- Registry keys must name real `unknown`-typed arguments in the document; stale keys are errors.
+- An `unknown` argument not listed here stays a hard error naming the command and argument. Types are
+  never guessed from the argument name, help text, or neighbouring arguments.

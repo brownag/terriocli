@@ -108,8 +108,11 @@
 #' Build spec commands from terrio's `--json-usage` output
 #'
 #' Internal. Runs the binary once and maps the document with `.native_spec()`.
-#' A NULL `keys` keeps every leaf command. `fallbacks` is the explicit
-#' `command.arg` type registry for `unknown` payload types.
+#' A NULL `keys` keeps every leaf command (nodes without `subcommands`, in
+#' document order; the `_root` node never counts). `fallbacks` is the explicit
+#' `command.arg` type registry for `unknown` payload types. A binary that
+#' cannot answer `--json-usage`, or answers with a non-v0.1 document, is an
+#' error: there is no automatic fallback to help parsing.
 #' @noRd
 .native_spec_from_bin <- function(bin, keys = NULL,
                                   fallbacks = .native_fallbacks()) {
@@ -118,24 +121,51 @@
     msg <- trimws(res$stderr)
     stop("`terrio --json-usage` exited ", res$status,
          if (nzchar(msg)) paste0(": ", msg) else ".",
+         " This terrio build may not support the v0.1 usage catalog. ",
+         "Use TERRIO_USAGE_SOURCE=help to build the spec from --help.",
          call. = FALSE)
   }
-  doc <- jsonlite::fromJSON(res$stdout, simplifyVector = FALSE)
+
+  doc <- tryCatch(
+    jsonlite::fromJSON(res$stdout, simplifyVector = FALSE),
+    error = function(e) {
+      stop("`terrio --json-usage` did not emit valid JSON: ",
+           conditionMessage(e),
+           " Use TERRIO_USAGE_SOURCE=help to build the spec from --help.",
+           call. = FALSE)
+    }
+  )
+  schema <- doc$schema_version
+  if (!is.null(schema) && !identical(as.character(schema), "0.1")) {
+    stop("Unsupported `terrio --json-usage` schema_version `",
+         as.character(schema), "`; this terriocli build supports `0.1`. ",
+         "Use TERRIO_USAGE_SOURCE=help to build the spec from --help.",
+         call. = FALSE)
+  }
+  if (is.null(doc$command)) {
+    stop("`terrio --json-usage` did not emit a v0.1 usage document ",
+         "(no `command` root). Use TERRIO_USAGE_SOURCE=help to build the ",
+         "spec from --help.", call. = FALSE)
+  }
+
   if (is.null(keys)) {
     tree <- .native_tree(doc)
-    keys <- names(tree)[vapply(
-      tree, function(node) length(node$sub_algorithms) == 0L, logical(1)
-    )]
+    leaves <- vapply(
+      tree, function(node) length(node$subcommands) == 0L, logical(1)
+    )
+    keys <- names(tree)[leaves & names(tree) != "_root"]
   }
   .native_spec(doc, keys, fallbacks)
 }
 
 #' Build a complete terrio spec from one source
 #'
-#' Internal. Filters before validation, applies overrides per command, validates
-#' leaves and checks that the override set matches the built leaves.
+#' Internal. `native` is the default source (`--json-usage`); `help` is the
+#' explicit alternate (`TERRIO_USAGE_SOURCE=help`). Filters before validation,
+#' applies overrides per command, validates leaves and checks that the override
+#' set matches the built leaves.
 #' @noRd
-.build_spec <- function(bin, source = c("help", "native"), keys = NULL,
+.build_spec <- function(bin, source = c("native", "help"), keys = NULL,
                         commit = "unknown") {
   source <- if (length(source)) source[[1L]] else ""
   if (!is.character(source) || !source %in% c("help", "native")) {

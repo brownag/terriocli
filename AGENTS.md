@@ -17,7 +17,10 @@ R interface and agent-safe pipeline engine for the `terrio` CLI.
 - `make test` -- `devtools::test()`.
 - Targeted: `Rscript -e 'devtools::test(filter = "scaffold")'` (filter = test file stem without `test-`).
 - `make spec` / `make regen` -- rebuild the spec and wrappers.
-- `make spec-native` -- build the spec from `--json-usage` (parity tool; `make spec` stays help-parsed until G11).
+- `make spec` builds from terrio's `--json-usage` v0.1 catalog (the default). An older/unsupported
+  binary fails; there is no automatic fallback. Set `TERRIO_USAGE_SOURCE=help` for explicit
+  `--help` parsing.
+- `make spec-native` -- compatibility alias of `make spec` (native is already the default).
 - `make capture` -- capture a terrio help tree (needs `TERRIO_BIN`; `REF=` / `OUT=`).
 - `make drift` -- diff two help trees (`REF=` / `NEW=` / `OLD=`); it fails when drift is found.
 - `make docs` -- roxygen2 documentation. Run by the orchestrator only.

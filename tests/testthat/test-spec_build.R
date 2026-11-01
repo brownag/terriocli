@@ -130,6 +130,42 @@ test_that("build_spec intersects the override set with the kept keys", {
   expect_identical(names(spec$commands), "warp")
 })
 
+test_that("build_spec defaults to native --json-usage", {
+  build_root(list(warp = list(family = "raster")))
+  testthat::local_mocked_bindings(
+    .native_spec_from_bin = function(bin, keys = NULL) {
+      expect_identical(bin, "fake-terrio")
+      expect_null(keys)
+      list(commands = list(warp = fake_usage("warp")))
+    },
+    .help_spec = function(...) stop("help source used by default"),
+    .package = "terriocli"
+  )
+  mock_version_run()
+
+  spec <- .build_spec("fake-terrio", commit = "abc123")
+  expect_identical(spec$source, "json-usage")
+  expect_identical(names(spec$commands), "warp")
+  expect_identical(spec$terrio_version, "0.6.0")
+  expect_identical(spec$terrio_commit, "abc123")
+})
+
+test_that("build_spec source = help is the explicit alternate", {
+  build_root(list(warp = list(family = "raster")))
+  testthat::local_mocked_bindings(
+    .native_spec_from_bin = function(...) stop("native source used for help"),
+    .help_spec = function(bin, keys = NULL) {
+      list(commands = list(warp = fake_usage("warp")))
+    },
+    .package = "terriocli"
+  )
+  mock_version_run()
+
+  spec <- .build_spec("fake-terrio", source = "help", keys = "warp")
+  expect_identical(spec$source, "help-parse")
+  expect_identical(names(spec$commands), "warp")
+})
+
 test_that("build_spec rejects an unknown source without a call", {
   cnd <- tryCatch(
     .build_spec("fake-terrio", source = "bogus"),
@@ -252,6 +288,118 @@ test_that("native_spec_from_bin forwards the fallback registry", {
       "fake-terrio", keys = "sort", fallbacks = character()
     ),
     "Unknown native argument type `unknown` for argument `method` in command `sort`.",
+    fixed = TRUE
+  )
+})
+
+test_that("native_spec_from_bin selects leaves via subcommands in document order", {
+  doc <- list(
+    schema_version = "0.1",
+    unstable = TRUE,
+    program = "terrio",
+    version = "0.6.0",
+    command = list(
+      name = "terrio",
+      path = list("terrio"),
+      arguments = list(),
+      subcommands = list(
+        list(
+          name = "vsi",
+          path = list("terrio", "vsi"),
+          arguments = list(),
+          subcommands = list(
+            list(
+              name = "delete",
+              path = list("terrio", "vsi", "delete"),
+              arguments = list(),
+              subcommands = list()
+            )
+          )
+        ),
+        list(
+          name = "warp",
+          path = list("terrio", "warp"),
+          arguments = list(),
+          subcommands = list()
+        )
+      )
+    )
+  )
+  testthat::local_mocked_bindings(
+    run = function(command, args = NULL, ...) {
+      if (!identical(args, "--json-usage")) {
+        stop("unexpected binary call: ", paste(args, collapse = " "))
+      }
+      list(status = 0L, stdout = jsonlite::toJSON(doc, auto_unbox = TRUE),
+           stderr = "")
+    },
+    .package = "processx"
+  )
+
+  spec <- .native_spec_from_bin("fake-terrio", keys = NULL, fallbacks = character())
+  # Group parents survive, `_root` never does, and document order is kept.
+  expect_identical(names(spec$commands), c("vsi", "vsi delete", "warp"))
+  expect_identical(
+    vapply(spec$commands[["vsi"]]$subalgorithms, function(s) s$name, character(1)),
+    "delete"
+  )
+  expect_length(spec$commands[["warp"]]$subalgorithms, 0L)
+})
+
+test_that("native_spec_from_bin fails clearly on an old binary, no fallback", {
+  testthat::local_mocked_bindings(
+    run = function(command, args = NULL, ...) {
+      list(
+        status = 2L, stdout = "",
+        stderr = "error: unexpected argument '--json-usage' found\n"
+      )
+    },
+    .package = "processx"
+  )
+
+  cnd <- tryCatch(
+    .native_spec_from_bin("old-terrio", keys = "warp", fallbacks = character()),
+    error = identity
+  )
+  expect_s3_class(cnd, "error")
+  expect_match(conditionMessage(cnd), "exited 2")
+  expect_match(conditionMessage(cnd), "unexpected argument '--json-usage'", fixed = TRUE)
+  expect_match(conditionMessage(cnd), "TERRIO_USAGE_SOURCE=help", fixed = TRUE)
+  expect_null(conditionCall(cnd))
+})
+
+test_that("native_spec_from_bin rejects non-JSON output", {
+  testthat::local_mocked_bindings(
+    run = function(command, args = NULL, ...) {
+      list(status = 0L, stdout = "Usage: terrio [OPTIONS] <COMMAND>\n", stderr = "")
+    },
+    .package = "processx"
+  )
+
+  expect_error(
+    .native_spec_from_bin("fake-terrio", keys = "warp", fallbacks = character()),
+    "did not emit valid JSON"
+  )
+})
+
+test_that("native_spec_from_bin rejects an unsupported schema_version", {
+  doc <- list(
+    schema_version = "0.2",
+    command = list(
+      name = "terrio", path = list("terrio"),
+      arguments = list(), subcommands = list()
+    )
+  )
+  testthat::local_mocked_bindings(
+    run = function(command, args = NULL, ...) {
+      list(status = 0L, stdout = jsonlite::toJSON(doc, auto_unbox = TRUE), stderr = "")
+    },
+    .package = "processx"
+  )
+
+  expect_error(
+    .native_spec_from_bin("fake-terrio", keys = NULL, fallbacks = character()),
+    "Unsupported `terrio --json-usage` schema_version `0.2`",
     fixed = TRUE
   )
 })

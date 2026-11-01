@@ -10,8 +10,8 @@ help:
 	@echo ""
 	@echo "Usage: make [target]"
 	@echo ""
-	@echo "  spec               Build inst/specs/terrio_usage.json from terrio help"
-	@echo "  spec-native        Build the spec from --json-usage (parity tool)"
+	@echo "  spec               Build inst/specs/terrio_usage.json from --json-usage"
+	@echo "  spec-native        Alias of spec (native --json-usage is the default)"
 	@echo "  regen              Regenerate R/terrio_*.R wrappers from the spec"
 	@echo "  capture            Capture a terrio help tree (needs TERRIO_BIN; REF=/OUT=)"
 	@echo "  drift              Diff two help trees (REF=/NEW=/OLD=; fails on drift)"
@@ -21,11 +21,14 @@ help:
 	@echo "  clean              Remove build artifacts"
 	@echo ""
 
+# Native --json-usage is the default source. There is no automatic fallback:
+# an unsupported binary fails; use TERRIO_USAGE_SOURCE=help to parse --help.
 spec:
-	@echo "Building terrio usage spec..."
+	@echo "Building terrio usage spec from --json-usage..."
 	@$(R) build/build_specs.R
 	@echo "[OK] Spec built"
 
+# Compatibility alias; native is already the default.
 spec-native:
 	@echo "Building terrio usage spec from --json-usage..."
 	@TERRIO_USAGE_SOURCE=native $(R) build/build_specs.R
