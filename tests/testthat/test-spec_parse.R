@@ -4,6 +4,11 @@ find_arg <- function(args, name) {
   hit[[1]]
 }
 
+fixture_help_long <- function(name) {
+  readLines(testthat::test_path("fixtures/help-long", paste0(name, ".txt")),
+            warn = FALSE)
+}
+
 test_that("warp: one repeatable paths positional with min_count 2", {
   u <- .parse_terrio_help(fixture_help("warp"), "warp")
   expect_equal(u$name, "warp")
@@ -253,4 +258,77 @@ test_that("a group with no arguments does not crash on the name map", {
   u <- .parse_terrio_help(c("Mcp", "", "Usage: terrio mcp", "", "Options:",
                             "  -h, --help  Print help"), "mcp")
   expect_length(u$input_arguments, 0L)
+})
+
+test_that("long layout: as-features parses every entry across blank separators", {
+  u <- .parse_terrio_help(fixture_help_long("as-features"), "as-features")
+  args <- u$input_arguments
+  pos <- Filter(function(a) isTRUE(a$positional), args)
+  expect_equal(vapply(pos, function(a) a$name, character(1)),
+               c("input", "output"))
+  expect_equal(pos[[1]]$description, "The input raster")
+  expect_equal(pos[[2]]$description, "The output vector dataset")
+  gt <- find_arg(args, "geometry_type")
+  expect_equal(gt$default_value, "none")
+  expect_equal(gt$description, paste("The geometry of the features: none",
+    "(an attribute table), point (pixel centres) or polygon (pixel squares)"))
+  expect_false(grepl("[default:", gt$description, fixed = TRUE))
+  ol <- find_arg(args, "output_layer")
+  expect_equal(ol$default_value, "pixels")
+  expect_true("--nln" %in% unlist(ol$aliases))
+  expect_equal(find_arg(args, "skip_nodata")$type, "boolean")
+  expect_equal(find_arg(args, "include_xy")$type, "boolean")
+  expect_length(Filter(function(a) !isTRUE(a$positional), args), 9L)
+})
+
+test_that("long layout: vsi delete parses label-only entries", {
+  u <- .parse_terrio_help(fixture_help_long("vsi-delete"), "vsi delete")
+  expect_equal(find_arg(u$input_arguments, "path")$description,
+               "The file or directory to delete")
+  rec <- find_arg(u$input_arguments, "recursive")
+  expect_equal(rec$flag, "--recursive")
+  expect_equal(rec$aliases[[1]], "-r")
+  expect_equal(find_arg(u$input_arguments, "quiet")$aliases[[1]], "-q")
+  expect_equal(find_arg(u$input_arguments, "json")$type, "boolean")
+  expect_equal(find_arg(u$input_arguments, "stats")$description,
+               "Print the HTTP requests sent and bytes received to standard error")
+  expect_length(Filter(function(a) !isTRUE(a$positional), u$input_arguments), 4L)
+})
+
+test_that("long layout: warp keeps nargs, defaults and positional counts", {
+  u <- .parse_terrio_help(fixture_help_long("warp"), "warp")
+  pos <- Filter(function(a) isTRUE(a$positional), u$input_arguments)
+  expect_length(pos, 1L)
+  expect_equal(pos[[1]]$name, "paths")
+  expect_equal(pos[[1]]$min_count, 2L)
+  expect_equal(pos[[1]]$description,
+               "The input rasters, then the output path. `@FILE` reads input paths from FILE, one per line")
+  tr <- find_arg(u$input_arguments, "tr")
+  expect_equal(tr$nargs, 2L)
+  expect_equal(tr$metavar, "XRES YRES")
+  expect_equal(find_arg(u$input_arguments, "resampling")$default_value, "near")
+  kv <- find_arg(u$input_arguments, "kernel_version")
+  expect_equal(kv$default_value, "3.12")
+  expect_equal(kv$type, "real")
+})
+
+test_that("long layout: an empty line inside an entry does not truncate it", {
+  u <- .parse_terrio_help(
+    c("X", "", "Usage: terrio x [OPTIONS] <INPUT>", "", "Arguments:",
+      "  <INPUT>", "          The first line", "", "          The second line", "",
+      "Options:",
+      "      --mode <MODE>", "          Pick a mode", "", "          [default: a]",
+      "          [possible values: a, b]", "",
+      "      --flag", "          Toggle it", "",
+      "      --other", "          Other"),
+    "x"
+  )
+  expect_equal(find_arg(u$input_arguments, "input")$description,
+               "The first line The second line")
+  m <- find_arg(u$input_arguments, "mode")
+  expect_equal(m$description, "Pick a mode")
+  expect_equal(m$default_value, "a")
+  expect_equal(unlist(m$choices), c("a", "b"))
+  expect_equal(find_arg(u$input_arguments, "flag")$description, "Toggle it")
+  expect_equal(find_arg(u$input_arguments, "other")$description, "Other")
 })

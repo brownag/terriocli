@@ -1,0 +1,25 @@
+Delete a file or directory.
+
+Directories and their contents need -r (like `gdal vsi delete`). Refuses empty paths, roots, the home and current directories, whole buckets, archives and HTTP.
+
+Usage: terrio vsi delete [OPTIONS] <PATH>
+
+Arguments:
+  <PATH>
+          The file or directory to delete
+
+Options:
+  -r, --recursive
+          Delete a directory and everything below it
+
+  -q, --quiet
+          Print nothing on success
+
+      --json
+          Print what was done as JSON on standard output
+
+      --stats
+          Print the HTTP requests sent and bytes received to standard error
+
+  -h, --help
+          Print help (see a summary with '-h')

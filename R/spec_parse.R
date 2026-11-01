@@ -87,15 +87,20 @@
   .help_join(p)
 }
 
-# Lines of the block under heading line `i`, up to the first blank or
-# unindented line.
+# Lines of the block under heading line `i`, up to the first unindented
+# non-blank line. Blank lines are internal: clap's long layout separates
+# entries with them and may also break a description into paragraphs.
 .help_block_at <- function(lines, i) {
   rest <- lines[-seq_len(i)]
-  end <- which(!nzchar(rest) | !startsWith(rest, " "))
-  if (length(end)) rest[seq_len(end[1] - 1)] else rest
+  end <- which(nzchar(rest) & !startsWith(rest, " "))
+  body <- if (length(end)) rest[seq_len(end[1] - 1)] else rest
+  while (length(body) && !nzchar(trimws(body[length(body)]))) {
+    body <- body[-length(body)]
+  }
+  body
 }
 
-# Lines of a `Header:` block, up to the first blank or unindented line.
+# Lines of a `Header:` block, up to the first unindented non-blank line.
 .help_block <- function(lines, header) {
   h <- which(trimws(lines) == header)
   if (!length(h)) {
