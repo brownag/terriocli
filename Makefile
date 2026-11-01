@@ -1,4 +1,4 @@
-.PHONY: help spec regen docs test check clean
+.PHONY: help spec regen capture drift docs test check clean
 
 # Variables
 R := Rscript
@@ -12,6 +12,8 @@ help:
 	@echo ""
 	@echo "  spec               Build inst/specs/terrio_usage.json from terrio help"
 	@echo "  regen              Regenerate R/terrio_*.R wrappers from the spec"
+	@echo "  capture            Capture a terrio help tree (needs TERRIO_BIN; REF=/OUT=)"
+	@echo "  drift              Diff two help trees (REF=/NEW=/OLD=; fails on drift)"
 	@echo "  docs               Build roxygen2 documentation (NAMESPACE, man/)"
 	@echo "  test               Run unit tests via testthat"
 	@echo "  check              Build tarball and run R CMD check"
@@ -27,6 +29,19 @@ regen:
 	@echo "Regenerating terrio wrappers..."
 	@$(R) build/generate_wrappers.R
 	@echo "[OK] Regeneration complete"
+
+# GNU make places command-line variables (e.g. REF=, OUT=, OLD=, NEW=) in the
+# recipe environment, so the scripts read them with Sys.getenv(). No `export`
+# plumbing is needed here.
+capture:
+	@echo "Capturing terrio help tree..."
+	@$(R) build/capture_help.R
+	@echo "[OK] Help tree captured"
+
+drift:
+	@echo "Checking terrio help drift..."
+	@$(R) build/drift.R
+	@echo "[OK] Drift check complete"
 
 docs:
 	@echo "Building roxygen2 documentation..."

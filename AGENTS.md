@@ -17,6 +17,8 @@ R interface and agent-safe pipeline engine for the `terrio` CLI.
 - `make test` -- `devtools::test()`.
 - Targeted: `Rscript -e 'devtools::test(filter = "scaffold")'` (filter = test file stem without `test-`).
 - `make spec` / `make regen` -- rebuild the spec and wrappers.
+- `make capture` -- capture a terrio help tree (needs `TERRIO_BIN`; `REF=` / `OUT=`).
+- `make drift` -- diff two help trees (`REF=` / `NEW=` / `OLD=`); it fails when drift is found.
 - `make docs` -- roxygen2 documentation. Run by the orchestrator only.
 - `make check` -- `R CMD build` and `R CMD check`. Run by the orchestrator only.
 
