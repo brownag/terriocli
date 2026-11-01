@@ -1,0 +1,3 @@
+Serve these commands to AI agents as a Model Context Protocol server
+
+Usage: terrio mcp

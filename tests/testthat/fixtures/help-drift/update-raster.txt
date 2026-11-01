@@ -1,0 +1,17 @@
+Write a raster into an existing GeoTIFF, reprojected to its grid
+
+Usage: terrio update-raster [OPTIONS] <INPUT> <OUTPUT>
+
+Arguments:
+  <INPUT>   The source raster
+  <OUTPUT>  The destination GeoTIFF, updated in place
+
+Options:
+  -r, --resampling <RESAMPLING>
+          The resampling: nearest, bilinear, cubic [default: nearest]
+      --geometry <GEOMETRY>
+          Write only within this geometry: WKT or GeoJSON
+      --no-update-overviews
+          Leave the destination's overviews as they are
+  -h, --help
+          Print help

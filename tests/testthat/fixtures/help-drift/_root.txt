@@ -1,0 +1,13 @@
+Command-line interface for terrio
+
+Usage: terrio <COMMAND>
+
+Commands:
+  update-raster  Write a raster into an existing GeoTIFF, reprojected to its grid
+  vsi            Manage files on local, in-memory, cloud and archive locations
+  mcp            Serve these commands to AI agents as a Model Context Protocol server
+  help           Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version

@@ -1,0 +1,11 @@
+Delete a file, or a directory and its contents with -r
+
+Usage: terrio vsi delete [OPTIONS] <PATH>
+
+Arguments:
+  <PATH>  The file or directory to delete
+
+Options:
+  -r, --recursive  Delete a directory and everything below it
+      --json       Print what was done as JSON on standard output
+  -h, --help       Print help

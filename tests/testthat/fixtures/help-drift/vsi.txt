@@ -1,0 +1,10 @@
+Manage files on local, in-memory (/vsimem/), cloud and archive locations
+
+Usage: terrio vsi <COMMAND>
+
+Commands:
+  delete  Delete a file, or a directory and its contents with -r
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
