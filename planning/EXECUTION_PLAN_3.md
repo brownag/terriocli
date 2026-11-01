@@ -392,7 +392,8 @@ Pre-wave steps (orchestrator):
   diff <(grep -v '"generated"' .development/3.5.1/help-050.json) \
        <(grep -v '"generated"' inst/specs/terrio_usage.json) > /dev/null && echo "0.5.0 unchanged"
   TERRIO_BIN=/home/andrew/AI/terrio-targets/main/debug/terrio \
-    TERRIO_USAGE_SOURCE=help SPEC_OUT=.development/3.5.1/help-060.json make spec
+    TERRIO_USAGE_SOURCE=help TERRIO_SPEC_KEYS="$KEYS" \
+    SPEC_OUT=.development/3.5.1/help-060.json make spec
   Rscript -e 'x <- jsonlite::read_json(".development/3.5.1/help-060.json", simplifyVector = FALSE);
     n <- sum(vapply(x$commands, function(u)
            length(u$input_arguments) + length(u$output_arguments) +
