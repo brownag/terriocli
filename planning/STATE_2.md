@@ -35,11 +35,11 @@ Circled goal: `G1` in `GOALS.md`. Branch: `feat/terriocli-core` (existing; not p
 | --- | --- | --- | --- | --- |
 | 2.1.1 | `R/drift.R`: capture, read and diff a help tree | 1 | -- | done (204a047) |
 | 2.1.2 | Stage the `48844b1` help baseline | 1 | -- | done (6ee3a0c) |
-| 2.2.1 | `make capture` and `make drift` | 2 | 2.1.1, 2.1.2 | pending |
-| 2.2.2 | `tests/testthat/test-drift.R` | 2 | 2.1.1 | pending |
+| 2.2.1 | `make capture` and `make drift` | 2 | 2.1.1, 2.1.2 | done (12cc6df) |
+| 2.2.2 | `tests/testthat/test-drift.R` | 2 | 2.1.1 | done (0098ea5) |
 | 2.3.1 | Capture `v0.6.0` and write the re-pin worklist | 3 | 2.1.2, 2.2.1, 2.2.2 | pending |
 
-Wave status: W1 done · W2 pending · W3 pending
+Wave status: W1 done · W2 done · W3 pending
 
 ## Wave-end verification log
 
@@ -50,6 +50,12 @@ Wave status: W1 done · W2 pending · W3 pending
   full capture independently: 130 keys, `diff -r` against `planning/ref2/help-48844b1` clean.
   Commits: e2a4932 (plan), 6ee3a0c (2.1.2), 204a047 (2.1.1), ab5dbc3 (spec fix: scoped negation).
   Task 2.1.2 found a real spec bug -- `!help-*/` also un-ignored the superseded `help-661ca01/` tree.
+- **W2** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 697; `devtools::test(filter = "drift")`
+  alone -> PASS 72. `R CMD check --no-manual`: Status OK (0/0/0). Orchestrator re-ran the acceptance:
+  capture into a fresh dir -> 130 files, `diff -r` clean; `make drift REF=48844b1` -> `No drift.`, exit 0.
+  Commits: 12cc6df (2.2.1), 0098ea5 (2.2.2).
+  Orchestrator doc fix: `make drift` does not need `TERRIO_BIN` (it reads text trees), so the Makefile
+  help line and `AGENTS.md` now say `REF=` / `NEW=` / `OLD=` instead.
 
 ## Task reports
 
@@ -80,3 +86,33 @@ Wave status: W1 done · W2 pending · W3 pending
 - Spec fix (orchestrator, ab5dbc3): the planned `!help-*/` wildcard re-included `help-661ca01/`
   (129 files) and broke acceptance 2. Scoped to `help-48844b1/`; a future baseline edits this file at
   re-pin time, which is the deliberate act D-18 describes.
+
+## 2.2.1
+
+- Status: done, commit 12cc6df. `build/capture_help.R` (guards `TERRIO_BIN` for unset/missing/
+  non-executable; `OUT` defaults to `planning/ref2/help-$REF`; stops when neither is set);
+  `build/drift.R` (`OLD` defaults to the committed baseline, `NEW` to `help-$REF`; early stop when
+  neither names a directory; `OUT` parent created; `quit()` 0/1 on emptiness). No diff logic in
+  `build/` (H1).
+- `Makefile`: `capture`/`drift` recipes plus help lines and the GNU-make variable comment. `spec`,
+  `regen`, `docs`, `test`, `check`, `clean` untouched; `check` does not include drift (D-18).
+- Verified by orchestrator: capture -> 130 files, `diff -r` clean; `make drift REF=48844b1` -> exit 0,
+  `No drift.`; `make drift NEW=<copy with warp.txt removed>` -> exit 2 listing `- warp`; bare
+  `make drift` -> `Set REF or NEW to the help tree to compare.`
+- Deviation (orchestrator): the `AGENTS.md` and `make help` lines claimed drift needs `TERRIO_BIN`.
+  It does not -- it reads text trees. Both now say `REF=` / `NEW=` / `OLD=`.
+
+## 2.2.2
+
+- Status: done, commit 0098ea5. `tests/testthat/test-drift.R` (17 `test_that` blocks) and five
+  minimal fixtures under `tests/testthat/fixtures/help-drift/`; deliberately independent of the real
+  captures in `fixtures/help/`, which stay untouched.
+- Coverage: key recovery (root, dashed, nested, missing `Usage:`), `.read_help_tree()` keys and both
+  error paths, `.capture_help_tree()` with `local_mocked_bindings()` on `processx::run` (walk order,
+  filenames, non-zero status), one test per diff class, parse failure on one side,
+  `_root`/`mcp` excluded but flagged, identical trees -> `No drift.`, non-empty markdown heading.
+- `devtools::test(filter = "drift")` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 72 (orchestrator re-ran).
+- Deviation: named empty list elements (`list("" = x)`) are a parse error in R, so the `processx::run`
+  mock uses an explicit `<root>` sentinel and maps a bare `--help` to the root help file.
+- Gotcha: fixtures must satisfy the strict parser (two-space separators, `<META>` tokens,
+  `[default: ...]`); a fixture that only tests key recovery still needs a valid `Usage:` line.
