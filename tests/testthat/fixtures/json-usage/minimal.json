@@ -1,0 +1,181 @@
+{
+  "name": "terrio",
+  "full_path": ["terrio"],
+  "description": "Terrio commands",
+  "sub_algorithms": [
+    {
+      "name": "warp",
+      "full_path": ["terrio", "warp"],
+      "description": "Reproject rasters",
+      "sub_algorithms": [],
+      "input_arguments": [
+        {
+          "name": "paths",
+          "flag": null,
+          "positional": true,
+          "type": "path",
+          "description": "Input and output paths",
+          "metavar": "INPUT PATHS",
+          "min_count": 1,
+          "max_count": null
+        },
+        {
+          "name": "t-srs",
+          "flag": "--t-srs",
+          "positional": false,
+          "type": "string",
+          "description": "Output CRS",
+          "metavar": "CRS"
+        },
+        {
+          "name": "tr",
+          "flag": "--tr",
+          "positional": false,
+          "type": "number",
+          "description": "Output resolution",
+          "metavar": "XRES YRES",
+          "min_count": 2,
+          "max_count": 2
+        },
+        {
+          "name": "resampling",
+          "flag": "--resampling",
+          "positional": false,
+          "type": "string",
+          "description": "Resampling method",
+          "metavar": "RESAMPLING",
+          "default": "near",
+          "choices": ["near", "bilinear"]
+        },
+        {
+          "name": "ot",
+          "flag": "--ot",
+          "positional": false,
+          "type": "string",
+          "description": "Output data type",
+          "metavar": "OT",
+          "default": "Byte"
+        },
+        {
+          "name": "tap",
+          "flag": "--tap",
+          "positional": false,
+          "type": "boolean",
+          "description": "Align the output extent to multiples of --tr"
+        },
+        {
+          "name": "layer",
+          "flag": "--layer",
+          "positional": false,
+          "type": "string",
+          "description": "Only these layers",
+          "metavar": "LAYER",
+          "min_count": 0,
+          "max_count": null
+        },
+        {
+          "name": "tile-size",
+          "flag": "--tile-size",
+          "positional": false,
+          "type": "integer",
+          "description": "Output tile size",
+          "metavar": "X Y",
+          "min_count": 2,
+          "max_count": 2,
+          "default": ["256", "256"]
+        }
+      ],
+      "input_output_arguments": [],
+      "output_arguments": [
+        {
+          "name": "output",
+          "flag": null,
+          "positional": true,
+          "type": "path",
+          "description": "The output path",
+          "metavar": "OUTPUT",
+          "min_count": 1,
+          "max_count": 1
+        }
+      ]
+    },
+    {
+      "name": "edit",
+      "full_path": ["terrio", "edit"],
+      "description": "Edit a dataset in place",
+      "sub_algorithms": [],
+      "input_arguments": [
+        {
+          "name": "input",
+          "flag": null,
+          "positional": true,
+          "type": "path",
+          "description": "The input dataset",
+          "metavar": "INPUT",
+          "min_count": 1,
+          "max_count": 1
+        }
+      ],
+      "input_output_arguments": [
+        {
+          "name": "dataset",
+          "flag": null,
+          "positional": true,
+          "type": "path",
+          "description": "The dataset to edit",
+          "metavar": "DATASET",
+          "min_count": 1,
+          "max_count": 1
+        }
+      ],
+      "output_arguments": [
+        {
+          "name": "output",
+          "flag": null,
+          "positional": true,
+          "type": "path",
+          "description": "The output path",
+          "metavar": "OUTPUT",
+          "min_count": 1,
+          "max_count": 1
+        }
+      ]
+    },
+    {
+      "name": "vsi",
+      "full_path": ["terrio", "vsi"],
+      "description": "VSI commands",
+      "sub_algorithms": [
+        {
+          "name": "delete",
+          "full_path": ["terrio", "vsi", "delete"],
+          "description": "Delete a file or directory",
+          "sub_algorithms": [],
+          "input_arguments": [
+            {
+              "name": "path",
+              "flag": null,
+              "positional": true,
+              "type": "path",
+              "description": "The file or directory to delete",
+              "metavar": "PATH",
+              "min_count": 1,
+              "max_count": 1
+            }
+          ],
+          "input_output_arguments": [],
+          "output_arguments": []
+        },
+        {
+          "name": "sozip",
+          "full_path": ["terrio", "vsi", "sozip"],
+          "description": "Create a seek-optimized zip",
+          "sub_algorithms": [],
+          "input_arguments": [],
+          "input_output_arguments": [],
+          "output_arguments": []
+        }
+      ]
+    }
+  ]
+}
