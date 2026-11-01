@@ -96,8 +96,11 @@ Hazards:
   several.
 - **H7 -- booleans return early.** `argument_json()` omits `metavar`/`min_count`/`max_count`/`choices`
   for `SetTrue`/`SetFalse`; emit `nargs = 0`, `min_count = 0`, `max_count = 1` (parser-equivalent).
-- **H8 -- unbounded maxima.** 18 arguments have `max_count: null`, which must become `2147483647L`
-  (`docs/spec-format.md`); `R/mcp_schema.R` errors on `NULL`.
+- **H8 -- count fields mean different things.** Native `min_count`/`max_count` are clap `num_args`
+  (**values per occurrence**); the spec's `min_count`/`max_count` are **occurrence bounds** (0/1 for
+  options). The mapper must derive `nargs` from native and emit spec occurrence bounds that mirror
+  `.parse_terrio_help()`, or every scalar option reports a false difference. Unbounded native maxima
+  (`null`) map to `2147483647L` only where a value range is being described.
 - **H9 -- positional indices are global.** `edit` and `crs` carry positionals in more than one bucket.
   Number positionals with a single counter across `input_arguments` -> `input_output_arguments` ->
   `output_arguments`, in document order, or `.validate_usage()` sees duplicate positions.
@@ -127,6 +130,7 @@ Hazards:
 | 4 | Parity harness | 3.4.1 `build/compare_sources.R`, `test-spec_build.R`, `planning/ref2/.gitignore` | 3.2.1, 3.2.2 |
 | 5 | **Re-scoped: long help layout** | 3.5.1 `R/spec_parse.R` + long-layout fixtures | 3.4.1 |
 | 6 | Prove it | 3.6.1 parity run + `native-usage-gap.md` | 3.5.1 |
+| 7 | **Re-scoped again: count-field mapping** | 3.7.1 fix `.native_arg()` counts, re-run parity, update the report | 3.6.1 |
 
 **Re-scope record (2026-10-31).** Task 3.4.1 aborted the parity run: terrio 0.6.0 prints clap's *long*
 `--help` layout, and `R/spec_parse.R` only understands the 0.5.0 condensed layout. Measured on the
@@ -444,6 +448,54 @@ Pre-wave steps (orchestrator):
   `exit=1` is acceptable **only if** `## Summary` states the `differs` count and `## Fields` explains
   every `differs` row. `exit=0` requires `differs == 0`. `missing:` lines are failures.
 - **Targeted test:** the acceptance block.
+
+### 3.7.1 -- Correct the count-field mapping and re-run parity
+
+- **Repo:** `/home/andrew/AI/terriocli`
+- **Files in scope:** edit `R/spec_native.R`, `tests/testthat/test-spec_native.R`,
+  `planning/ref2/native-usage-gap.md`. Scratch: `.development/3.7.1/`.
+- **Depends on:** 3.6.1.
+- **Why:** the 3.6.1 run reported 1974 `differs` rows, 1697 of them `min_count`/`max_count`. The
+  mapper treated native `min_count`/`max_count` (clap `num_args`: **values per occurrence**) as the
+  spec's `min_count`/`max_count` (**occurrence bounds**). That is a mapper defect, not a payload gap,
+  and it must be fixed before the gap report informs G20.
+- **Spec:**
+  - `.native_arg()`: derive `nargs` from native (`min == max` -> that value; `min < max` -> `min`;
+    absent -> `1`; boolean -> `0`). Emit spec `min_count`/`max_count` as occurrence bounds matching
+    `.parse_terrio_help()` for the same shape: options `0`/`1`, positionals `1`/`1`, booleans
+    `0`/`1`. Keep `repeatable = FALSE` (overrides still patch positionals).
+  - Where native is unbounded (`max_count: null`) and the value is being described as a range, keep
+    `2147483647L` in `nargs` only; never in the occurrence fields.
+  - Update the mapper tests to pin the new convention, including a scalar option, a fixed-arity
+    option (`--tr` 2/2), a variadic positional (`paths` 2/null), and a boolean.
+  - Re-run `build/compare_sources.R`, then update `planning/ref2/native-usage-gap.md` numbers and the
+    `## Fields` explanations. Do not change the report's structure, its five headings, or the
+    "Known residuals" paragraph.
+- **Constraints:** do not edit `R/spec_parse.R`, `R/spec_build.R`, `R/generate.R`,
+  `build/compare_sources.R`, `build/access_overrides.json`, `inst/specs/`, the wrappers, or anything
+  in `/home/andrew/AI/terrio`. Do not widen the D-34 allowlist. If a `differs` row remains after the
+  fix, it stays in the report with its cause.
+- **Anchors:** `R/spec_native.R` `.native_arg()`; `R/spec_parse.R` (the count fields it emits for
+  options, positionals and booleans); `docs/spec-format.md` §Arg; `tests/testthat/test-spec_native.R`.
+- **Acceptance:**
+  ```
+  Rscript -e 'devtools::test(filter = "spec_native")'    # FAIL 0, SKIP 0, PASS >= 87
+  mkdir -p .development/3.7.1
+  rc=0
+  TERRIO_BIN=/home/andrew/AI/terrio-targets/main/debug/terrio TERRIO_COMMIT=f39700f \
+    Rscript build/compare_sources.R || rc=$?
+  echo "exit=$rc"
+  grep -c $'\tdiffers$' .development/3.6.1/delta.tsv    # pre-fix count, for the report
+  grep -c $'\tdiffers$' .development/3.7.1/delta.tsv    # post-fix count
+  test -s planning/ref2/native-usage-gap.md
+  for h in '## Binary' '## Summary' '## Fields' '## Wrapper diff' '## For the upstream PR'; do
+    grep -q "^$h" planning/ref2/native-usage-gap.md || echo "missing: $h";
+  done
+  test -z "$(git status --porcelain inst/specs/ R/terrio_*.R)"
+  ```
+  The `min_count`/`max_count` `differs` rows must drop to zero (or be explained individually), and the
+  report must state both the pre-fix and post-fix counts.
+- **Targeted test:** `devtools::test(filter = "spec_native")` plus the acceptance block.
 
 ## 6. Wave-end checks (orchestrator)
 

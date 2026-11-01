@@ -39,9 +39,10 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
 | 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | done (40fe442) |
 | 3.4.1 | Parity harness and builder tests | 4 | 3.2.1, 3.2.2 | done (ea676be) |
 | 3.5.1 | `R/spec_parse.R` understands clap's long `--help` layout | 5 | 3.4.1 | done (74cb514) |
-| 3.6.1 | Parity run and the gap report | 6 | 3.5.1 | pending |
+| 3.6.1 | Parity run and the gap report | 6 | 3.5.1 | done (report written, exit 1) |
+| 3.7.1 | Correct the count-field mapping and re-run parity | 7 | 3.6.1 | pending |
 
-Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 pending
+Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 done · W7 pending
 
 **Re-scope (2026-10-31):** 3.4.1 aborted the parity run because terrio 0.6.0 prints clap's long
 `--help` layout and `R/spec_parse.R` only knows the 0.5.0 condensed layout (help 651 args vs native
