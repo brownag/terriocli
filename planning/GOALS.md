@@ -1,8 +1,13 @@
 # Project Goals (`planning/GOALS.md`)
 
 Last Updated: 2026-10-31
-Source State: `STATE_1.md`, `BACKLOG.md`, `EXECUTION_PLAN_1.md`, plus a fresh read of the
+Source State: `STATE_1.md`, `STATE_2.md`, `BACKLOG.md`, `EXECUTION_PLAN_1.md`, plus a fresh read of the
 `/home/andrew/AI/terrio` checkout (v0.6.0 tagged 2026-10-31, branch `feat/cli-json-usage1`).
+
+Status (2026-10-31): **G1 is done** -- orchestration 2 shipped `make capture` / `make drift`, committed
+the 130-file baseline, and produced `planning/ref2/drift-704f4d6.md` (25 commands added, 4 options
+added, 2 changed; 24 leaves need classification). The next ranking decision is between G13 (upstream-
+weighted, prototype the native usage build path) and G2 (the v0.6.0 re-pin the worklist unlocks).
 
 Selection heuristic: unblocking leverage, system-wide value, cost of delay, 24h feasibility.
 Custom weight agreed with the user: **upstream work ranks higher** than the default heuristic would
@@ -25,6 +30,10 @@ put it, so goals that prepare or prove the `--json-usage` swap sit above their n
     fixtures with no binary.
   - Known limits: `access_mode` cannot drift in help text (it lives in `build/access_overrides.json`,
     so that is G2); the `v0.6.0` capture itself is not committed, only its worklist.
+  - **Status: done (2026-10-31).** `make capture` reproduces the 130-file baseline byte-for-byte,
+    `make drift` reports 25 added commands / 4 added options / 2 changed descriptions against
+    `v0.6.0`, and `devtools::test(filter = "drift")` covers every change class (72 tests). See
+    `STATE_2.md`. Nothing is circled until the next selection.
   - First action: nothing to prove first — the capture contract is already validated. The 0.5.0
     dev binary reproduces `planning/ref2/help-48844b1/warp.txt` byte-identically (checked
     2026-10-31), and `build/build_specs.R` already contains the tree-walking `run_help`/`read_tree`
