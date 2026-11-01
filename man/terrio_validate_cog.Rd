@@ -2,14 +2,24 @@
 % Please edit documentation in R/terrio_validate_cog.R
 \name{terrio_validate_cog}
 \alias{terrio_validate_cog}
-\title{Check that a GeoTIFF is a Cloud Optimized GeoTIFF, with the checks and messages of rio-cogeo's cog_validate (GDAL's validate_cloud_optimized_geotiff.py): only headers and chunk offsets are read.}
+\title{Check that a GeoTIFF is a Cloud Optimized GeoTIFF.}
 \usage{
-terrio_validate_cog(input = NULL, strict = FALSE, json = FALSE)
+terrio_validate_cog(
+  input = NULL,
+  strict = FALSE,
+  profile = NULL,
+  full_check = NULL,
+  json = FALSE
+)
 }
 \arguments{
 \item{input}{The file to check: a local path, a \verb{/vsizip/} path or an HTTP(S) or S3 URL. Type: dataset. Access: \code{read_only}.}
 
 \item{strict}{Treat the warnings (a large image without overviews) as errors. Type: boolean. Access: \code{none}.}
+
+\item{profile}{Validation rules: rio-cogeo compatibility or GDAL 3.13. Type: string. Default: \code{rio-cogeo}. Choices: "rio-cogeo", "gdal". Access: \code{none}.}
+
+\item{full_check}{In the GDAL profile, inspect every block's leaders, trailers and ordering. Auto enables full checks locally and disables them for remote files. Malformed XML or GDAL metadata exceeding 4 MiB returns an error instead of a verdict. Type: string. Default: \code{auto}. Choices: "auto", "yes", "no". Access: \code{none}.}
 
 \item{json}{Print the result as JSON: validity, errors, warnings, IFD and data offsets, overview factors, GDAL's structural metadata and layout notes. Type: boolean. Access: \code{none}.}
 }
@@ -17,7 +27,7 @@ terrio_validate_cog(input = NULL, strict = FALSE, json = FALSE)
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Check that a GeoTIFF is a Cloud Optimized GeoTIFF, with the checks and messages of rio-cogeo's cog_validate (GDAL's validate_cloud_optimized_geotiff.py): only headers and chunk offsets are read. The exit status is 1 when the file is not a valid COG
+Check that a GeoTIFF is a Cloud Optimized GeoTIFF. Uses the checks and messages of rio-cogeo's cog_validate (GDAL's validate_cloud_optimized_geotiff.py): only headers and chunk offsets are read. The exit status is 1 when the file is not a valid COG.
 
 Access: input (read_only).
 
@@ -27,7 +37,9 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_meta:
+\code{\link[=terrio_check]{terrio_check()}},
 \code{\link[=terrio_formats]{terrio_formats()}},
+\code{\link[=terrio_gpkg_validate]{terrio_gpkg_validate()}},
 \code{\link[=terrio_identify]{terrio_identify()}},
 \code{\link[=terrio_info]{terrio_info()}}
 }

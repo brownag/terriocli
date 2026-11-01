@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_viewshed.R
 \name{terrio_viewshed}
 \alias{terrio_viewshed}
-\title{Single-observer visibility or minimum visible height (like gdal_viewshed)}
+\title{Single-observer visibility or minimum visible height.}
 \usage{
 terrio_viewshed(
   input = NULL,
@@ -28,17 +28,17 @@ terrio_viewshed(
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{ox}{Observer easting in the DEM CRS. Type: string. Access: \code{none}.}
+\item{ox}{Observer easting in the DEM CRS. Type: real. Access: \code{none}.}
 
-\item{oy}{Observer northing in the DEM CRS. Type: string. Access: \code{none}.}
+\item{oy}{Observer northing in the DEM CRS. Type: real. Access: \code{none}.}
 
-\item{oz}{Observer height above the DEM, in elevation units. Type: integer. Default: \code{2}. Access: \code{none}.}
+\item{oz}{Observer height above the DEM, in elevation units. Type: real. Default: \code{2}. Access: \code{none}.}
 
-\item{tz}{Target height above the DEM (NORMAL only). Type: integer. Default: \code{0}. Access: \code{none}.}
+\item{tz}{Target height above the DEM (NORMAL only). Type: real. Default: \code{0}. Access: \code{none}.}
 
-\item{md}{Maximum distance in projected CRS units; zero is unlimited. Also crops the output. Type: integer. Default: \code{0}. Access: \code{none}.}
+\item{md}{Maximum distance in projected CRS units; zero is unlimited. Also crops the output. Type: real. Default: \code{0}. Access: \code{none}.}
 
-\item{cc}{Curvature coefficient (1 minus refraction). 0 disables curvature, 1 disables refraction. Type: string. Access: \code{none}.}
+\item{cc}{Curvature coefficient (1 minus refraction). 0 disables curvature, 1 disables refraction. Type: real. Access: \code{none}.}
 
 \item{om}{NORMAL visibility, DEM minimum visible elevation, or GROUND minimum height above DEM. Type: string. Default: \code{NORMAL}. Access: \code{none}.}
 
@@ -48,9 +48,9 @@ terrio_viewshed(
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
@@ -60,7 +60,7 @@ terrio_viewshed(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Single-observer visibility or minimum visible height (like gdal_viewshed)
+Single-observer visibility or minimum visible height. Like gdal_viewshed.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -70,6 +70,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -88,6 +89,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -95,7 +97,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

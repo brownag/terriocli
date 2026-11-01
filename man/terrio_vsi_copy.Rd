@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_vsi_copy.R
 \name{terrio_vsi_copy}
 \alias{terrio_vsi_copy}
-\title{Copy a file, or a directory with -r, between locations; archive members can be copied out (like \verb{gdal vsi copy})}
+\title{Copy a file or directory between locations.}
 \usage{
 terrio_vsi_copy(
   source = NULL,
@@ -33,7 +33,7 @@ terrio_vsi_copy(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Copy a file, or a directory with -r, between locations; archive members can be copied out (like \verb{gdal vsi copy})
+Copy a file or directory between locations. Directories need -r; archive members can be copied out (like \verb{gdal vsi copy}).
 
 Access: source (read_only); destination (create_or_overwrite).
 
@@ -46,6 +46,10 @@ Other terrio_vsi:
 \code{\link[=terrio_vsi_delete]{terrio_vsi_delete()}},
 \code{\link[=terrio_vsi_list]{terrio_vsi_list()}},
 \code{\link[=terrio_vsi_move]{terrio_vsi_move()}},
+\code{\link[=terrio_vsi_sozip_create]{terrio_vsi_sozip_create()}},
+\code{\link[=terrio_vsi_sozip_list]{terrio_vsi_sozip_list()}},
+\code{\link[=terrio_vsi_sozip_optimize]{terrio_vsi_sozip_optimize()}},
+\code{\link[=terrio_vsi_sozip_validate]{terrio_vsi_sozip_validate()}},
 \code{\link[=terrio_vsi_sync]{terrio_vsi_sync()}}
 }
 \concept{terrio_vsi}

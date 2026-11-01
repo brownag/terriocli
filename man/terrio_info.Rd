@@ -10,6 +10,7 @@ terrio_info(
   stats = FALSE,
   hist = FALSE,
   layer = NULL,
+  oo = NULL,
   driver = NULL
 )
 }
@@ -23,6 +24,8 @@ terrio_info(
 \item{hist}{Compute band histograms as \code{gdalinfo -hist} does: 256 buckets over the type's range for Byte and Int8 bands, otherwise over the band's approximate minimum and maximum (exact with \code{--stats}) widened by half a bucket. Type: boolean. Access: \code{none}.}
 
 \item{layer}{Only these layers of a vector dataset. Type: string. Access: \code{none}.}
+
+\item{oo}{An open option of a vector dataset, as GDAL names it: \code{KEY=VALUE} (the options of \verb{terrio convert --oo}, such as HECRAS \verb{CELL_SUMMARIES=Maximum Water Surface}). Type: string. Access: \code{none}.}
 
 \item{driver}{Open the input with this driver: \code{gdal} uses the GDAL backend (builds with the \code{gdal} feature), as a \verb{GDAL:} prefix on the path does. Type: string. Access: \code{none}.}
 }
@@ -40,7 +43,9 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_meta:
+\code{\link[=terrio_check]{terrio_check()}},
 \code{\link[=terrio_formats]{terrio_formats()}},
+\code{\link[=terrio_gpkg_validate]{terrio_gpkg_validate()}},
 \code{\link[=terrio_identify]{terrio_identify()}},
 \code{\link[=terrio_validate_cog]{terrio_validate_cog()}}
 }

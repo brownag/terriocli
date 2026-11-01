@@ -2,13 +2,11 @@
 % Please edit documentation in R/terrio_filter_sample.R
 \name{terrio_filter_sample}
 \alias{terrio_filter_sample}
-\title{Poisson sampling (PDAL's filters.sample): keep the points at least a radius from those kept before them}
+\title{Poisson sampling (PDAL's filters.sample).}
 \usage{
 terrio_filter_sample(
   input = NULL,
   output = NULL,
-  radius = NULL,
-  voxel = NULL,
   a_srs = NULL,
   bounds = NULL,
   z_range = NULL,
@@ -26,7 +24,9 @@ terrio_filter_sample(
   ply_precision = NULL,
   ept_data_type = NULL,
   ept_bounds = NULL,
-  chunk_points = NULL
+  chunk_points = NULL,
+  radius = NULL,
+  voxel = NULL
 )
 }
 \arguments{
@@ -34,51 +34,51 @@ terrio_filter_sample(
 
 \item{output}{The output: LAS, LAZ, COPC, PLY, E57 or EPT (\code{ept.json}), by its extension. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{radius}{The smallest distance between points. Type: string. Access: \code{none}.}
-
-\item{voxel}{Or the voxel size (the radius is then cell / 2 x sqrt3). Type: string. Access: \code{none}.}
-
 \item{a_srs}{Assign this CRS to the points, without reprojecting (when the file has none or a wrong one). Type: string. Access: \code{none}.}
 
-\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: string. Access: \code{none}.}
+\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: real. Access: \code{none}.}
 
-\item{z_range}{Keep the points with z in this range. Type: string. Access: \code{none}.}
+\item{z_range}{Keep the points with z in this range. Type: real. Access: \code{none}.}
 
-\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: string. Access: \code{none}.}
+\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}.}
 
 \item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
 
-\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: string. Access: \code{none}.}
+\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: \code{none}.}
 
-\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: string. Access: \code{none}.}
+\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: real. Access: \code{none}.}
 
-\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: string. Access: \code{none}.}
+\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: integer. Access: \code{none}.}
 
-\item{point_format}{The output point data record format (0 to 10). By default, the input's (6 to 8 for COPC). Type: string. Access: \code{none}.}
+\item{point_format}{The output point data record format (0 to 10). By default, the input's (6 to 8 for COPC). Type: integer. Access: \code{none}.}
 
 \item{las_version}{The output LAS version, such as 1.2 or 1.4. By default, the input's, raised as the point format needs. Type: string. Access: \code{none}.}
 
-\item{scale}{The scale of the stored X, Y and Z. Type: string. Access: \code{none}.}
+\item{scale}{The scale of the stored X, Y and Z. Type: real. Access: \code{none}.}
 
-\item{offset}{The offset of the stored X, Y and Z. Type: string. Access: \code{none}.}
+\item{offset}{The offset of the stored X, Y and Z. Type: real. Access: \code{none}.}
 
 \item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}.}
 
 \item{ply_encoding}{PLY outputs: ascii (the default, as PDAL's), binary_little_endian or binary_big_endian. Type: string. Access: \code{none}.}
 
-\item{ply_precision}{PLY ASCII outputs: the digits after the decimal point of floats (by default, as many as needed to read the same values back). Type: string. Access: \code{none}.}
+\item{ply_precision}{PLY ASCII outputs: the digits after the decimal point of floats (by default, as many as needed to read the same values back). Type: integer. Access: \code{none}.}
 
 \item{ept_data_type}{EPT outputs: how the nodes' points are stored: laszip (the default, as Entwine), binary or zstandard. Type: string. Access: \code{none}.}
 
-\item{ept_bounds}{EPT outputs: build the octree's cube around these bounds rather than the points' (as Entwine's --bounds), so that points of other files within them can be appended later (--append). Type: string. Access: \code{none}.}
+\item{ept_bounds}{EPT outputs: build the octree's cube around these bounds rather than the points' (as Entwine's --bounds), so that points of other files within them can be appended later (--append). Type: real. Access: \code{none}.}
 
 \item{chunk_points}{The points read and written at a time: point clouds are converted in chunks, in bounded memory, whatever their size (about a million points by default). Type: integer. Default: \code{0}. Access: \code{none}.}
+
+\item{radius}{The smallest distance between points. Type: real. Access: \code{none}.}
+
+\item{voxel}{Or the voxel size (the radius is then cell / 2 x sqrt3). Type: real. Access: \code{none}.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Poisson sampling (PDAL's filters.sample): keep the points at least a radius from those kept before them
+Poisson sampling (PDAL's filters.sample). Keeps the points at least a radius from those kept before them.
 
 Access: input (read_only); output (create_or_overwrite).
 

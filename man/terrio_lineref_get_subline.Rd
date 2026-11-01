@@ -21,9 +21,9 @@ terrio_lineref_get_subline(
 
 \item{parts_layer}{The layer of the parts (-rn). By default, the first. Type: string. Access: \code{none}.}
 
-\item{begin}{The first position (-mb). Type: string. Access: \code{none}.}
+\item{begin}{The first position (-mb). Type: real. Access: \code{none}.}
 
-\item{end}{The last position (-me). Type: string. Access: \code{none}.}
+\item{end}{The last position (-me). Type: real. Access: \code{none}.}
 
 \item{format}{The output format's short name. By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
@@ -46,7 +46,9 @@ Other terrio_vector:
 \code{\link[=terrio_as_features]{terrio_as_features()}},
 \code{\link[=terrio_buffer]{terrio_buffer()}},
 \code{\link[=terrio_centroid]{terrio_centroid()}},
+\code{\link[=terrio_check_coverage]{terrio_check_coverage()}},
 \code{\link[=terrio_clean]{terrio_clean()}},
+\code{\link[=terrio_clean_coverage]{terrio_clean_coverage()}},
 \code{\link[=terrio_combine]{terrio_combine()}},
 \code{\link[=terrio_concat]{terrio_concat()}},
 \code{\link[=terrio_concave_hull]{terrio_concave_hull()}},
@@ -57,6 +59,7 @@ Other terrio_vector:
 \code{\link[=terrio_export_schema]{terrio_export_schema()}},
 \code{\link[=terrio_footprint]{terrio_footprint()}},
 \code{\link[=terrio_is_valid]{terrio_is_valid()}},
+\code{\link[=terrio_layer_algebra]{terrio_layer_algebra()}},
 \code{\link[=terrio_lineref_create]{terrio_lineref_create()}},
 \code{\link[=terrio_lineref_get_coord]{terrio_lineref_get_coord()}},
 \code{\link[=terrio_lineref_get_pos]{terrio_lineref_get_pos()}},
@@ -70,11 +73,13 @@ Other terrio_vector:
 \code{\link[=terrio_set_field_type]{terrio_set_field_type()}},
 \code{\link[=terrio_set_geom_type]{terrio_set_geom_type()}},
 \code{\link[=terrio_simplify]{terrio_simplify()}},
+\code{\link[=terrio_simplify_coverage]{terrio_simplify_coverage()}},
 \code{\link[=terrio_singlepart]{terrio_singlepart()}},
 \code{\link[=terrio_sort]{terrio_sort()}},
 \code{\link[=terrio_sql]{terrio_sql()}},
 \code{\link[=terrio_swap_xy]{terrio_swap_xy()}},
 \code{\link[=terrio_update]{terrio_update()}},
+\code{\link[=terrio_vector_clip]{terrio_vector_clip()}},
 \code{\link[=terrio_vector_index]{terrio_vector_index()}},
 \code{\link[=terrio_vertices]{terrio_vertices()}},
 \code{\link[=terrio_zonal_stats]{terrio_zonal_stats()}}

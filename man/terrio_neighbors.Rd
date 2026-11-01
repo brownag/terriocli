@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_neighbors.R
 \name{terrio_neighbors}
 \alias{terrio_neighbors}
-\title{Focal statistics and convolution kernels over each pixel's neighbourhood (like gdal raster neighbors)}
+\title{Focal statistics and convolution kernels.}
 \usage{
 terrio_neighbors(
   input = NULL,
@@ -25,13 +25,13 @@ terrio_neighbors(
 
 \item{output}{The output path. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{band}{The band to filter, from 1. By default every band is filtered. Type: string. Access: \code{none}.}
+\item{band}{The band to filter, from 1. By default every band is filtered. Type: integer. Access: \code{none}.}
 
 \item{kernel}{A kernel: u, v, edge1, edge2, sharpen, gaussian, unsharp-masking, equal, or a matrix such as [[0,1,0],[1,1,1],[0,1,0]] (rows in order). Repeat for several output bands per input band. Type: string. Access: \code{none}.}
 
 \item{method}{How weighted neighbours are combined: sum, mean, min, max, stddev, median or mode. Once for every kernel, or once per kernel. By default sum for kernels whose coefficients sum to zero (u, v, edge1, edge2), mean for others. Type: string. Access: \code{none}.}
 
-\item{size}{The neighbourhood size: an odd number from 3 to 99 (any for equal; 3 or 5 for gaussian; 5 for unsharp-masking; 3 for the other named kernels). Type: string. Access: \code{none}.}
+\item{size}{The neighbourhood size: an odd number from 3 to 99 (any for equal; 3 or 5 for gaussian; 5 for unsharp-masking; 3 for the other named kernels). Type: integer. Access: \code{none}.}
 
 \item{ot}{The output data type (Float64 by default). Type: string. Default: \code{Float64}. Access: \code{none}.}
 
@@ -39,9 +39,9 @@ terrio_neighbors(
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
@@ -51,7 +51,7 @@ terrio_neighbors(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Focal statistics and convolution kernels over each pixel's neighbourhood (like gdal raster neighbors)
+Focal statistics and convolution kernels. Computed over each pixel's neighbourhood (like gdal raster neighbors).
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -61,6 +61,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -78,6 +79,7 @@ Other terrio_raster:
 \code{\link[=terrio_nearblack]{terrio_nearblack()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -85,7 +87,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

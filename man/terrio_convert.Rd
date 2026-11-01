@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_convert.R
 \name{terrio_convert}
 \alias{terrio_convert}
-\title{Convert a dataset to another format, optionally reprojecting it.}
+\title{Convert a dataset to another format.}
 \usage{
 terrio_convert(
   input = NULL,
@@ -22,6 +22,7 @@ terrio_convert(
   co = NULL,
   minzoom = NULL,
   maxzoom = NULL,
+  kmz_resource = NULL,
   ct_opt = NULL,
   where = NULL,
   spat = NULL,
@@ -70,39 +71,41 @@ terrio_convert(
 
 \item{t_srs}{Reproject into this CRS. Type: string. Access: \code{none}.}
 
-\item{compress}{Compression: GeoTIFF/COG NONE, LZW, DEFLATE, ZSTD, PACKBITS, JPEG, WEBP; Zarr NONE, ZLIB (v2), GZIP, ZSTD; GeoPackage tiles PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{Compression: GeoTIFF/COG NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP; Zarr NONE, ZLIB (v2), GZIP, ZSTD; GeoPackage tiles PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{srcwin}{Convert only this window of a raster: first column, first row, width and height (in the overview's pixels with --overview). GeoTIFFs, local or remote, are read in place. Type: string. Access: \code{none}.}
+\item{srcwin}{Convert only this window of a raster: first column, first row, width and height (in the overview's pixels with --overview). GeoTIFFs, local or remote, are read in place. Type: integer. Access: \code{none}.}
 
-\item{overview}{Convert a raster's overview N (0 is the largest) instead of its full resolution. Type: string. Access: \code{none}.}
+\item{overview}{Convert a raster's overview N (0 is the largest) instead of its full resolution. Type: integer. Access: \code{none}.}
 
-\item{oo}{An open option, as GDAL names it: \code{KEY=VALUE} (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP). Type: string. Access: \code{none}.}
+\item{oo}{An open option, as GDAL names it: \code{KEY=VALUE} (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES). Type: string. Access: \code{none}.}
 
-\item{lco}{A vector layer creation option, as GDAL names it: \code{KEY=VALUE} (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}.}
+\item{lco}{A vector layer creation option, as GDAL names it: \code{KEY=VALUE} (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}.}
 
 \item{dsco}{A dataset creation option of a GDAL vector driver (\code{ogr2ogr -dsco}): \code{KEY=VALUE}. Builds with the GDAL backend only; GDAL drivers also take \code{--lco} as GDAL defines it. Type: string. Access: \code{none}.}
 
 \item{co}{A raster creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5; PMTiles and MBTiles: TILE_FORMAT, RESAMPLING, ZOOM_LEVEL_STRATEGY, MINZOOM, MAXZOOM, QUALITY, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}.}
 
-\item{minzoom}{Tile archives (PMTiles, MBTiles, MVT): the lowest zoom level written. Type: string. Access: \code{none}.}
+\item{minzoom}{Tile archives (PMTiles, MBTiles, MVT): the lowest zoom level written. Type: integer. Access: \code{none}.}
 
-\item{maxzoom}{Tile archives (PMTiles, MBTiles, MVT): the highest zoom level written. Type: string. Access: \code{none}.}
+\item{maxzoom}{Tile archives (PMTiles, MBTiles, MVT): the highest zoom level written. Type: integer. Access: \code{none}.}
+
+\item{kmz_resource}{KMZ output: a file packed into the archive, such as an icon image, by the relative path the styles refer to it with: \code{PATH} (read from that path) or \code{PATH=FILE}. A \code{PATH} that is an existing file is taken whole, even with an \code{=}. Repeat it for several files. Type: string. Access: \code{none}.}
 
 \item{ct_opt}{Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: \code{none}.}
 
 \item{where}{Keep the features matching this OGR SQL expression, such as "pop > 1e6 AND name LIKE 'A\%'". Type: string. Access: \code{none}.}
 
-\item{spat}{Keep the features intersecting this rectangle. Type: string. Access: \code{none}.}
+\item{spat}{Keep the features intersecting this rectangle. Type: real. Access: \code{none}.}
 
 \item{spat_srs}{The CRS of the --spat rectangle. By default, that of the layer. Type: string. Access: \code{none}.}
 
 \item{select}{Keep only these fields, in this order (comma-separated). Type: string. Access: \code{none}.}
 
-\item{limit}{Keep at most this many features per layer. Type: string. Access: \code{none}.}
+\item{limit}{Keep at most this many features per layer. Type: integer. Access: \code{none}.}
 
 \item{sql}{Read the result of "SELECT fields FROM layer [WHERE ...] [ORDER BY field [DESC]] [LIMIT n]". Type: string. Access: \code{none}.}
 
@@ -112,9 +115,9 @@ terrio_convert(
 
 \item{explodecollections}{Write each part of multi-part geometries as its own feature. Type: boolean. Access: \code{none}.}
 
-\item{simplify}{Simplify geometries with this tolerance, preserving topology, before reprojection (ogr2ogr -simplify). A simplification that fails keeps the geometry. Type: string. Access: \code{none}.}
+\item{simplify}{Simplify geometries with this tolerance, preserving topology, before reprojection (ogr2ogr -simplify). A simplification that fails keeps the geometry. Type: real. Access: \code{none}.}
 
-\item{segmentize}{Add vertices so that no segment is longer than this, before reprojection (ogr2ogr -segmentize). Type: string. Access: \code{none}.}
+\item{segmentize}{Add vertices so that no segment is longer than this, before reprojection (ogr2ogr -segmentize). Type: real. Access: \code{none}.}
 
 \item{s_srs}{The CRS of the input, overriding what it declares. Type: string. Access: \code{none}.}
 
@@ -124,37 +127,37 @@ terrio_convert(
 
 \item{overwrite}{Replace the layers of the same name in an existing output (other GeoPackage layers stay). Type: boolean. Access: \code{none}.}
 
-\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: string. Access: \code{none}.}
+\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: real. Access: \code{none}.}
 
-\item{z_range}{Keep the points with z in this range. Type: string. Access: \code{none}.}
+\item{z_range}{Keep the points with z in this range. Type: real. Access: \code{none}.}
 
-\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: string. Access: \code{none}.}
+\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}.}
 
 \item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
 
-\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: string. Access: \code{none}.}
+\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: \code{none}.}
 
-\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: string. Access: \code{none}.}
+\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: real. Access: \code{none}.}
 
-\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: string. Access: \code{none}.}
+\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: integer. Access: \code{none}.}
 
-\item{point_format}{The output point data record format (0 to 10). By default, the input's (6 to 8 for COPC). Type: string. Access: \code{none}.}
+\item{point_format}{The output point data record format (0 to 10). By default, the input's (6 to 8 for COPC). Type: integer. Access: \code{none}.}
 
 \item{las_version}{The output LAS version, such as 1.2 or 1.4. By default, the input's, raised as the point format needs. Type: string. Access: \code{none}.}
 
-\item{scale}{The scale of the stored X, Y and Z. Type: string. Access: \code{none}.}
+\item{scale}{The scale of the stored X, Y and Z. Type: real. Access: \code{none}.}
 
-\item{offset}{The offset of the stored X, Y and Z. Type: string. Access: \code{none}.}
+\item{offset}{The offset of the stored X, Y and Z. Type: real. Access: \code{none}.}
 
 \item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}.}
 
 \item{ply_encoding}{PLY outputs: ascii (the default, as PDAL's), binary_little_endian or binary_big_endian. Type: string. Access: \code{none}.}
 
-\item{ply_precision}{PLY ASCII outputs: the digits after the decimal point of floats (by default, as many as needed to read the same values back). Type: string. Access: \code{none}.}
+\item{ply_precision}{PLY ASCII outputs: the digits after the decimal point of floats (by default, as many as needed to read the same values back). Type: integer. Access: \code{none}.}
 
 \item{ept_data_type}{EPT outputs: how the nodes' points are stored: laszip (the default, as Entwine), binary or zstandard. Type: string. Access: \code{none}.}
 
-\item{ept_bounds}{EPT outputs: build the octree's cube around these bounds rather than the points' (as Entwine's --bounds), so that points of other files within them can be appended later (--append). Type: string. Access: \code{none}.}
+\item{ept_bounds}{EPT outputs: build the octree's cube around these bounds rather than the points' (as Entwine's --bounds), so that points of other files within them can be appended later (--append). Type: real. Access: \code{none}.}
 
 \item{chunk_points}{The points read and written at a time: point clouds are converted in chunks, in bounded memory, whatever their size (about a million points by default). Type: integer. Default: \code{0}. Access: \code{none}.}
 }
@@ -162,7 +165,7 @@ terrio_convert(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Convert a dataset to another format, optionally reprojecting it. Point clouds convert to LAS, LAZ, COPC or vector point layers
+Convert a dataset to another format. Optionally reprojects it. Point clouds convert to LAS, LAZ, COPC or vector point layers.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -170,5 +173,14 @@ Idempotent: no.
 }
 \seealso{
 \code{\link[=terrio_run]{terrio_run()}}
+
+Other terrio_manage:
+\code{\link[=terrio_dataset_copy]{terrio_dataset_copy()}},
+\code{\link[=terrio_dataset_delete]{terrio_dataset_delete()}},
+\code{\link[=terrio_dataset_files]{terrio_dataset_files()}},
+\code{\link[=terrio_dataset_rename]{terrio_dataset_rename()}},
+\code{\link[=terrio_gpkg_repack]{terrio_gpkg_repack()}},
+\code{\link[=terrio_parquet_create_metadata]{terrio_parquet_create_metadata()}},
+\code{\link[=terrio_pipeline_cmd]{terrio_pipeline_cmd()}}
 }
 \concept{terrio_manage}

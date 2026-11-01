@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_pansharpen.R
 \name{terrio_pansharpen}
 \alias{terrio_pansharpen}
-\title{Weighted Brovey pansharpening of panchromatic and spectral bands}
+\title{Weighted Brovey pansharpening.}
 \usage{
 terrio_pansharpen(
   pan = NULL,
@@ -30,15 +30,15 @@ terrio_pansharpen(
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{weight}{Weight per spectral input band; repeat for all bands. Defaults to equal weights. Type: string. Access: \code{none}.}
+\item{weight}{Weight per spectral input band; repeat for all bands. Defaults to equal weights. Type: real. Access: \code{none}.}
 
-\item{band}{Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity. Type: string. Access: \code{none}.}
+\item{band}{Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity. Type: integer. Access: \code{none}.}
 
 \item{pan_band}{Panchromatic band, from 1. Type: integer. Default: \code{1}. Access: \code{none}.}
 
 \item{resampling}{Spectral upsampling: nearest, bilinear, cubic, cubicspline, lanczos or average. Type: string. Default: \code{cubic}. Access: \code{none}.}
 
-\item{bitdepth}{Clamp unsigned samples to this bit depth (1..31, fitting the input type). Type: string. Access: \code{none}.}
+\item{bitdepth}{Clamp unsigned samples to this bit depth (1..31, fitting the input type). Type: integer. Access: \code{none}.}
 
 \item{nodata}{Common nodata, or none to disable. Default: infer from the selected pan band. Type: string. Access: \code{none}.}
 
@@ -48,9 +48,9 @@ terrio_pansharpen(
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
@@ -60,7 +60,7 @@ terrio_pansharpen(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Weighted Brovey pansharpening of panchromatic and spectral bands
+Weighted Brovey pansharpening. Combines panchromatic and spectral bands.
 
 Access: pan (read_only); spectral (read_only); output (create_or_overwrite).
 
@@ -70,6 +70,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -88,13 +89,18 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
 \code{\link[=terrio_proximity]{terrio_proximity()}},
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

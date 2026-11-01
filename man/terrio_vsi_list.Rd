@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_vsi_list.R
 \name{terrio_vsi_list}
 \alias{terrio_vsi_list}
-\title{List a directory (or describe a file): local, /vsimem/, S3, GCS, Azure, HTTP index pages, zip and tar archives (like \verb{gdal vsi list})}
+\title{List a directory or describe a file.}
 \usage{
 terrio_vsi_list(
   path = NULL,
@@ -23,7 +23,7 @@ terrio_vsi_list(
 
 \item{recursive}{List subdirectories recursively. Type: boolean. Access: \code{none}.}
 
-\item{depth}{The deepest level listed with -R (1: the directory's own entries). Type: string. Access: \code{none}.}
+\item{depth}{The deepest level listed with -R (1: the directory's own entries). Type: integer. Access: \code{none}.}
 
 \item{abs}{Print absolute paths. Type: boolean. Access: \code{none}.}
 
@@ -39,7 +39,7 @@ terrio_vsi_list(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-List a directory (or describe a file): local, /vsimem/, S3, GCS, Azure, HTTP index pages, zip and tar archives (like \verb{gdal vsi list})
+List a directory or describe a file. Supports local, /vsimem/, S3, GCS, Azure, HTTP index pages, zip and tar archives (like \verb{gdal vsi list}).
 
 Access: path (read_only).
 
@@ -52,6 +52,10 @@ Other terrio_vsi:
 \code{\link[=terrio_vsi_copy]{terrio_vsi_copy()}},
 \code{\link[=terrio_vsi_delete]{terrio_vsi_delete()}},
 \code{\link[=terrio_vsi_move]{terrio_vsi_move()}},
+\code{\link[=terrio_vsi_sozip_create]{terrio_vsi_sozip_create()}},
+\code{\link[=terrio_vsi_sozip_list]{terrio_vsi_sozip_list()}},
+\code{\link[=terrio_vsi_sozip_optimize]{terrio_vsi_sozip_optimize()}},
+\code{\link[=terrio_vsi_sozip_validate]{terrio_vsi_sozip_validate()}},
 \code{\link[=terrio_vsi_sync]{terrio_vsi_sync()}}
 }
 \concept{terrio_vsi}

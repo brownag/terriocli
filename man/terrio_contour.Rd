@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_contour.R
 \name{terrio_contour}
 \alias{terrio_contour}
-\title{Contour lines from a raster band, with interval or fixed elevation levels}
+\title{Trace contour lines from a raster band.}
 \usage{
 terrio_contour(
   input = NULL,
@@ -36,17 +36,17 @@ terrio_contour(
 
 \item{band}{Band to contour, from 1. Type: integer. Default: \code{1}. Access: \code{none}.}
 
-\item{interval}{Positive elevation interval. Supply an interval or fixed levels. Type: string. Access: \code{none}.}
+\item{interval}{Positive elevation interval. Supply an interval or fixed levels. Type: real. Access: \code{none}.}
 
-\item{offset}{Offset for interval levels. Type: integer. Default: \code{0}. Access: \code{none}.}
+\item{offset}{Offset for interval levels. Type: real. Default: \code{0}. Access: \code{none}.}
 
-\item{levels}{Fixed elevation levels, comma-separated. Can be combined with an interval. Type: string. Access: \code{none}.}
+\item{levels}{Fixed elevation levels, comma-separated. Can be combined with an interval. Type: real. Access: \code{none}.}
 
 \item{field}{Elevation field name. Type: string. Default: \code{ELEV}. Access: \code{none}.}
 
 \item{opt_3d}{Include elevation in each vertex's Z coordinate. Type: boolean. Access: \code{none}. Terrio argument \verb{3d}.}
 
-\item{nodata}{Override the input nodata value. Type: string. Access: \code{none}.}
+\item{nodata}{Override the input nodata value. Type: real. Access: \code{none}.}
 
 \item{ignore_nodata}{Include declared nodata pixels as data. Non-finite values are always excluded. Type: boolean. Access: \code{none}.}
 }
@@ -54,7 +54,7 @@ terrio_contour(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Contour lines from a raster band, with interval or fixed elevation levels
+Trace contour lines from a raster band. Uses interval or fixed elevation levels.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -64,6 +64,7 @@ Idempotent: no.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -81,6 +82,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -88,7 +90,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

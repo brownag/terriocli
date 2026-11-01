@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_nodata_to_alpha.R
 \name{terrio_nodata_to_alpha}
 \alias{terrio_nodata_to_alpha}
-\title{Replace nodata values with an alpha band (like gdal raster nodata-to-alpha)}
+\title{Replace nodata values with an alpha band.}
 \usage{
 terrio_nodata_to_alpha(
   input = NULL,
@@ -20,13 +20,13 @@ terrio_nodata_to_alpha(
 
 \item{output}{The output path. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{nodata}{Nodata value overriding the first band's (a number, nan, inf or -inf): once for its mask, or once per band (transparent where every band has its value). Type: string. Access: \code{none}.}
+\item{nodata}{Nodata value overriding the first band's (a number, nan, inf or -inf): once for its mask, or once per band (transparent where every band has its value). Type: real. Access: \code{none}.}
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
@@ -36,7 +36,7 @@ terrio_nodata_to_alpha(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Replace nodata values with an alpha band (like gdal raster nodata-to-alpha)
+Replace nodata values with an alpha band. Like gdal raster nodata-to-alpha.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -46,6 +46,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -63,6 +64,7 @@ Other terrio_raster:
 \code{\link[=terrio_nearblack]{terrio_nearblack()}},
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -70,7 +72,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

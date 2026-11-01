@@ -2,19 +2,11 @@
 % Please edit documentation in R/terrio_filter_hexbin.R
 \name{terrio_filter_hexbin}
 \alias{terrio_filter_hexbin}
-\title{Trace the boundary of the points on a grid of hexagons (PDAL's filters.hexbin), read in chunks: the union of the hexagons with at least --threshold points, polygons with holes, written to a vector dataset as one multipolygon feature (with its area, density, point and hexagon counts).}
+\title{Trace the points' boundary on a grid of hexagons.}
 \usage{
 terrio_filter_hexbin(
   input = NULL,
   output = NULL,
-  edge_length = NULL,
-  sample_size = NULL,
-  threshold = NULL,
-  no_smooth = FALSE,
-  hole_cull_area_tolerance = NULL,
-  origin = NULL,
-  precision = NULL,
-  format = NULL,
   a_srs = NULL,
   bounds = NULL,
   z_range = NULL,
@@ -23,6 +15,14 @@ terrio_filter_hexbin(
   max_level = NULL,
   resolution = NULL,
   max_points = NULL,
+  edge_length = NULL,
+  sample_size = NULL,
+  threshold = NULL,
+  no_smooth = FALSE,
+  hole_cull_area_tolerance = NULL,
+  origin = NULL,
+  precision = NULL,
+  format = NULL,
   chunk_points = NULL,
   density = NULL
 )
@@ -32,7 +32,23 @@ terrio_filter_hexbin(
 
 \item{output}{The boundary's vector dataset (GeoJSON, GeoPackage, FlatGeobuf...), by its extension. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{edge_length}{The hexagons' edge length (PDAL's edge_length, or edge_size). By default, estimated as PDAL estimates it: the hexagons' height is --threshold times the mean distance between consecutive points of the first --sample-size. Type: integer. Default: \code{0}. Access: \code{none}.}
+\item{a_srs}{Assign this CRS to the points (when the file has none or a wrong one). Type: string. Access: \code{none}.}
+
+\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: real. Access: \code{none}.}
+
+\item{z_range}{Keep the points with z in this range. Type: real. Access: \code{none}.}
+
+\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}.}
+
+\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
+
+\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: \code{none}.}
+
+\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: real. Access: \code{none}.}
+
+\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: integer. Access: \code{none}.}
+
+\item{edge_length}{The hexagons' edge length (PDAL's edge_length, or edge_size). By default, estimated as PDAL estimates it: the hexagons' height is --threshold times the mean distance between consecutive points of the first --sample-size. Type: real. Default: \code{0}. Access: \code{none}.}
 
 \item{sample_size}{The points the edge length is estimated from. Type: integer. Default: \code{5000}. Access: \code{none}.}
 
@@ -40,29 +56,13 @@ terrio_filter_hexbin(
 
 \item{no_smooth}{Do not smooth the boundary (PDAL's smooth=false): keep every hexagon edge. Type: boolean. Access: \code{none}.}
 
-\item{hole_cull_area_tolerance}{When smoothing, drop polygons and holes smaller than this (by default 6 x tolerance^2, the tolerance 1.1 x sqrt3 x edge length / 2). Type: string. Access: \code{none}.}
+\item{hole_cull_area_tolerance}{When smoothing, drop polygons and holes smaller than this (by default 6 x tolerance^2, the tolerance 1.1 x sqrt3 x edge length / 2). Type: real. Access: \code{none}.}
 
-\item{origin}{The grid's origin, a hexagon's lower-left corner (by default, the first point). Type: string. Access: \code{none}.}
+\item{origin}{The grid's origin, a hexagon's lower-left corner (by default, the first point). Type: real. Access: \code{none}.}
 
 \item{precision}{The decimals of the boundary's coordinates (as PDAL rounds them, before smoothing). Type: integer. Default: \code{8}. Access: \code{none}.}
 
 \item{format}{The output format's short name, for the boundary and --density. By default, chosen from each output's extension. Type: string. Access: \code{none}.}
-
-\item{a_srs}{Assign this CRS to the points (when the file has none or a wrong one). Type: string. Access: \code{none}.}
-
-\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: string. Access: \code{none}.}
-
-\item{z_range}{Keep the points with z in this range. Type: string. Access: \code{none}.}
-
-\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: string. Access: \code{none}.}
-
-\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
-
-\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: string. Access: \code{none}.}
-
-\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: string. Access: \code{none}.}
-
-\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: string. Access: \code{none}.}
 
 \item{chunk_points}{The points read at a time (about a million by default). Type: integer. Default: \code{0}. Access: \code{none}.}
 
@@ -72,7 +72,7 @@ terrio_filter_hexbin(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Trace the boundary of the points on a grid of hexagons (PDAL's filters.hexbin), read in chunks: the union of the hexagons with at least --threshold points, polygons with holes, written to a vector dataset as one multipolygon feature (with its area, density, point and hexagon counts). The grid is anchored at the first point, as PDAL's
+Trace the points' boundary on a grid of hexagons. Reads in chunks: the union of the hexagons with at least --threshold points, polygons with holes, written to a vector dataset as one multipolygon feature (with its area, density, point and hexagon counts). The grid is anchored at the first point, as PDAL's filters.hexbin does.
 
 Access: input (read_only); output (create_or_overwrite); density (create_or_overwrite).
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_unscale.R
 \name{terrio_unscale}
 \alias{terrio_unscale}
-\title{Apply band scales and offsets to get physical values (like gdal raster unscale)}
+\title{Apply band scales and offsets.}
 \usage{
 terrio_unscale(
   input = NULL,
@@ -24,9 +24,9 @@ terrio_unscale(
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
@@ -36,7 +36,7 @@ terrio_unscale(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Apply band scales and offsets to get physical values (like gdal raster unscale)
+Apply band scales and offsets. Produces physical values (like gdal raster unscale).
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -46,6 +46,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -64,6 +65,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -71,7 +73,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},
 \code{\link[=terrio_vector_grid]{terrio_vector_grid()}},

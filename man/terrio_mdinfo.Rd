@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_mdinfo.R
 \name{terrio_mdinfo}
 \alias{terrio_mdinfo}
-\title{Inspect native scientific groups, named dimensions and arrays without reading payloads}
+\title{Inspect native scientific groups, dimensions and arrays.}
 \usage{
 terrio_mdinfo(input = NULL, json = FALSE)
 }
@@ -15,7 +15,7 @@ terrio_mdinfo(input = NULL, json = FALSE)
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Inspect native scientific groups, named dimensions and arrays without reading payloads
+Inspect native scientific groups, dimensions and arrays. Reports named dimensions, without reading payloads.
 
 Access: input (read_only).
 
@@ -26,6 +26,7 @@ Idempotent: yes.
 
 Other terrio_multidim:
 \code{\link[=terrio_mdconvert]{terrio_mdconvert()}},
+\code{\link[=terrio_mdmosaic]{terrio_mdmosaic()}},
 \code{\link[=terrio_mdread]{terrio_mdread()}}
 }
 \concept{terrio_multidim}

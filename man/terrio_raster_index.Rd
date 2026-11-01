@@ -60,9 +60,9 @@ terrio_raster_index(
 
 \item{skip_errors}{Skip unsupported/unreadable raster inputs with a warning. Type: boolean. Access: \code{none}.}
 
-\item{min_pixel_size}{Minimum sqrt(envelope area / pixel count) after reprojection. Type: string. Access: \code{none}.}
+\item{min_pixel_size}{Minimum sqrt(envelope area / pixel count) after reprojection. Type: real. Access: \code{none}.}
 
-\item{max_pixel_size}{Maximum envelope-based pixel size in index coordinates. Type: string. Access: \code{none}.}
+\item{max_pixel_size}{Maximum envelope-based pixel size in index coordinates. Type: real. Access: \code{none}.}
 
 \item{fetch_metadata}{Copy metadata: KEY,FIELD,TYPE (String, Integer or Real), repeatable. Type: string. Access: \code{none}.}
 
@@ -72,9 +72,9 @@ terrio_raster_index(
 
 \item{ot}{GTI output sample type (otherwise inferred by the reader). Type: string. Access: \code{none}.}
 
-\item{band_count}{GTI virtual raster band count. Type: string. Access: \code{none}.}
+\item{band_count}{GTI virtual raster band count. Type: integer. Access: \code{none}.}
 
-\item{nodata}{GTI nodata value, repeatable or comma separated (one or one per band). Type: string. Access: \code{none}.}
+\item{nodata}{GTI nodata value, repeatable or comma separated (one or one per band). Type: real. Access: \code{none}.}
 
 \item{color_interpretation}{GTI band color interpretations (gray,red,green,blue,alpha,undefined). Type: string. Access: \code{none}.}
 
@@ -94,6 +94,7 @@ Idempotent: no.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -112,13 +113,18 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
 \code{\link[=terrio_proximity]{terrio_proximity()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

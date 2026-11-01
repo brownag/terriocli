@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_grid.R
 \name{terrio_grid}
 \alias{terrio_grid}
-\title{Grid a point cloud into a raster: min, max, mean, IDW, count or standard deviation per cell (like PDAL's writers.gdal), or a TIN or nearest-neighbour interpolation (like gdal_grid).}
+\title{Grid a point cloud into a raster.}
 \usage{
 terrio_grid(
   input = NULL,
@@ -19,18 +19,18 @@ terrio_grid(
   a_nodata = NULL,
   ot = NULL,
   a_srs = NULL,
-  format = NULL,
-  compress = NULL,
-  tile_size = NULL,
-  bigtiff = FALSE,
-  co = NULL,
   bounds = NULL,
   z_range = NULL,
   class = NULL,
   returns = NULL,
   max_level = NULL,
   resolution = NULL,
-  max_points = NULL
+  max_points = NULL,
+  format = NULL,
+  compress = NULL,
+  tile_size = NULL,
+  bigtiff = FALSE,
+  co = NULL
 )
 }
 \arguments{
@@ -38,7 +38,7 @@ terrio_grid(
 
 \item{output}{The output raster. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{tr}{The cell size. Type: string. Access: \code{none}.}
+\item{tr}{The cell size. Type: real. Access: \code{none}.}
 
 \item{method}{How cells are computed: statistics of the points near each cell, as PDAL's writers.gdal (the default; the points are read in chunks, in bounded memory); linear, interpolated in the points' Delaunay triangulation (a TIN), as gdal_grid -a linear; or nearest, the nearest point's value, as gdal_grid -a nearest. Type: string. Default: \code{statistics}. Access: \code{none}.}
 
@@ -46,51 +46,51 @@ terrio_grid(
 
 \item{dim}{The dimension gridded. Type: string. Default: \code{z}. Access: \code{none}.}
 
-\item{radius}{Statistics: points closer than this to a cell centre count towards it (by default the cell diagonal). Linear: the search radius of the nearest point outside the triangulation (0: nodata there). Nearest: the half-side of the square searched (by default, all points). Type: string. Access: \code{none}.}
+\item{radius}{Statistics: points closer than this to a cell centre count towards it (by default the cell diagonal). Linear: the search radius of the nearest point outside the triangulation (0: nodata there). Nearest: the half-side of the square searched (by default, all points). Type: real. Access: \code{none}.}
 
-\item{power}{The power of the inverse distance weights. Type: integer. Default: \code{1}. Access: \code{none}.}
+\item{power}{The power of the inverse distance weights. Type: real. Default: \code{1}. Access: \code{none}.}
 
 \item{window_size}{Fill empty cells from the cells within this many cells. Type: integer. Default: \code{0}. Access: \code{none}.}
 
 \item{bin}{Count each point in the cell it falls in only, ignoring the radius. Type: boolean. Access: \code{none}.}
 
-\item{te}{The grid: the first cell's corner (XMIN, YMIN), and floor((MAX - MIN) / RES) + 1 cells each way, as in PDAL. By default, the points' bounds. Type: string. Access: \code{none}.}
+\item{te}{The grid: the first cell's corner (XMIN, YMIN), and floor((MAX - MIN) / RES) + 1 cells each way, as in PDAL. By default, the points' bounds. Type: real. Access: \code{none}.}
 
-\item{a_nodata}{The nodata value. Type: integer. Default: \code{-9999}. Access: \code{none}.}
+\item{a_nodata}{The nodata value. Type: real. Default: \code{-9999}. Access: \code{none}.}
 
 \item{ot}{The output data type (Byte, Int16, UInt16, Int32, Float32, Float64...). Type: string. Access: \code{none}.}
 
 \item{a_srs}{Assign this CRS to the points (and the raster), when the file has none or a wrong one. Type: string. Access: \code{none}.}
 
+\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: real. Access: \code{none}.}
+
+\item{z_range}{Keep the points with z in this range. Type: real. Access: \code{none}.}
+
+\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}.}
+
+\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
+
+\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: \code{none}.}
+
+\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: real. Access: \code{none}.}
+
+\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: integer. Access: \code{none}.}
+
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
 \item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
-
-\item{bounds}{Keep the points in these bounds, in the input's CRS. Type: string. Access: \code{none}.}
-
-\item{z_range}{Keep the points with z in this range. Type: string. Access: \code{none}.}
-
-\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: string. Access: \code{none}.}
-
-\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
-
-\item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: string. Access: \code{none}.}
-
-\item{resolution}{COPC and EPT: read the octree levels needed for this point spacing. Type: string. Access: \code{none}.}
-
-\item{max_points}{Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: string. Access: \code{none}.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Grid a point cloud into a raster: min, max, mean, IDW, count or standard deviation per cell (like PDAL's writers.gdal), or a TIN or nearest-neighbour interpolation (like gdal_grid). For vector points, see vector-grid
+Grid a point cloud into a raster. Computes min, max, mean, IDW, count or standard deviation per cell (like PDAL's writers.gdal), or a TIN or nearest-neighbour interpolation (like gdal_grid). For vector points, see vector-grid.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -100,6 +100,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -117,6 +118,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -124,7 +126,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

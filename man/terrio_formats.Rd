@@ -23,6 +23,8 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_meta:
+\code{\link[=terrio_check]{terrio_check()}},
+\code{\link[=terrio_gpkg_validate]{terrio_gpkg_validate()}},
 \code{\link[=terrio_identify]{terrio_identify()}},
 \code{\link[=terrio_info]{terrio_info()}},
 \code{\link[=terrio_validate_cog]{terrio_validate_cog()}}

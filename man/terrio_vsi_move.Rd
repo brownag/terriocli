@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_vsi_move.R
 \name{terrio_vsi_move}
 \alias{terrio_vsi_move}
-\title{Move or rename a file or directory (like \verb{gdal vsi move}): the source is deleted only once it was copied in full}
+\title{Move or rename a file or directory.}
 \usage{
 terrio_vsi_move(
   source = NULL,
@@ -27,7 +27,7 @@ terrio_vsi_move(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Move or rename a file or directory (like \verb{gdal vsi move}): the source is deleted only once it was copied in full
+Move or rename a file or directory. The source is deleted only once it was copied in full (like \verb{gdal vsi move}).
 
 Access: source (destructive_fs); destination (create_or_overwrite).
 
@@ -40,6 +40,10 @@ Other terrio_vsi:
 \code{\link[=terrio_vsi_copy]{terrio_vsi_copy()}},
 \code{\link[=terrio_vsi_delete]{terrio_vsi_delete()}},
 \code{\link[=terrio_vsi_list]{terrio_vsi_list()}},
+\code{\link[=terrio_vsi_sozip_create]{terrio_vsi_sozip_create()}},
+\code{\link[=terrio_vsi_sozip_list]{terrio_vsi_sozip_list()}},
+\code{\link[=terrio_vsi_sozip_optimize]{terrio_vsi_sozip_optimize()}},
+\code{\link[=terrio_vsi_sozip_validate]{terrio_vsi_sozip_validate()}},
 \code{\link[=terrio_vsi_sync]{terrio_vsi_sync()}}
 }
 \concept{terrio_vsi}

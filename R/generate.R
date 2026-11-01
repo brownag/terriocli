@@ -69,10 +69,27 @@
   lapply(seq_along(args), function(i) c(args[[i]], list(formal = formals_[[i]])))
 }
 
+# Base wrapper name for a spec key.
+.gen_fn_name <- function(key) {
+  paste0("terrio_", gsub("[- ]", "_", key))
+}
+
+# TRUE when `fn` is bound in `ns` to a function that is not a generated
+# wrapper. Non-function bindings and absent names are not taken.
+.gen_taken <- function(fn, ns) {
+  if (!fn %in% ls(ns, all.names = TRUE)) {
+    return(FALSE)
+  }
+  f <- get(fn, envir = ns)
+  is.function(f) && !any(grepl(".terrio_call", deparse(body(f)), fixed = TRUE))
+}
+
 # The whole wrapper file for one command, as a character vector.
-.gen_render <- function(key, usage, meta) {
+.gen_render <- function(key, usage, meta, fn = NULL, renamed_from = NULL) {
   args <- .gen_args(key, usage)
-  fn <- paste0("terrio_", gsub("[- ]", "_", key))
+  if (is.null(fn)) {
+    fn <- .gen_fn_name(key)
+  }
 
   dataset <- Filter(function(a) identical(a$type, "dataset"), args)
   access <- if (length(dataset) > 0L) {
@@ -126,6 +143,15 @@
     "}"
   )
 
+  note_lines <- if (is.null(renamed_from)) {
+    character(0)
+  } else {
+    sprintf(
+      "#' @note Generated as `%s` because `%s` is a hand-written function; the terrio command key is `%s`.",
+      fn, renamed_from, key
+    )
+  }
+
   c(
     paste0(.gen_header_prefix, " from inst/specs/terrio_usage.json (terrio ",
            meta$terrio_version, " @ ", meta$terrio_commit, "). Do not edit."),
@@ -142,6 +168,7 @@
     "#' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.",
     paste0("#' @family terrio_", usage$family),
     "#' @seealso [terrio_run()]",
+    note_lines,
     "#' @export",
     signature,
     body
@@ -163,20 +190,30 @@
   keep <- !vapply(spec$commands, is_group, logical(1)) & !keys %in% c("help", "mcp")
   keys <- keys[unname(keep)]
 
-  fn_names <- paste0("terrio_", gsub("[- ]", "_", keys))
+  fn_names <- unname(vapply(keys, .gen_fn_name, character(1)))
   if (anyDuplicated(fn_names) > 0L) {
     stop("Generated wrapper names collide.", call. = FALSE)
   }
 
-  # A namespace function that is not a generated wrapper must not be overwritten.
+  # A name held by a hand-written function is suffixed with `_cmd`, applied per
+  # collision; the spec key (and so .terrio_call()) is unchanged.
   ns <- environment(.generate_wrappers)
-  existing <- ls(ns, all.names = TRUE)
-  for (fn in intersect(fn_names, existing)) {
-    f <- get(fn, envir = ns)
-    if (is.function(f) && !any(grepl(".terrio_call", deparse(body(f)), fixed = TRUE))) {
-      stop(sprintf("Generated wrapper '%s' collides with an existing function.", fn),
-           call. = FALSE)
+  renamed_from <- rep(NA_character_, length(fn_names))
+  for (i in seq_along(fn_names)) {
+    fn <- fn_names[[i]]
+    if (!.gen_taken(fn, ns)) {
+      next
     }
+    suffixed <- paste0(fn, "_cmd")
+    if (.gen_taken(suffixed, ns)) {
+      stop(sprintf("Generated wrapper '%s' collides with an existing function; '%s' is also taken.",
+                   fn, suffixed), call. = FALSE)
+    }
+    fn_names[[i]] <- suffixed
+    renamed_from[[i]] <- fn
+  }
+  if (anyDuplicated(fn_names) > 0L) {
+    stop("Generated wrapper names collide.", call. = FALSE)
   }
 
   if (!dir.exists(out_dir)) {
@@ -189,7 +226,11 @@
   meta <- list(terrio_version = spec$terrio_version, terrio_commit = spec$terrio_commit)
   paths <- file.path(out_dir, paste0(fn_names, ".R"))
   for (i in seq_along(keys)) {
-    lines <- .gen_render(keys[[i]], spec$commands[[keys[[i]]]], meta)
+    lines <- .gen_render(
+      keys[[i]], spec$commands[[keys[[i]]]], meta,
+      fn = fn_names[[i]],
+      renamed_from = if (is.na(renamed_from[[i]])) NULL else renamed_from[[i]]
+    )
     writeLines(lines, paths[[i]], useBytes = TRUE)
   }
   invisible(paths)

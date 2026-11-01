@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_xyz.R
 \name{terrio_xyz}
 \alias{terrio_xyz}
-\title{Write raster pixels as XYZ text: one line of coordinates and band values per pixel (like gdal2xyz.py)}
+\title{Write raster pixels as XYZ text (like gdal2xyz.py).}
 \usage{
 terrio_xyz(
   input = NULL,
@@ -23,19 +23,19 @@ terrio_xyz(
 
 \item{output}{The output text file; standard output when omitted or \code{-}. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{band}{Bands to write, from 1 (repeat, or comma-separated). By default, band 1. Type: string. Access: \code{none}.}
+\item{band}{Bands to write, from 1 (repeat, or comma-separated). By default, band 1. Type: integer. Access: \code{none}.}
 
 \item{allbands}{Write all bands. Type: boolean. Access: \code{none}.}
 
-\item{skip}{Write every Nth column and row: \code{N}, or \verb{X,Y} for columns and rows. Type: integer. Default: \code{1}. Access: \code{none}.}
+\item{skip}{Write every Nth column and row: \code{N}, or \verb{X,Y} for columns and rows. Type: string. Default: \code{1}. Access: \code{none}.}
 
-\item{srcwin}{Write only this window, in pixels. Type: string. Access: \code{none}.}
+\item{srcwin}{Write only this window, in pixels. Type: integer. Access: \code{none}.}
 
 \item{skipnodata}{Leave out pixels whose values all equal the source nodata. Type: boolean. Access: \code{none}.}
 
-\item{srcnodata}{The source nodata: one value, or one per band (comma-separated). By default, the bands'. Type: string. Access: \code{none}.}
+\item{srcnodata}{The source nodata: one value, or one per band (comma-separated). By default, the bands'. Type: real. Access: \code{none}.}
 
-\item{dstnodata}{Write these values for nodata pixels: one, or one per band (comma-separated). Type: string. Access: \code{none}.}
+\item{dstnodata}{Write these values for nodata pixels: one, or one per band (comma-separated). Type: real. Access: \code{none}.}
 
 \item{csv}{Separate values with commas rather than spaces. Type: boolean. Access: \code{none}.}
 
@@ -45,7 +45,7 @@ terrio_xyz(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Write raster pixels as XYZ text: one line of coordinates and band values per pixel (like gdal2xyz.py)
+Write raster pixels as XYZ text (like gdal2xyz.py). Writes one line of coordinates and band values per pixel.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -55,6 +55,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -73,6 +74,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -80,7 +82,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

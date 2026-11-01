@@ -121,3 +121,78 @@ test_that("a formal clash stops generation", {
   out <- withr::local_tempdir()
   expect_error(.generate_wrappers(.local_generated_fixture(spec), out), "clash")
 })
+
+# Part C: wrapper-name collisions with hand-written functions.
+
+# fixture_spec() plus one command per key, used to force generated-name clashes.
+.colliding_fixture <- function(keys = "pipeline") {
+  spec <- fixture_spec()
+  for (key in keys) {
+    spec$commands[[key]] <- .fx_command(
+      name = key,
+      full_path = paste("terrio", key),
+      family = "manage",
+      description = "Chain raster and vector operations",
+      semantics = list(idempotent = FALSE, mutates_in_place = FALSE,
+                       read_only = FALSE, pipeline_streamable = TRUE),
+      args = list(
+        .fx_arg("input", type = "dataset", geo_type = "any_dataset",
+                access_mode = "read_only", description = "The input dataset",
+                required = TRUE, positional = TRUE, position = 0L, min_count = 1L)
+      )
+    )
+  }
+  spec
+}
+
+test_that("only hand-written functions make a bound name taken", {
+  env <- new.env(parent = emptyenv())
+  env$terrio_plain <- function() 1
+  env$terrio_generated <- function() .terrio_call("x", list())
+  env$terrio_value <- 1
+  expect_true(.gen_taken("terrio_plain", env))
+  expect_false(.gen_taken("terrio_generated", env))
+  expect_false(.gen_taken("terrio_value", env))
+  expect_false(.gen_taken("terrio_absent", env))
+})
+
+test_that("a colliding key is written under a _cmd name and keeps its spec key", {
+  out <- withr::local_tempdir()
+  .generate_wrappers(.local_generated_fixture(.colliding_fixture()), out)
+  expect_true(file.exists(file.path(out, "terrio_pipeline_cmd.R")))
+  expect_false(file.exists(file.path(out, "terrio_pipeline.R")))
+  txt <- readLines(file.path(out, "terrio_pipeline_cmd.R"), warn = FALSE)
+  expect_true(any(grepl("terrio_pipeline_cmd <- function(", txt, fixed = TRUE)))
+  expect_true(any(grepl('  .terrio_call("pipeline", args)', txt, fixed = TRUE)))
+  expect_true(any(grepl(
+    paste0("#' @note Generated as `terrio_pipeline_cmd` because `terrio_pipeline` ",
+           "is a hand-written function; the terrio command key is `pipeline`."),
+    txt, fixed = TRUE
+  )))
+})
+
+test_that("a non-colliding key keeps its generated name", {
+  out <- withr::local_tempdir()
+  .generate_wrappers(.local_generated_fixture(), out)
+  expect_true(file.exists(file.path(out, "terrio_warp.R")))
+  expect_false(file.exists(file.path(out, "terrio_warp_cmd.R")))
+  txt <- readLines(file.path(out, "terrio_warp.R"), warn = FALSE)
+  expect_false(any(grepl("@note", txt, fixed = TRUE)))
+})
+
+test_that("a suffixed name that also collides still errors", {
+  spec <- .colliding_fixture(c("pipeline", "pipeline-cmd"))
+  out <- withr::local_tempdir()
+  expect_error(.generate_wrappers(.local_generated_fixture(spec), out), "collide")
+})
+
+test_that("a hand-written suffixed name still errors", {
+  taken <- c("terrio_pipeline", "terrio_pipeline_cmd")
+  local_mocked_bindings(.gen_taken = function(fn, ns) fn %in% taken)
+  out <- withr::local_tempdir()
+  expect_error(
+    .generate_wrappers(.local_generated_fixture(.colliding_fixture()), out),
+    "'terrio_pipeline_cmd' is also taken",
+    fixed = TRUE
+  )
+})

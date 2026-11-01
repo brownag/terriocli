@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_identify.R
 \name{terrio_identify}
 \alias{terrio_identify}
-\title{Identify many datasets from bounded headers, without decoding their payloads}
+\title{Identify many datasets from their headers.}
 \usage{
 terrio_identify(
   inputs = NULL,
@@ -30,7 +30,7 @@ terrio_identify(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Identify many datasets from bounded headers, without decoding their payloads
+Identify many datasets from their headers. Reads bounded headers, without decoding payloads.
 
 Access: inputs (read_only).
 
@@ -40,7 +40,9 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_meta:
+\code{\link[=terrio_check]{terrio_check()}},
 \code{\link[=terrio_formats]{terrio_formats()}},
+\code{\link[=terrio_gpkg_validate]{terrio_gpkg_validate()}},
 \code{\link[=terrio_info]{terrio_info()}},
 \code{\link[=terrio_validate_cog]{terrio_validate_cog()}}
 }

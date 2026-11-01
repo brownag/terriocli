@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_crs.R
 \name{terrio_crs}
 \alias{terrio_crs}
-\title{Describe a coordinate reference system, or transform coordinates between two}
+\title{Describe a CRS, or transform coordinates between two}
 \usage{
 terrio_crs(
   crs = NULL,
@@ -10,8 +10,8 @@ terrio_crs(
   wkt = FALSE,
   projjson = FALSE,
   to = NULL,
-  s = FALSE,
-  t = FALSE,
+  s_coord_epoch = NULL,
+  t_coord_epoch = NULL,
   ct_opt = NULL,
   dim = NULL
 )
@@ -19,7 +19,7 @@ terrio_crs(
 \arguments{
 \item{crs}{The CRS: \code{EPSG:4326}, \code{IAU_2015:49900}, \code{EPSG:4326+5773} (compound), WKT, PROJJSON, PROJ, or a file holding one. Type: string. Access: \code{none}.}
 
-\item{coords}{Coordinates to transform, grouped according to --dim (XY by default). Type: string. Access: \code{none}.}
+\item{coords}{Coordinates to transform, grouped according to --dim (XY by default). Type: real. Access: \code{none}.}
 
 \item{wkt}{Print the WKT definition. Type: boolean. Access: \code{none}.}
 
@@ -27,9 +27,9 @@ terrio_crs(
 
 \item{to}{Transform coordinates into this CRS. Reads \verb{x y} pairs from the arguments, or lines of \verb{x y}, \verb{x y z} or \verb{x y z t} (t: a decimal year) from standard input when none are given, as \code{gdaltransform} does (printing \verb{transformation failed.} for a point that fails). Heights go through geoid models between CRSs with heights (geographic 3D and compound CRSs). Type: string. Access: \code{none}.}
 
-\item{s}{_coord_epoch \if{html}{\out{<YEAR>}} The coordinate epoch of the source coordinates (a decimal year), for a dynamic source CRS, as \code{gdaltransform -s_coord_epoch}. Type: boolean. Access: \code{none}.}
+\item{s_coord_epoch}{The coordinate epoch of the source coordinates (a decimal year), for a dynamic source CRS, as \code{gdaltransform -s_coord_epoch}. Type: real. Access: \code{none}.}
 
-\item{t}{_coord_epoch \if{html}{\out{<YEAR>}} The coordinate epoch of the target coordinates, for a dynamic target CRS, as \code{gdaltransform -t_coord_epoch}. Type: boolean. Access: \code{none}.}
+\item{t_coord_epoch}{The coordinate epoch of the target coordinates, for a dynamic target CRS, as \code{gdaltransform -t_coord_epoch}. Type: real. Access: \code{none}.}
 
 \item{ct_opt}{Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: \code{none}.}
 
@@ -39,7 +39,7 @@ terrio_crs(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Describe a coordinate reference system, or transform coordinates between two
+Describe a CRS, or transform coordinates between two
 
 Access: no dataset arguments.
 

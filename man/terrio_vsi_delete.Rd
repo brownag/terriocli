@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_vsi_delete.R
 \name{terrio_vsi_delete}
 \alias{terrio_vsi_delete}
-\title{Delete a file, or a directory and its contents with -r (like \verb{gdal vsi delete}).}
+\title{Delete a file or directory.}
 \usage{
 terrio_vsi_delete(
   path = NULL,
@@ -27,7 +27,7 @@ terrio_vsi_delete(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Delete a file, or a directory and its contents with -r (like \verb{gdal vsi delete}). Refuses empty paths, roots, the home and current directories, whole buckets, archives and HTTP
+Delete a file or directory. Directories and their contents need -r (like \verb{gdal vsi delete}). Refuses empty paths, roots, the home and current directories, whole buckets, archives and HTTP.
 
 Access: path (destructive_fs).
 
@@ -40,6 +40,10 @@ Other terrio_vsi:
 \code{\link[=terrio_vsi_copy]{terrio_vsi_copy()}},
 \code{\link[=terrio_vsi_list]{terrio_vsi_list()}},
 \code{\link[=terrio_vsi_move]{terrio_vsi_move()}},
+\code{\link[=terrio_vsi_sozip_create]{terrio_vsi_sozip_create()}},
+\code{\link[=terrio_vsi_sozip_list]{terrio_vsi_sozip_list()}},
+\code{\link[=terrio_vsi_sozip_optimize]{terrio_vsi_sozip_optimize()}},
+\code{\link[=terrio_vsi_sozip_validate]{terrio_vsi_sozip_validate()}},
 \code{\link[=terrio_vsi_sync]{terrio_vsi_sync()}}
 }
 \concept{terrio_vsi}

@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_zonal_stats.R
 \name{terrio_zonal_stats}
 \alias{terrio_zonal_stats}
-\title{Per-polygon statistics across multiple raster bands, with CRS transformations}
+\title{Compute per-polygon statistics of raster bands.}
 \usage{
 terrio_zonal_stats(
   input = NULL,
@@ -44,7 +44,7 @@ terrio_zonal_stats(
 
 \item{t_srs}{Reproject the output points or polygons after analysis (requires an input CRS). Type: string. Access: \code{none}.}
 
-\item{decimal_places}{Round newly computed values to this many decimal places (0-15); counts stay integers. Type: string. Access: \code{none}.}
+\item{decimal_places}{Round newly computed values to this many decimal places (0-15); counts stay integers. Type: integer. Access: \code{none}.}
 
 \item{stats}{Statistics, comma-separated: count,min,max,mean,sum,stddev,median. Uses population standard deviation. Type: string. Default: \verb{count,min,max,mean,sum,stddev}. Access: \code{none}.}
 
@@ -54,7 +54,7 @@ terrio_zonal_stats(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Per-polygon statistics across multiple raster bands, with CRS transformations
+Compute per-polygon statistics of raster bands. Handles multiple bands and CRS transformations.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -67,7 +67,9 @@ Other terrio_vector:
 \code{\link[=terrio_as_features]{terrio_as_features()}},
 \code{\link[=terrio_buffer]{terrio_buffer()}},
 \code{\link[=terrio_centroid]{terrio_centroid()}},
+\code{\link[=terrio_check_coverage]{terrio_check_coverage()}},
 \code{\link[=terrio_clean]{terrio_clean()}},
+\code{\link[=terrio_clean_coverage]{terrio_clean_coverage()}},
 \code{\link[=terrio_combine]{terrio_combine()}},
 \code{\link[=terrio_concat]{terrio_concat()}},
 \code{\link[=terrio_concave_hull]{terrio_concave_hull()}},
@@ -78,6 +80,7 @@ Other terrio_vector:
 \code{\link[=terrio_export_schema]{terrio_export_schema()}},
 \code{\link[=terrio_footprint]{terrio_footprint()}},
 \code{\link[=terrio_is_valid]{terrio_is_valid()}},
+\code{\link[=terrio_layer_algebra]{terrio_layer_algebra()}},
 \code{\link[=terrio_lineref_create]{terrio_lineref_create()}},
 \code{\link[=terrio_lineref_get_coord]{terrio_lineref_get_coord()}},
 \code{\link[=terrio_lineref_get_pos]{terrio_lineref_get_pos()}},
@@ -92,11 +95,13 @@ Other terrio_vector:
 \code{\link[=terrio_set_field_type]{terrio_set_field_type()}},
 \code{\link[=terrio_set_geom_type]{terrio_set_geom_type()}},
 \code{\link[=terrio_simplify]{terrio_simplify()}},
+\code{\link[=terrio_simplify_coverage]{terrio_simplify_coverage()}},
 \code{\link[=terrio_singlepart]{terrio_singlepart()}},
 \code{\link[=terrio_sort]{terrio_sort()}},
 \code{\link[=terrio_sql]{terrio_sql()}},
 \code{\link[=terrio_swap_xy]{terrio_swap_xy()}},
 \code{\link[=terrio_update]{terrio_update()}},
+\code{\link[=terrio_vector_clip]{terrio_vector_clip()}},
 \code{\link[=terrio_vector_index]{terrio_vector_index()}},
 \code{\link[=terrio_vertices]{terrio_vertices()}}
 }

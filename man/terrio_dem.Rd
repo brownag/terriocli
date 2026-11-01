@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_dem.R
 \name{terrio_dem}
 \alias{terrio_dem}
-\title{Terrain analysis: hillshade, slope, aspect, color relief, TRI, TPI, roughness (like gdaldem)}
+\title{Terrain analysis: hillshade, slope, aspect and more.}
 \usage{
 terrio_dem(
   mode = NULL,
@@ -42,7 +42,7 @@ terrio_dem(
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{kernel_version}{GDAL arithmetic version: 3.12 (default) or 3.13 (slope/standard hillshade). GDAL 3.13 hillshade rounding may differ across CPUs and architectures. Type: real. Default: \code{3.12}. Access: \code{none}.}
+\item{kernel_version}{GDAL arithmetic version: 3.12 (default) or 3.13 (slope/standard hillshade). GDAL 3.13 hillshade rounding may differ across CPUs and architectures. Type: string. Default: \code{3.12}. Access: \code{none}.}
 
 \item{band}{The band to process, from 1. Type: integer. Default: \code{1}. Access: \code{none}.}
 
@@ -50,17 +50,17 @@ terrio_dem(
 
 \item{alg}{The algorithm: Horn or ZevenbergenThorne (hillshade, slope, aspect), Riley or Wilson (TRI). Type: string. Access: \code{none}.}
 
-\item{z_factor}{Vertical exaggeration (hillshade). Type: integer. Default: \code{1}. Access: \code{none}.}
+\item{z_factor}{Vertical exaggeration (hillshade). Type: real. Default: \code{1}. Access: \code{none}.}
 
-\item{scale}{Ratio of vertical to horizontal units (hillshade, slope); 111120 for a geographic DEM in metres. By default derived from the CRS. Type: string. Access: \code{none}.}
+\item{scale}{Ratio of vertical to horizontal units (hillshade, slope); 111120 for a geographic DEM in metres. By default derived from the CRS. Type: real. Access: \code{none}.}
 
-\item{xscale}{Ratio of vertical to horizontal units along x (with --yscale). Type: string. Access: \code{none}.}
+\item{xscale}{Ratio of vertical to horizontal units along x (with --yscale). Type: real. Access: \code{none}.}
 
-\item{yscale}{Ratio of vertical to horizontal units along y (with --xscale). Type: string. Access: \code{none}.}
+\item{yscale}{Ratio of vertical to horizontal units along y (with --xscale). Type: real. Access: \code{none}.}
 
-\item{az}{Azimuth of the light, in degrees (hillshade). Type: string. Access: \code{none}.}
+\item{az}{Azimuth of the light, in degrees (hillshade). Type: real. Access: \code{none}.}
 
-\item{alt}{Altitude of the light, in degrees (hillshade). Type: string. Access: \code{none}.}
+\item{alt}{Altitude of the light, in degrees (hillshade). Type: real. Access: \code{none}.}
 
 \item{combined}{Combined shading: hillshade and slope (hillshade). Type: boolean. Access: \code{none}.}
 
@@ -80,13 +80,13 @@ terrio_dem(
 
 \item{nearest_color_entry}{Use the color of the nearest entry rather than interpolating (color-relief). Type: boolean. Access: \code{none}.}
 
-\item{max_memory}{About how much memory (MiB) the strips of rows in flight may take, which sets their height (by default, strips of about 64 MiB of input values). The output does not depend on it. Below one row of the input's blocks, each strip decodes the blocks it touches again: slower, same values. Refused for a VRT output and for an output that is also the input, which are not written in strips. Type: string. Access: \code{none}.}
+\item{max_memory}{About how much memory (MiB) the strips of rows in flight may take, which sets their height (by default, strips of about 64 MiB of input values). The output does not depend on it. Below one row of the input's blocks, each strip decodes the blocks it touches again: slower, same values. Refused for a VRT output and for an output that is also the input, which are not written in strips. Type: real. Access: \code{none}.}
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
@@ -96,7 +96,7 @@ terrio_dem(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Terrain analysis: hillshade, slope, aspect, color relief, TRI, TPI, roughness (like gdaldem)
+Terrain analysis: hillshade, slope, aspect and more. Computes hillshade, slope, aspect, color relief, TRI, TPI and roughness (like gdaldem).
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -106,6 +106,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -123,6 +124,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -130,7 +132,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

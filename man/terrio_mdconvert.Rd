@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_mdconvert.R
 \name{terrio_mdconvert}
 \alias{terrio_mdconvert}
-\title{Snapshot native numeric groups, coordinates and chunks between netCDF-4 and Zarr}
+\title{Convert native numeric data between netCDF-4 and Zarr.}
 \usage{
 terrio_mdconvert(input = NULL, output = NULL)
 }
@@ -15,7 +15,7 @@ terrio_mdconvert(input = NULL, output = NULL)
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Snapshot native numeric groups, coordinates and chunks between netCDF-4 and Zarr
+Convert native numeric data between netCDF-4 and Zarr. Snapshots groups, coordinates and chunks.
 
 Access: input (read_only); output (create_or_overwrite).
 
@@ -26,6 +26,7 @@ Idempotent: yes.
 
 Other terrio_multidim:
 \code{\link[=terrio_mdinfo]{terrio_mdinfo()}},
+\code{\link[=terrio_mdmosaic]{terrio_mdmosaic()}},
 \code{\link[=terrio_mdread]{terrio_mdread()}}
 }
 \concept{terrio_multidim}

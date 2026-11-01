@@ -46,21 +46,21 @@ terrio_warp(
 
 \item{t_srs}{The output CRS: \code{EPSG:4326}, WKT, a PROJ string, or a file holding one. By default, the first input's. Type: string. Access: \code{none}.}
 
-\item{tr}{The output resolution, in output CRS units. Type: string. Access: \code{none}.}
+\item{tr}{The output resolution, in output CRS units. Type: real. Access: \code{none}.}
 
-\item{te}{The output extent, in output CRS units (or \code{--te-srs}). Type: string. Access: \code{none}.}
+\item{te}{The output extent, in output CRS units (or \code{--te-srs}). Type: real. Access: \code{none}.}
 
 \item{te_srs}{The CRS of \code{--te}. Type: string. Access: \code{none}.}
 
-\item{ts}{The output size in pixels; 0 computes one dimension from the other. Type: string. Access: \code{none}.}
+\item{ts}{The output size in pixels; 0 computes one dimension from the other. Type: integer. Access: \code{none}.}
 
-\item{dst_transform}{The output geotransform, in GDAL's order, for a rotated output grid (or any affine one): needs \code{--ts}, and excludes \code{--te}, \code{--tr} and \code{--tap}. Type: string. Access: \code{none}.}
+\item{dst_transform}{The output geotransform, in GDAL's order, for a rotated output grid (or any affine one): needs \code{--ts}, and excludes \code{--te}, \code{--tr} and \code{--tap}. Type: real. Access: \code{none}.}
 
 \item{tap}{Align the output extent on multiples of \code{--tr}. Type: boolean. Access: \code{none}.}
 
 \item{resampling}{Resampling: near, bilinear, cubic, cubicspline, lanczos, average, rms, mode, min, max, med, q1, q3, sum. Type: string. Default: \code{near}. Access: \code{none}.}
 
-\item{kernel_version}{GDAL resampling behavior to reproduce: 3.12 (default) or 3.13. Type: real. Default: \code{3.12}. Access: \code{none}.}
+\item{kernel_version}{GDAL resampling behavior to reproduce: 3.12 (default) or 3.13. Type: string. Default: \code{3.12}. Access: \code{none}.}
 
 \item{overview}{Source overview: AUTO, AUTO-n, NONE, or a level numbered from 0. Type: string. Default: \code{AUTO}. Access: \code{none}.}
 
@@ -74,9 +74,9 @@ terrio_warp(
 
 \item{crop_to_cutline}{Set the output extent to the cutline's. Type: boolean. Access: \code{none}.}
 
-\item{et}{Maximum error of the approximate transformer, in pixels (0: exact). By default 0.125, or 0 with an RPC DEM (\verb{--to RPC_DEM=...}), as gdalwarp. Type: string. Access: \code{none}.}
+\item{et}{Maximum error of the approximate transformer, in pixels (0: exact). By default 0.125, or 0 with an RPC DEM (\verb{--to RPC_DEM=...}), as gdalwarp. Type: real. Access: \code{none}.}
 
-\item{order}{The order of the polynomial fitted to the first source's GCPs (1, 2 or 3), as \code{gdalwarp -order}. By default, GDAL's choice. Type: string. Access: \code{none}.}
+\item{order}{The order of the polynomial fitted to the first source's GCPs (1, 2 or 3), as \code{gdalwarp -order}. By default, GDAL's choice. Type: integer. Access: \code{none}.}
 
 \item{tps}{Fit thin plate splines to the first source's GCPs, as \code{gdalwarp -tps}. Type: boolean. Access: \code{none}.}
 
@@ -90,9 +90,9 @@ terrio_warp(
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
-\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, PACKBITS, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
+\item{compress}{GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: \code{none}.}
 
-\item{tile_size}{GeoTIFF/COG tile size. Type: string. Access: \code{none}.}
+\item{tile_size}{GeoTIFF/COG tile size. Type: integer. Access: \code{none}.}
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
@@ -112,6 +112,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -130,6 +131,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -137,7 +139,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

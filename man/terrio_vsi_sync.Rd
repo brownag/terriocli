@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_vsi_sync.R
 \name{terrio_vsi_sync}
 \alias{terrio_vsi_sync}
-\title{Copy the files missing or out of date in the target; nothing is deleted (like \verb{gdal vsi sync})}
+\title{Copy files missing or out of date in the target.}
 \usage{
 terrio_vsi_sync(
   source = NULL,
@@ -33,7 +33,7 @@ terrio_vsi_sync(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Copy the files missing or out of date in the target; nothing is deleted (like \verb{gdal vsi sync})
+Copy files missing or out of date in the target. Nothing is deleted (like \verb{gdal vsi sync}).
 
 Access: source (read_only); destination (create_or_overwrite).
 
@@ -46,6 +46,10 @@ Other terrio_vsi:
 \code{\link[=terrio_vsi_copy]{terrio_vsi_copy()}},
 \code{\link[=terrio_vsi_delete]{terrio_vsi_delete()}},
 \code{\link[=terrio_vsi_list]{terrio_vsi_list()}},
-\code{\link[=terrio_vsi_move]{terrio_vsi_move()}}
+\code{\link[=terrio_vsi_move]{terrio_vsi_move()}},
+\code{\link[=terrio_vsi_sozip_create]{terrio_vsi_sozip_create()}},
+\code{\link[=terrio_vsi_sozip_list]{terrio_vsi_sozip_list()}},
+\code{\link[=terrio_vsi_sozip_optimize]{terrio_vsi_sozip_optimize()}},
+\code{\link[=terrio_vsi_sozip_validate]{terrio_vsi_sozip_validate()}}
 }
 \concept{terrio_vsi}

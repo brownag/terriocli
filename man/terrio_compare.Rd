@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_compare.R
 \name{terrio_compare}
 \alias{terrio_compare}
-\title{Compare two rasters: files, CRS, geotransform, sizes, bands, pixels, overviews, masks, metadata and subdatasets (like gdal raster compare and gdalcompare.py).}
+\title{Compare two rasters.}
 \usage{
 terrio_compare(
   reference = NULL,
@@ -48,7 +48,7 @@ terrio_compare(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Compare two rasters: files, CRS, geotransform, sizes, bands, pixels, overviews, masks, metadata and subdatasets (like gdal raster compare and gdalcompare.py). The exit status is the number of differences
+Compare two rasters. Compares files, CRS, geotransform, sizes, bands, pixels, overviews, masks, metadata and subdatasets (like gdal raster compare and gdalcompare.py). The exit status is the number of differences.
 
 Access: reference (read_only); input (read_only).
 
@@ -58,6 +58,7 @@ Idempotent: yes.
 \code{\link[=terrio_run]{terrio_run()}}
 
 Other terrio_raster:
+\code{\link[=terrio_attach_palette]{terrio_attach_palette()}},
 \code{\link[=terrio_blend]{terrio_blend()}},
 \code{\link[=terrio_calc]{terrio_calc()}},
 \code{\link[=terrio_catalog]{terrio_catalog()}},
@@ -75,6 +76,7 @@ Other terrio_raster:
 \code{\link[=terrio_neighbors]{terrio_neighbors()}},
 \code{\link[=terrio_nodata_to_alpha]{terrio_nodata_to_alpha()}},
 \code{\link[=terrio_overviews]{terrio_overviews()}},
+\code{\link[=terrio_palette_to_rgb]{terrio_palette_to_rgb()}},
 \code{\link[=terrio_pansharpen]{terrio_pansharpen()}},
 \code{\link[=terrio_pixel_info]{terrio_pixel_info()}},
 \code{\link[=terrio_polygonize]{terrio_polygonize()}},
@@ -82,7 +84,11 @@ Other terrio_raster:
 \code{\link[=terrio_raster_index]{terrio_raster_index()}},
 \code{\link[=terrio_rasterize]{terrio_rasterize()}},
 \code{\link[=terrio_reclassify]{terrio_reclassify()}},
+\code{\link[=terrio_retile]{terrio_retile()}},
+\code{\link[=terrio_rgb_to_palette]{terrio_rgb_to_palette()}},
+\code{\link[=terrio_rpftoc_create]{terrio_rpftoc_create()}},
 \code{\link[=terrio_sieve]{terrio_sieve()}},
+\code{\link[=terrio_tile]{terrio_tile()}},
 \code{\link[=terrio_translate]{terrio_translate()}},
 \code{\link[=terrio_unscale]{terrio_unscale()}},
 \code{\link[=terrio_update_raster]{terrio_update_raster()}},

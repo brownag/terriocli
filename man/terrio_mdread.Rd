@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_mdread.R
 \name{terrio_mdread}
 \alias{terrio_mdread}
-\title{Read a native multidimensional hyperslab with named-axis slicing and transposition}
+\title{Read a native multidimensional hyperslab.}
 \usage{
 terrio_mdread(
   input = NULL,
@@ -36,7 +36,7 @@ terrio_mdread(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Read a native multidimensional hyperslab with named-axis slicing and transposition
+Read a native multidimensional hyperslab. Supports named-axis slicing and transposition.
 
 Access: input (read_only).
 
@@ -47,6 +47,7 @@ Idempotent: yes.
 
 Other terrio_multidim:
 \code{\link[=terrio_mdconvert]{terrio_mdconvert()}},
-\code{\link[=terrio_mdinfo]{terrio_mdinfo()}}
+\code{\link[=terrio_mdinfo]{terrio_mdinfo()}},
+\code{\link[=terrio_mdmosaic]{terrio_mdmosaic()}}
 }
 \concept{terrio_multidim}
