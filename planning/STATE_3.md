@@ -36,10 +36,10 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
 | --- | --- | --- | --- | --- |
 | 3.1.1 | `R/spec_native.R`: map a `--json-usage` document to spec Usages | 1 | -- | done (b0c889b) |
 | 3.2.1 | `TERRIO_USAGE_SOURCE`: build the spec from either source | 2 | 3.1.1 | done (a48e0dd) |
-| 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | pending |
+| 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | done (40fe442) |
 | 3.4.1 | Parity run and the gap report | 4 | 3.2.1, 3.2.2 | pending |
 
-Wave status: W1 done · W2 done · W3 pending · W4 pending
+Wave status: W1 done · W2 done · W3 done · W4 pending
 
 Execution is **serial** (D-33): `.development/` is gitignored, so the binary and the saved dump are
 invisible in worktrees, and `devtools::load_all()` in one worker can load `R/spec_build.R` while
@@ -56,6 +56,8 @@ another writes it. No two workers run at once in this orchestration.
 - **W2** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 697. `R CMD check
   --no-manual`: Status OK. H11 re-verified by the orchestrator (byte-identical apart from `generated`).
   Commit a48e0dd.
+- **W3** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 784; the drift and
+  spec_native filters alone stay green. `R CMD check --no-manual`: Status OK. Commit 40fe442.
 
 ## Task reports
 
@@ -96,3 +98,18 @@ another writes it. No two workers run at once in this orchestration.
 - Gotcha for 3.4.1: the override set is intersected with the leaf filter before
   `.check_override_keys()`, so a partial build does not report the unbuilt commands as `extra`.
 - `terrio --version` is called once per build, outside the source helpers.
+
+## 3.2.2
+
+- Status: done, commit 40fe442. `tests/testthat/test-spec_native.R` (12 `test_that` blocks) and
+  `tests/testthat/fixtures/json-usage/minimal.json` (hand-written, independent of the 913 KB dump).
+- Coverage: `.native_tree()` keys, document order and duplicate stop; `.native_key_set()` order, H3
+  group retention, `_root` exclusion, empty keep; `.native_arg()` H4 names (long, short `-r`, two-word
+  metavar, clap-id fallback), H5 type map plus unknown-type error, H7/H8 counts, H6 default shapes
+  (string, array, absent), `choices` present/absent (H12), `aliases`, `geo_type`, `access_mode`,
+  `required`; `.native_usage()` bucket placement, H9 global counter, group shape, input immutability;
+  `.native_spec()` selection and group retention.
+- `devtools::test(filter = "spec_native")` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 87 (orchestrator re-ran).
+- No `skip()`, no binary, no network, no writes.
+- Gotcha for 3.4.1: the fixture proves the mapper contract only; real-document quirks (332
+  `max_count: null` arguments, one array default) are exercised by the parity run, not here.
