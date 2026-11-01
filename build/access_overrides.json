@@ -32,6 +32,46 @@
       }
     ]
   },
+  "attach-palette": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "palette",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "PALETTE is a color table file, not a dataset; INPUT is the indexed raster."
+  },
   "blend": {
     "family": "raster",
     "semantics": {
@@ -202,6 +242,60 @@
       }
     ]
   },
+  "check": {
+    "family": "meta",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "check-coverage": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "Reports coverage defects to a new vector OUTPUT; the input coverage is untouched."
+  },
   "clean": {
     "family": "vector",
     "semantics": {
@@ -266,6 +360,39 @@
       }
     ],
     "_comment": "Without OUTPUT, --update edits INPUT in place (a local GeoTIFF). With OUTPUT, INPUT is only read."
+  },
+  "clean-coverage": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
   },
   "combine": {
     "family": "vector",
@@ -588,6 +715,113 @@
         "max_count": 2147483647
       }
     ]
+  },
+  "dataset-copy": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "source",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "destination",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "Copies owned companion files too; --overwrite replaces the destination dataset."
+  },
+  "dataset-delete": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "inputs",
+        "access_mode": "destructive_fs",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      }
+    ],
+    "_comment": "Removes owned dataset files but retains referenced VRT assets."
+  },
+  "dataset-files": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "dataset-rename": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "source",
+        "access_mode": "destructive_fs",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "destination",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "The old dataset files are removed; --overwrite replaces the destination."
   },
   "dem": {
     "family": "raster",
@@ -2162,6 +2396,47 @@
     },
     "positionals": []
   },
+  "gpkg-repack": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": true,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "update_in_place",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ],
+    "_comment": "Rewrites the native GeoPackage in place without changing records or schema."
+  },
+  "gpkg-validate": {
+    "family": "meta",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
   "grid": {
     "family": "raster",
     "semantics": {
@@ -2304,6 +2579,58 @@
         ]
       }
     ]
+  },
+  "layer-algebra": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "operation",
+        "access_mode": "none",
+        "geo_type": "string",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "method",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ],
+    "_comment": "OPERATION and METHOD are not datasets: operation selects the algebra, method is the second vector dataset."
   },
   "lineref create": {
     "family": "vector",
@@ -2483,6 +2810,36 @@
         "repeatable": false,
         "min_count": 1,
         "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "mdmosaic": {
+    "family": "multidim",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "inputs",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
       },
       {
         "name": "output",
@@ -2736,6 +3093,36 @@
       }
     }
   },
+  "palette-to-rgb": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
   "pansharpen": {
     "family": "raster",
     "semantics": {
@@ -2776,6 +3163,37 @@
     ],
     "_comment": "PATHS x3: pan input, spectral inputs (PATH,band=N), then the output."
   },
+  "parquet-create-metadata": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "inputs",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      }
+    ],
+    "args": {
+      "output": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "type": "dataset",
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    },
+    "_comment": "Explicit Parquet partitions are read; --output is a metadata-only file."
+  },
   "partition": {
     "family": "vector",
     "semantics": {
@@ -2808,6 +3226,50 @@
         ]
       }
     ]
+  },
+  "pipeline": {
+    "family": "manage",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": true
+    },
+    "positionals": [
+      {
+        "name": "arguments",
+        "access_mode": "none",
+        "geo_type": "string",
+        "required": false,
+        "repeatable": true,
+        "min_count": 0,
+        "max_count": 2147483647
+      }
+    ],
+    "args": {
+      "load": {
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "type": "dataset"
+      },
+      "save": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "type": "dataset",
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      },
+      "output": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "any_dataset",
+        "type": "dataset",
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    },
+    "_comment": "The step list is opaque; embedded read/write/materialize steps carry effects this coarse policy cannot express (see crosswalk)."
   },
   "pixel-info": {
     "family": "raster",
@@ -3063,6 +3525,106 @@
     ],
     "_comment": "Without OUTPUT, a GeoPackage INPUT is changed in place."
   },
+  "retile": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "inputs",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      }
+    ],
+    "args": {
+      "output": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "type": "dataset",
+        "update_when_arg_present": []
+      },
+      "csv": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "type": "dataset"
+      },
+      "tile_index": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "type": "dataset"
+      }
+    },
+    "_comment": "--output is a directory (must be new unless --resume); --csv and --tile-index are optional per-level outputs."
+  },
+  "rgb-to-palette": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ]
+  },
+  "rpftoc-create": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "required": false,
+        "repeatable": false,
+        "min_count": 0,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "INPUT is a directory of CADRG frames; OUTPUT defaults to input/A.TOC."
+  },
   "sample": {
     "family": "vector",
     "semantics": {
@@ -3272,6 +3834,39 @@
       }
     ]
   },
+  "simplify-coverage": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ]
+  },
   "singlepart": {
     "family": "vector",
     "semantics": {
@@ -3403,6 +3998,37 @@
         ]
       }
     ]
+  },
+  "tile": {
+    "family": "raster",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "raster_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": []
+      }
+    ],
+    "_comment": "OUTPUT is a tile directory (must be new unless --resume)."
   },
   "translate": {
     "family": "raster",
@@ -3542,6 +4168,47 @@
         "max_count": 1
       }
     ]
+  },
+  "vector-clip": {
+    "family": "vector",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "vector_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "append",
+          "overwrite"
+        ]
+      }
+    ],
+    "args": {
+      "like": {
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "type": "dataset"
+      }
+    },
+    "_comment": "--like accepts a polygon vector template or a raster's rectangular bounds."
   },
   "vector-grid": {
     "family": "raster",
@@ -3778,6 +4445,99 @@
       }
     ],
     "_comment": "The source is deleted only after a full copy."
+  },
+  "vsi sozip create": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": false,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "paths",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": true,
+        "min_count": 1,
+        "max_count": 2147483647
+      }
+    ],
+    "_comment": "PATHS holds the input files plus the output archive as its last element; the sibling .zip output is not separately named (see crosswalk)."
+  },
+  "vsi sozip list": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "vsi sozip optimize": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "name": "output",
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1,
+        "update_when_arg_present": [
+          "overwrite"
+        ]
+      }
+    ]
+  },
+  "vsi sozip validate": {
+    "family": "vsi",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": true,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "path",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
   },
   "vsi sync": {
     "family": "vsi",
