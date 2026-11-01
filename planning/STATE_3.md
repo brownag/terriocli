@@ -1,0 +1,54 @@
+# STATE 3 -- native usage parity
+
+Resume point for orchestration 3. Plan: `EXECUTION_PLAN_3.md`. Worker prompt: `PROMPT_TEMPLATE_3.md`.
+Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not pushed).
+
+## Baseline (record before wave 1)
+
+- [x] Tests, 2026-10-31, at `997fc4e`:
+      `TERRIO_BIN=$PWD/.development/bin/terrio Rscript -e 'devtools::test()'`
+      -> FAIL 0 / WARN 0 / SKIP 0 / PASS 697
+- [x] `R CMD check --no-manual`: Status OK at the end of orchestration 2
+- [x] Pinned binary: `.development/bin/terrio` -> `terrio 0.5.0`, spec commit `48844b1`
+- [x] **P1 branch binary**: `/home/andrew/AI/terrio-targets/main/debug/terrio` -> `terrio 0.6.0`,
+      branch `feat/cli-json-usage1` at **`f39700f`** (rebased on `origin/main` `0baba2f`; 2 commits
+      behind `origin/main` at the time of writing). Unreleased; every parity number is reported
+      against this SHA.
+- [ ] P2: re-run the baseline once on the branch tip before spawning wave 1
+- [x] **P3**: reference dump saved to `.development/usage-f39700f.json` (913 KB, `schema_version`
+      0.1, 155 nodes / 150 leaves). Gitignored; workers read it instead of re-running the binary.
+- [x] Recon: `build/access_overrides.json` already carries `family`/`semantics` per command and
+      `access_mode`/`geo_type`/`repeatable` per argument (D-31 needs no migration).
+- [x] Recon: `R/generate.R` reads `positional`, `position`, `name`, `type`, `description`,
+      `default_value`, `choices`, `access_mode`, `family`, `semantics`; it never reads `aliases`.
+
+## Environment
+
+- Two binaries are in play: the pinned 0.5.0 (regression checks) and the `f39700f` branch build
+  (parity run). Never mix them in one comparison.
+- `TERRIO_USAGE_SOURCE` is unset by default; `make spec` must stay help-parsed and byte-identical
+  until G11.
+- `make drift` still exists from orchestration 2 (dev targets only).
+
+## Wave board
+
+| Task | Title | Wave | Depends on | Status |
+| --- | --- | --- | --- | --- |
+| 3.1.1 | `R/spec_native.R`: map a `--json-usage` document to spec Usages | 1 | -- | pending |
+| 3.2.1 | `TERRIO_USAGE_SOURCE`: build the spec from either source | 2 | 3.1.1 | pending |
+| 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | pending |
+| 3.4.1 | Parity run and the gap report | 4 | 3.2.1, 3.2.2 | pending |
+
+Wave status: W1 pending · W2 pending · W3 pending · W4 pending
+
+Execution is **serial** (D-33): `.development/` is gitignored, so the binary and the saved dump are
+invisible in worktrees, and `devtools::load_all()` in one worker can load `R/spec_build.R` while
+another writes it. No two workers run at once in this orchestration.
+
+## Wave-end verification log
+
+<!-- per wave: full test counts, R CMD check result (errors/warnings/notes), commit SHAs -->
+
+## Task reports
+
+<!-- Orchestrator-owned. Copy each worker's ## <id> section here after verifying the task (<= 15 lines). -->

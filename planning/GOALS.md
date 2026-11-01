@@ -1,84 +1,83 @@
 # Project Goals (`planning/GOALS.md`)
 
 Last Updated: 2026-10-31
-Source State: `STATE_1.md`, `STATE_2.md`, `BACKLOG.md`, `EXECUTION_PLAN_1.md`, plus a fresh read of the
-`/home/andrew/AI/terrio` checkout (v0.6.0 tagged 2026-10-31, branch `feat/cli-json-usage1`).
-
-Status (2026-10-31): **G1 is done** -- orchestration 2 shipped `make capture` / `make drift`, committed
-the 130-file baseline, and produced `planning/ref2/drift-704f4d6.md` (25 commands added, 4 options
-added, 2 changed; 24 leaves need classification). The next ranking decision is between G13 (upstream-
-weighted, prototype the native usage build path) and G2 (the v0.6.0 re-pin the worklist unlocks).
+Source State: `STATE_1.md`, `STATE_2.md`, `BACKLOG.md`, plus a fresh read of
+`/home/andrew/AI/terrio` (`feat/cli-json-usage1` at `f39700f`, rebased on `origin/main` `0baba2f`).
 
 Selection heuristic: unblocking leverage, system-wide value, cost of delay, 24h feasibility.
 Custom weight agreed with the user: **upstream work ranks higher** than the default heuristic would
-put it, so goals that prepare or prove the `--json-usage` swap sit above their natural position.
+put it.
+
+Status: G1 is done (orchestration 2). This revision circles **G19** and absorbs the former G13.
 
 ## Circled Goal (Active)
 
-- **[G1]** Spec drift is reproducible: a committed capture script recaptures help for a given terrio
-  commit and `make drift` reports added, removed and changed commands and options against
-  `planning/ref2/`, failing on any drift.
-  - Why now: every future re-pin (G2) becomes a diff review instead of a manual audit. The pin is
-    already 47 commits behind `v0.6.0`, so the audit cost grows daily. The same script is the
-    "`docs/cli.md` drift check" listed as a complement to the upstream usage PR, so it pays into the
-    weighted upstream track as well.
-  - Exit criteria: `make capture REF=<ref> OUT=<dir>` rebuilds a `help-<ref>/` tree byte-identically;
-    `make drift REF=<ref>` reports added/removed commands, added/removed options, and changed
-    type/default/required/repeatable/nargs/description, failing on drift; `make drift` against
-    `48844b1` reports zero drift (self-check); `make drift` against `704f4d6` writes
-    `planning/ref2/drift-704f4d6.md`; `devtools::test(filter = "drift")` covers the change classes on
-    fixtures with no binary.
-  - Known limits: `access_mode` cannot drift in help text (it lives in `build/access_overrides.json`,
-    so that is G2); the `v0.6.0` capture itself is not committed, only its worklist.
-  - **Status: done (2026-10-31).** `make capture` reproduces the 130-file baseline byte-for-byte,
-    `make drift` reports 25 added commands / 4 added options / 2 changed descriptions against
-    `v0.6.0`, and `devtools::test(filter = "drift")` covers every change class (72 tests). See
-    `STATE_2.md`. Nothing is circled until the next selection.
-  - First action: nothing to prove first — the capture contract is already validated. The 0.5.0
-    dev binary reproduces `planning/ref2/help-48844b1/warp.txt` byte-identically (checked
-    2026-10-31), and `build/build_specs.R` already contains the tree-walking `run_help`/`read_tree`
-    logic to lift out. Start by extracting that walk into `build/capture_help.R`.
+- **[G19]** terriocli's spec is buildable from native `terrio --json-usage` for every mechanically
+  derivable field, with `family`, `semantics`, `access_mode` and `geo_type` supplied by
+  `build/access_overrides.json`, proven by regenerating every wrapper identically from both sources for
+  the same binary; the fields the payload cannot supply are a documented list for the upstream PR.
+  - Why now: the branch's payload is a clap dump, not the format the upstream draft promises. It has
+    no `aliases`/short flags, no `repeatable`, no `access_mode`, no `geo_type`, no `family` and no
+    `semantics` (verified against `crates/terrio-cli/src/usage.rs::argument_json`, 2026-10-31). The
+    draft's D-02 promise -- "swapping the parser for native output must not change generated
+    wrappers" -- is therefore false today, and false in a second, benign way: the help parser infers
+    types from `[default: ...]`, so native `number`/`integer` declarations change roughly 670 option
+    types. Proving which changes are intended and which are gaps decides whether the upstream PR is a
+    mechanical-field task or a weeks-long per-command metadata task, and it makes G11 a config flip.
+  - Exit criteria: `TERRIO_USAGE_SOURCE=native` builds the spec from one `--json-usage` call; for the
+    same `TERRIO_BIN`, the native and help-parse specs agree on every field except an explicit
+    allowlist (precise numeric `type`/`geo_type`, missing `aliases`, missing `repeatable` on
+    open-count options), and the wrapper diff contains only those allowlisted differences;
+    `planning/ref2/native-usage-gap.md` records each unavailable field and the decision taken;
+    unit tests over a fixture payload, no binary; full suite and `R CMD check` green.
+  - First action: dump `--json-usage` from the branch binary and map `warp` end to end into its
+    current spec entry. Half-proven already: every mechanical field reproduces except `aliases` and
+    `repeatable`.
+  - Out of scope: any change in `/home/andrew/AI/terrio`; switching the default source (stays
+    help-parse until a release ships the flag); G2's re-pin.
 
 ## Sequenced Goals (Dependency DAG)
 
-- **[G13]** The spec build can read native `--json-usage` end to end, prototyped against a local
-  build of `feat/cli-json-usage1`, with the per-command delta against the help-parsed spec recorded.
-  - Depends on: G1 (needs the diff to state the delta)
-  - Why high: this is the upstream-weighted track. Doing it now means the swap is a config flip,
-    not a project, the day the tag ships.
+- **[G20]** The upstream usage PR is filed from the rebased branch with a description that matches
+  what `--json-usage` actually supplies (mechanical fields now; policy fields explicitly deferred).
+  - Depends on: G19 (its gap list is the PR's scope statement)
+  - Outward-facing: needs explicit user go-ahead before pushing or opening.
 
-- **[G2]** Spec and wrappers are rebuilt from terrio `v0.6.0` (`704f4d6`), with every command added
-  since `48844b1` classified in `build/access_overrides.json`, and suite plus `R CMD check` green.
-  - Depends on: G1
-  - Note: a second rebuild follows G11. Accept that cost knowingly; the alternative is shipping a
-    spec pinned two releases back.
+- **[G11]** The spec build reads native `--json-usage` from a released terrio tag by default, with the
+  override file still applied for policy fields.
+  - Depends on: G19, G10
 
-- **[G3]** Every generated wrapper's roxygen and every MCP tool schema describe re-split positionals
-  correctly (warp, mosaic, dem, concat, pansharpen, raster-index, vector-index, gti-create `input`)
-  and report numeric types for numeric options.
+- **[G2]** Spec and wrappers are rebuilt from terrio `v0.6.0` (`704f4d6`), with the 24 new leaves from
+  `planning/ref2/drift-704f4d6.md` classified in `build/access_overrides.json`.
+  - Depends on: G19 (otherwise the re-pin is repeated twice)
+  - Note: `origin/main` is already 2 commits past the branch base and carries six more commands than
+    v0.6.0, so this stays a moving target.
+
+- **[G3]** Re-split positionals (warp, mosaic, dem, concat, pansharpen, raster-index, vector-index,
+  gti-create `input`) are described correctly in roxygen and tool schemas, and numeric options report
+  numeric types.
   - Depends on: G2
-
-- **[G11]** The spec build reads native `--json-usage` from a released terrio tag instead of parsing
-  help text, with `build/access_overrides.json` still applied for effects.
-  - Depends on: G13, G10
+  - Note: native usage already fixes the numeric-type half (`--tr` is `number`, not `string`).
 
 - **[G8]** In-place writes take an advisory lock, non-idempotent retries are refused, failed-run
   backups have a defined restore-or-clean policy, and `terrio_check_version(bin = )` exists.
-  - Depends on: none. Remaining risk work from `BACKLOG.md` §3.
+  - Depends on: none.
 
 - **[G5]** Every wrapper carries a guarded `@examples`, so `R CMD check` passes with examples and no
   binary present.
   - Depends on: G2, G4
 
-- **[G12]** Upstream has a per-command effects table; terriocli derives annotations from it and drops
-  `build/access_overrides.json`.
-  - Depends on: G10
+- **[G12]** terriocli derives MCP annotations from an upstream effects table instead of its own
+  overrides.
+  - Depends on: G10, G20
+  - Status at risk: G19 is expected to show that access modes and semantics are terriocli policy
+    rather than CLI facts. If so, G12 should be pruned rather than pursued.
 
 ## Independent Backlog
 
 - **[G4]** The repo has a remote, `main` as the default branch, and green CI running `R CMD check`
   plus binary-backed tests against a pinned terrio build. One user decision outstanding (where the
-  remote lives). No remote is configured today; `master` is 33 commits behind `feat/terriocli-core`.
+  remote lives). No remote is configured; `master` is 34 commits behind `feat/terriocli-core`.
 - **[G6]** `docs/decisions/` records the access-mode contract, overwrite refusal, fail-closed
   positionals and the help-parse stopgap as ADRs (`docs/decisions/` does not exist yet).
 - **[G7]** Vignettes exist for guardrails, pipelines/`.gdalg.json`, and agent use.
@@ -89,19 +88,14 @@ put it, so goals that prepare or prove the `--json-usage` swap sit above their n
 
 - **[G14]** `file://` counts as remote and `destructive_fs` has no remote exemption.
   - Trigger: real remote use exposes a problem.
-- **[G15]** `inst/specs/terrio_usage.json` is minified (1.4 MB today, tarball 132 KB).
+- **[G15]** `inst/specs/terrio_usage.json` is minified (1.5 MB today, tarball 132 KB).
   - Trigger: CRAN submission, or the spec's tarball share grows past a few hundred KB.
 
 ## Blocked / External Watch
 
-- **[G10]** Upstream `--json-usage` PR is merged and released in a terrio tag.
+- **[G10]** A terrio release ships `--json-usage` (needs G20 merged and tagged).
   - Status: Blocked / External Watch
-  - Reason: authored in `/home/andrew/AI/terrio` under its own `planning/GOALS.md` (G17); needs a
-    rebase on `origin/main` (`ed377dc`, 8 commits ahead) and the user's go-ahead to push. Nothing in
-    this repo can compress it. Gates G11 and G12.
-
-- **[G11-note]** Every spec rebuild between now and G10 is throwaway.
-  - Status: accepted cost, not a goal
+  - Reason: nothing in this repo can compress it. Gates G11 and G12.
 
 ## Pruned
 
@@ -113,4 +107,7 @@ put it, so goals that prepare or prove the `--json-usage` swap sit above their n
   - Reason: schemas are registry-driven and work; the roclet is not mature enough to depend on.
 - **[G18]** Key-for-key parity with GDAL's usage JSON.
   - Status: Pruned
-  - Reason: already rejected upstream as a goal (terrio GOALS G11); compatibility is not the aim.
+  - Reason: already rejected upstream (terrio GOALS G11); compatibility is not the aim.
+- **[G1]** Spec drift is reproducible.
+  - Status: Done (2026-10-31, orchestration 2)
+  - Reason: `make capture` / `make drift` shipped; `planning/ref2/drift-704f4d6.md` produced.
