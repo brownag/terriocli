@@ -38,10 +38,10 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
 | 3.2.1 | `TERRIO_USAGE_SOURCE`: build the spec from either source | 2 | 3.1.1 | done (a48e0dd) |
 | 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | done (40fe442) |
 | 3.4.1 | Parity harness and builder tests | 4 | 3.2.1, 3.2.2 | done (ea676be) |
-| 3.5.1 | `R/spec_parse.R` understands clap's long `--help` layout | 5 | 3.4.1 | pending |
+| 3.5.1 | `R/spec_parse.R` understands clap's long `--help` layout | 5 | 3.4.1 | done (74cb514) |
 | 3.6.1 | Parity run and the gap report | 6 | 3.5.1 | pending |
 
-Wave status: W1 done · W2 done · W3 done · W4 done · W5 pending · W6 pending
+Wave status: W1 done · W2 done · W3 done · W4 done · W5 done · W6 pending
 
 **Re-scope (2026-10-31):** 3.4.1 aborted the parity run because terrio 0.6.0 prints clap's long
 `--help` layout and `R/spec_parse.R` only knows the 0.5.0 condensed layout (help 651 args vs native
@@ -69,6 +69,9 @@ another writes it. No two workers run at once in this orchestration.
 - **W4** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 805; `spec_build` filter
   alone -> PASS 21. Commit ea676be. **Parity run blocked**: terrio 0.6.0's long `--help` layout is
   unreadable by `R/spec_parse.R`. Re-scoped: 3.5.1 (parser) then 3.6.1 (parity + report).
+- **W5** (2026-10-31): `devtools::test()` -> FAIL 0 / WARN 0 / SKIP 0 / PASS 854; `spec_parse` filter
+  alone -> PASS 236. `R CMD check --no-manual`: Status OK. 0.5.0 spec byte-identical; 0.6.0 help
+  build 128 entries / 1982 args. Commit 74cb514.
 
 ## Task reports
 
@@ -140,3 +143,21 @@ another writes it. No two workers run at once in this orchestration.
   count, stop naming `R/spec_parse.R` and the long-layout hypothesis.
 - Re-scoped by the orchestrator: parser fix = 3.5.1, parity + gap report = 3.6.1. The gap report was
   deliberately not written without run numbers.
+
+## 3.5.1
+
+- Status: done, commit 74cb514. The defect was one function: `.help_block_at()` ended a block at the
+  first blank line, so every entry after the first separator was dropped. It now ends at the first
+  unindented non-blank line and trims trailing blanks -- value-identical for condensed captures.
+- Fixtures: `tests/testthat/fixtures/help-long/{as-features,warp,vsi-delete}.txt`, captured from the
+  branch binary's `--help`; four new tests plus a synthetic case with a truly empty line inside an
+  entry and standalone `[default: a]` / `[possible values: a, b]` blocks.
+- `devtools::test(filter = "spec_parse")` -> PASS 236 (baseline 187; orchestrator re-ran).
+- 0.5.0 guard verified by orchestrator: rebuilt spec with `SPEC_OUT` is byte-identical to the committed
+  `inst/specs/terrio_usage.json` apart from `generated`.
+- 0.6.0 help build with `TERRIO_SPEC_KEYS` (D-28 scope): 128 entries, **1982 args** (pre-fix 651);
+  `as-features` 3 -> 11 args, `warp` unchanged, `vsi delete` 2 -> 5.
+- Gotcha for 3.6.1: the long layout still leaves three known residuals (`crs` `s`/`t` names, `dem`
+  bucket placement, `sieve` numeric short flags `-4`/`-8`); record, do not patch.
+- Note: unfiltered `make spec` against a 0.6.0 binary still stops on the 25 unclassified commands --
+  that is the intended safety net, and G2's job.
