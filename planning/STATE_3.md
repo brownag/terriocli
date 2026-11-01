@@ -14,7 +14,7 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
       branch `feat/cli-json-usage1` at **`f39700f`** (rebased on `origin/main` `0baba2f`; 2 commits
       behind `origin/main` at the time of writing). Unreleased; every parity number is reported
       against this SHA.
-- [ ] P2: re-run the baseline once on the branch tip before spawning wave 1
+- [x] P2: re-run on the branch tip `3fa5c12` before wave 1 -> FAIL 0 / WARN 0 / SKIP 0 / PASS 697
 - [x] **P3**: reference dump saved to `.development/usage-f39700f.json` (913 KB, `schema_version`
       0.1, 155 nodes / 150 leaves). Gitignored; workers read it instead of re-running the binary.
 - [x] Recon: `build/access_overrides.json` already carries `family`/`semantics` per command and
@@ -34,12 +34,12 @@ Circled goal: `G19` in `GOALS.md`. Branch: `feat/terriocli-core` (no remote, not
 
 | Task | Title | Wave | Depends on | Status |
 | --- | --- | --- | --- | --- |
-| 3.1.1 | `R/spec_native.R`: map a `--json-usage` document to spec Usages | 1 | -- | pending |
+| 3.1.1 | `R/spec_native.R`: map a `--json-usage` document to spec Usages | 1 | -- | done (b0c889b) |
 | 3.2.1 | `TERRIO_USAGE_SOURCE`: build the spec from either source | 2 | 3.1.1 | pending |
 | 3.2.2 | `tests/testthat/test-spec_native.R` | 3 | 3.1.1 | pending |
 | 3.4.1 | Parity run and the gap report | 4 | 3.2.1, 3.2.2 | pending |
 
-Wave status: W1 pending · W2 pending · W3 pending · W4 pending
+Wave status: W1 done · W2 pending · W3 pending · W4 pending
 
 Execution is **serial** (D-33): `.development/` is gitignored, so the binary and the saved dump are
 invisible in worktrees, and `devtools::load_all()` in one worker can load `R/spec_build.R` while
@@ -49,6 +49,29 @@ another writes it. No two workers run at once in this orchestration.
 
 <!-- per wave: full test counts, R CMD check result (errors/warnings/notes), commit SHAs -->
 
+- **W1** (2026-10-31): `TERRIO_BIN=$PWD/.development/bin/terrio devtools::test()` -> FAIL 0 / WARN 0 /
+  SKIP 0 / PASS 697. `R CMD check --no-manual`: Status OK. Orchestrator re-ran the acceptance:
+  155 native nodes, filtered keys `c("warp","vsi","vsi delete")`, full override set -> 128 entries
+  (125 leaves + 3 groups), matching the committed spec count. Commit b0c889b.
+
 ## Task reports
 
 <!-- Orchestrator-owned. Copy each worker's ## <id> section here after verifying the task (<= 15 lines). -->
+
+## 3.1.1
+
+- Status: done, commit b0c889b. `R/spec_native.R` (174 lines, internal `@noRd` only, no new Imports):
+  `.native_tree()` (pre-order DFS, `_root`, duplicate stop), `.native_key_set()` (document order,
+  `_root` excluded, groups only with a kept descendant), `.native_arg()`, `.native_usage(node, key)`,
+  `.native_spec()`.
+- Verified by orchestrator: acceptance prints `ok`; 155 nodes; filtered key set is
+  `c("warp","vsi","vsi delete")`; full override set yields 128 commands, matching the spec.
+- Mapper emits parser-equivalent placeholders only -- `family` `NA`, placeholder `semantics`,
+  `access_mode` `none`/`read_only`, `geo_type` = mapped type for options and `"string"` for
+  positionals. No policy fields (D-31); overrides remain the only patch point.
+- Positional indices: one global 0-based counter across input -> input_output -> output; `edit` gives
+  `input@0`, `output@1`; `crs` gives `crs@0`, `coords@1`.
+- Gotchas for 3.2.1: groups carry empty argument buckets and unfiltered `subalgorithms`; booleans get
+  `nargs 0`, `min 0`, `max 1`, `metavar NULL`; `max_count: null` becomes `2147483647L`; the single
+  array default (`retile --tile-size`) stays a list of strings.
+- Deviations: `.native_usage()` takes two arguments, per the task block (the plan prose said three).
