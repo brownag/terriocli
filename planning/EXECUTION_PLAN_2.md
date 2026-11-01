@@ -179,10 +179,13 @@ Pre-wave steps (orchestrator, not a worker):
   ```
   *
   !.gitignore
-  !help-*/
-  !help-*/*.txt
+  !help-48844b1/
+  !help-48844b1/*.txt
   !drift-*.md
   ```
+  The help-tree negation is scoped to `help-48844b1/` on purpose: a wildcard would also un-ignore the
+  superseded `help-661ca01/` tree (129 files), contradicting H4 and D-25. A future baseline is
+  un-ignored by editing this file at re-pin time, which is the deliberate act D-18 describes.
   Stage `.gitignore` and exactly the 130 `.txt` files (`git add -f` if the negations need it). The
   orchestrator commits; do not run `git commit`.
 - **Constraints:** do not stage `help-661ca01/`, `mcp_tools_list_*.json` or `terrio_issue_289.md` (H4).
