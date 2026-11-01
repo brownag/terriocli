@@ -120,8 +120,23 @@ test_that("native_arg maps the native type vocabulary", {
   )
 })
 
-test_that("native_arg handles boolean and multi-value counts", {
+test_that("native_arg maps value counts to spec occurrence bounds", {
   warp <- .native_tree(native_fixture())[["warp"]]
+
+  t_srs <- .native_arg(native_find_arg(warp, "--t-srs"), NULL)
+  expect_identical(t_srs$nargs, 1L)
+  expect_identical(t_srs$min_count, 0L)
+  expect_identical(t_srs$max_count, 1L)
+
+  tr <- .native_arg(native_find_arg(warp, "--tr"), NULL)
+  expect_identical(tr$nargs, 2L)
+  expect_identical(tr$min_count, 0L)
+  expect_identical(tr$max_count, 1L)
+
+  layer <- .native_arg(native_find_arg(warp, "--layer"), NULL)
+  expect_identical(layer$nargs, 1L)
+  expect_identical(layer$min_count, 0L)
+  expect_identical(layer$max_count, 1L)
 
   tap <- .native_arg(native_find_arg(warp, "--tap"), NULL)
   expect_identical(tap$nargs, 0L)
@@ -129,15 +144,48 @@ test_that("native_arg handles boolean and multi-value counts", {
   expect_identical(tap$max_count, 1L)
   expect_null(tap$metavar)
 
-  tr <- .native_arg(native_find_arg(warp, "--tr"), NULL)
-  expect_identical(tr$nargs, 2L)
-  expect_identical(tr$min_count, 2L)
-  expect_identical(tr$max_count, 2L)
+  # Variadic positional (`num_args` 2..): the unbounded maximum has no fixed
+  # arity, so nargs keeps the help convention of one value per occurrence.
+  paths <- .native_arg(
+    list(
+      name = "paths", positional = TRUE, type = "path", metavar = "PATHS",
+      min_count = 2, max_count = NULL
+    ),
+    0L
+  )
+  expect_identical(paths$nargs, 1L)
+  expect_identical(paths$min_count, 1L)
+  expect_identical(paths$max_count, 1L)
+  expect_false(paths$repeatable)
 
-  layer <- .native_arg(native_find_arg(warp, "--layer"), NULL)
-  expect_identical(layer$min_count, 0L)
-  expect_identical(layer$max_count, 2147483647L)
-  expect_identical(layer$nargs, 1L)
+  # Bounded value range (`num_args` 0..4): the value count is the minimum.
+  scale <- .native_arg(
+    list(
+      name = "scale", flag = "--scale", positional = FALSE, type = "number",
+      metavar = "SCALE", min_count = 0, max_count = 4
+    ),
+    NULL
+  )
+  expect_identical(scale$nargs, 0L)
+  expect_identical(scale$min_count, 0L)
+  expect_identical(scale$max_count, 1L)
+
+  # Required options are occurrence-required in the help parser too (1/1).
+  required <- .native_arg(
+    list(
+      name = "array", flag = "--array", positional = FALSE, type = "string",
+      required = TRUE, metavar = "ARRAY", min_count = 1, max_count = 1
+    ),
+    NULL
+  )
+  expect_identical(required$nargs, 1L)
+  expect_identical(required$min_count, 1L)
+  expect_identical(required$max_count, 1L)
+
+  output <- .native_arg(warp$output_arguments[[1]], 1L)
+  expect_identical(output$nargs, 1L)
+  expect_identical(output$min_count, 1L)
+  expect_identical(output$max_count, 1L)
 })
 
 test_that("native_arg preserves default and choices shapes", {

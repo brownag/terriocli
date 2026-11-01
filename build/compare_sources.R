@@ -37,7 +37,7 @@ if (!length(keys)) {
   stop("No keys to compare.", call. = FALSE)
 }
 
-scratch <- ".development/3.4.1"
+scratch <- Sys.getenv("SCRATCH", unset = ".development/3.6.1")
 dir.create(scratch, recursive = TRUE, showWarnings = FALSE)
 
 write_spec <- function(spec, path) {

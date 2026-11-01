@@ -75,15 +75,28 @@
     gsub("-", "_", sub("^-+", "", if (is.null(flag)) a$name else flag))
   }
 
+  # Native `min_count`/`max_count` are clap `num_args`: values per occurrence.
+  # The spec's count fields are occurrence bounds, not value counts, so the
+  # native counts only feed `nargs`; the spec counts mirror `.parse_terrio_help()`
+  # for the same shape: options 0/1 (1/1 when the option is required),
+  # positionals 1/1, booleans 0/1.
   if (identical(type, "boolean")) {
     nargs <- 0L
     min_count <- 0L
-    max_count <- 1L
   } else {
-    min_count <- if (is.null(a$min_count)) 0L else as.integer(a$min_count)
-    max_count <- if (is.null(a$max_count)) 2147483647L else as.integer(a$max_count)
-    nargs <- if (min_count == max_count && min_count != 0L) min_count else 1L
+    if (is.null(a$max_count)) {
+      # Unbounded maximum: no fixed arity to describe, so keep the help
+      # convention of one value per occurrence. The unbounded range is carried
+      # by `repeatable`/`max_count` after the overrides apply.
+      nargs <- 1L
+    } else {
+      min_values <- if (is.null(a$min_count)) 0L else as.integer(a$min_count)
+      max_values <- as.integer(a$max_count)
+      nargs <- if (min_values == max_values) max_values else min_values
+    }
+    min_count <- if (positional || isTRUE(a$required)) 1L else 0L
   }
+  max_count <- 1L
 
   list(
     name = name,
