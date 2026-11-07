@@ -52,16 +52,19 @@
          call. = FALSE)
   }
 
-  # Invariant 4: repeatable implies an unbounded count (D-48).
+  # Invariant 4: repeatable implies an unbounded count (D-48). The bound and
+  # fixed-nargs errors apply to options only (D-61); a repeatable positional may
+  # be a variadic slot with a finite max_count and nargs > 1.
   if (isTRUE(arg$repeatable)) {
     if (!("max_count" %in% names(overrides))) {
       arg["max_count"] <- list(2147483647L)
-    } else if (!identical(as.integer(arg$max_count), 2147483647L)) {
+    } else if (!isTRUE(arg$positional) &&
+               !identical(as.integer(arg$max_count), 2147483647L)) {
       stop("Repeatable argument `", name, "` must have an unbounded max_count.",
            call. = FALSE)
     }
-    if (is.numeric(arg$nargs) && length(arg$nargs) == 1L && !is.na(arg$nargs) &&
-        arg$nargs > 1) {
+    if (!isTRUE(arg$positional) && is.numeric(arg$nargs) && length(arg$nargs) == 1L &&
+        !is.na(arg$nargs) && arg$nargs > 1) {
       stop("Repeatable argument `", name, "` cannot have fixed nargs = ",
            arg$nargs, ".", call. = FALSE)
     }

@@ -67,10 +67,17 @@ test_that("repeatable with unbounded count is accepted", {
   expect_identical(arg2$max_count, 2147483647L)
 })
 
-test_that("repeatable with a bounded max_count or fixed nargs is rejected", {
-  expect_error(.new_arg("bands", repeatable = TRUE, max_count = 3L),
+test_that("repeatable positional keeps a finite max_count and variadic nargs", {
+  arg <- .new_arg("bands", repeatable = TRUE, max_count = 2L, nargs = 2L)
+  expect_true(arg$positional)
+  expect_identical(arg$max_count, 2L)
+  expect_identical(arg$nargs, 2L)
+})
+
+test_that("repeatable option with a bounded max_count or fixed nargs is rejected", {
+  expect_error(.new_arg("bands", repeatable = TRUE, positional = FALSE, max_count = 3L),
                "unbounded", fixed = TRUE)
-  expect_error(.new_arg("te", repeatable = TRUE, nargs = 2L),
+  expect_error(.new_arg("te", repeatable = TRUE, positional = FALSE, nargs = 2L),
                "fixed nargs", fixed = TRUE)
 })
 
