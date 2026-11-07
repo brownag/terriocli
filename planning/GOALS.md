@@ -63,8 +63,7 @@ None. G4 is done (see Done). The next circled goal is chosen at the next plannin
 ## Done
 
 - **[G4]** Remote, `main` as default, and CI running `R CMD check` plus binary-backed tests.
-  - Status: done (2026-11-07, orchestration 7), pending the first CI run on `origin/main`
-    (run URL recorded in `planning/STATE_7.md`). Decisions: D1 (build terrio with cargo, cached),
+  - Status: done (2026-11-07, orchestration 7), first CI run on `origin/main` green: https://github.com/brownag/terriocli/actions/runs/42404578603. Decisions: D1 (build terrio with cargo, cached),
     D2 (push `main` directly), D8 (CI written after the spec refresh).
   - Note: the `.github` directory is excluded from the package build (`.Rbuildignore`), so `R CMD check` is `Status: OK`.
 - **[G2]** Spec and wrappers rebuilt from terrio v0.7.0 (`f24cd158`), new leaves classified (`preview`).

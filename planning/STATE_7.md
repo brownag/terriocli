@@ -38,8 +38,9 @@ Run the other waves one task at a time.
 - [x] After wave 4: re-split positional descriptions updated; `tr` is `real` in the spec (see 7.4.1 for why, not `number`).
 - [x] After wave 5: full `make test` with 0.7.0 binary: 1252 pass, 0 fail, 0 skip.
 - [x] After wave 6: YAML parses; no `48844b1` in `README.md` or `README.Rmd`.
-- [ ] Closeout (orchestrator only): `make docs` done; `make test` 1252/0/0 done; `make check` `Status: OK` done
-      (after `.github` added to `.Rbuildignore`). Push and first CI run pending. Run URL:
+- [x] Closeout (orchestrator only): `make docs` done; `make test` 1252/0/0 done; `make check` `Status: OK` done.
+      Pushed `main` to `origin` (`3808ee5..5f424e2`, then `ab3945a`). First run `42404516934` failed with no jobs
+      (workflow used `runner.temp` in job-level `env`). Fixed forward in `ab3945a`. Green run: https://github.com/brownag/terriocli/actions/runs/42404578603 (check: success, test: success).
 
 ## Task reports
 
@@ -93,3 +94,4 @@ Run the other waves one task at a time.
 - `make test` (0.7.0 binary): 1252 pass, 0 fail, 0 skip.
 - `make check`: first run `Status: 1 NOTE` (hidden directory `.github` in the tarball). Fixed by adding `^\.github$` to `.Rbuildignore`; rerun `Status: OK`.
 - GOALS.md: G4, G2, G3 moved to Done; the stale "no remote" audit note removed.
+- Fix forward: `ab3945a ci: read runner paths in step env, not job env`. Run `42404578603` green.
