@@ -1,35 +1,22 @@
 # Project Goals (`planning/GOALS.md`)
 
 Last Updated: 2026-11-07
-Source State: `STATE_6.md`, `planning/GOALS.md` (2026-11-01), `planning/BACKLOG.md`, full workspace audit (2026-11-07).
+Source State: `STATE_7.md`, `STATE_6.md`, `planning/GOALS.md` (2026-11-01), `planning/BACKLOG.md`, full workspace audit (2026-11-07).
 
 Selection heuristic: unblocking leverage, system-wide value, cost of delay, 24h feasibility.
 Custom weight agreed with the user: **upstream work ranks higher** than the default heuristic would
 put it.
 
 Audit findings (2026-11-07):
-- `origin` is configured (`https://github.com/brownag/terriocli.git`). Local `main` is 28 commits ahead of `origin/main`. Nothing is pushed yet.
-- No `.github/workflows/` exists, so no CI runs.
+- `origin` is configured (`https://github.com/brownag/terriocli.git`). Orchestration 7 pushes `main` to it (D2).
+- `.github/workflows/R-CMD-check.yml` exists: an `R CMD check` job and a binary-backed test job that builds terrio v0.7.0 with cargo.
 - `docs/decisions/` exists with two ADRs (`0001-repeatable-argument-vector-rule.md`, `0002-variadic-positional-slots.md`).
 - No vignettes. No wrapper carries `@examples` (0 of 150).
-- The pinned terrio is 0.6.0 (`48efb49`). Observed terrio HEAD is `ad70d852` on `feat/cli-usage-stability`.
-- Working tree is clean on `main` at `db54937`.
+- The pinned terrio is v0.7.0 (`f24cd158`), tag `v0.7.0`.
 
 ## Circled Goal (Active)
 
-- **[G4]** The repo has a remote, `main` as the default branch, and green CI running `R CMD check`
-  plus binary-backed tests against a pinned terrio build.
-  - Why now: G5 (`@examples` in every wrapper) and the CRAN-readiness work wait on this. Nothing
-    in the repo runs checks off the local machine, and 28 local commits are unpushed.
-  - Exit criteria: the CI workflow is on `origin/main`, and its first run is green with
-    `R CMD check` reporting `Status: OK`. The binary-backed test job either runs against the
-    pinned terrio build or is explicitly skipped, with the reason recorded in this file.
-  - First action: run `make check` locally to confirm `Status: OK`, then draft
-    `.github/workflows/R-CMD-check.yml` with the `R CMD check` job only.
-  - Scope: `.github/workflows/` (new), the pinned terrio revision record, `planning/GOALS.md`.
-    Out of scope: any change in `/home/andrew/AI/terrio`.
-  - Open decisions (user): (1) build terrio from the pinned revision in CI, or skip binary tests;
-    (2) push the 28 unpushed commits (outward-facing, needs explicit approval).
+None. G4 is done (see Done). The next circled goal is chosen at the next planning pass.
 
 ## Sequenced Goals (Dependency DAG)
 
@@ -37,17 +24,9 @@ Audit findings (2026-11-07):
   binary present.
   - Depends on: G4
 
-- **[G3]** Re-split positionals (warp, mosaic, dem, concat, pansharpen, raster-index, vector-index,
-  gti-create `input`) are described correctly in roxygen and tool schemas, and numeric options report
-  numeric types.
-  - Depends on: G2
-  - Note: native usage already fixes the numeric-type half (`--tr` is `number`, not `string`).
-
-- **[G2]** The spec and wrappers are rebuilt from the terrio release or revision selected for this
-  refresh, with new leaves classified in `build/access_overrides.json`.
-  - Depends on: a release or revision decision (user). The pin is already 0.6.0 (`48efb49`), and
-    terrio HEAD has moved to `ad70d852`. Refresh the drift evidence (`make capture`, `make drift`)
-    before executing.
+- **[G5]** Every wrapper carries a guarded `@examples`, so `R CMD check` passes with examples and no
+  binary present.
+  - Depends on: G4 (done)
 
 ## Independent Backlog
 
@@ -75,7 +54,7 @@ Audit findings (2026-11-07):
 - **[G10]** A terrio tagged release ships `--json-usage`.
   - Status: Blocked / External Watch
   - Reason: nothing in this repo can compress it. Tracks a tagged release only. Local integration
-    already uses the tested catalog at `48efb49` (G21).
+    already uses the tested catalog at v0.7.0 (G21).
 - **[PR 2]** Upstream per-command effects table (read / create / update / delete, flag-dependent).
   - Status: Blocked / External Watch
   - Reason: needs the terrio maintainer. The handoff prompt is `planning/TERRIO_EFFECTS_AGENT_PROMPT.md`
@@ -83,6 +62,16 @@ Audit findings (2026-11-07):
 
 ## Done
 
+- **[G4]** Remote, `main` as default, and CI running `R CMD check` plus binary-backed tests.
+  - Status: done (2026-11-07, orchestration 7), pending the first CI run on `origin/main`
+    (run URL recorded in `planning/STATE_7.md`). Decisions: D1 (build terrio with cargo, cached),
+    D2 (push `main` directly), D8 (CI written after the spec refresh).
+  - Note: the `.github` directory is excluded from the package build (`.Rbuildignore`), so `R CMD check` is `Status: OK`.
+- **[G2]** Spec and wrappers rebuilt from terrio v0.7.0 (`f24cd158`), new leaves classified (`preview`).
+  - Status: done (2026-11-07, orchestration 7). Evidence: `.development/v070-gap.md`.
+  - The pin moved from 0.6.0 to v0.7.0 by user decision D3, which superseded the plan to use `ad70d852`.
+- **[G3]** Re-split positionals are described in roxygen and tool schemas, and numeric types are kept.
+  - Status: done (2026-11-07, orchestration 7). Numeric types were already correct: the spec uses `real` for native `number`.
 - **[G21]** `make spec` builds from native `--json-usage` by default. Crosswalk and effects handoff delivered.
   - Status: done (2026-11-01, orchestration 4). Evidence: `planning/ref3/json-usage-effects-crosswalk.md`.
 - **[G19]** Native `--json-usage` parity with the help-parse spec, with an allowlisted delta (D-34).
