@@ -69,7 +69,8 @@ test_that("repeatable options are unbounded and counts match D-48", {
   expect_length(bad_fixed, 0L)
 
   # Exact counts: a regenerated spec that changes them fails here.
-  expect_length(repeatable, 282L)
+  # terrio v0.7.0 adds `preview --bands` and `preview --layer`, both repeatable Vec options.
+  expect_length(repeatable, 284L)
   expect_length(fixed_multi, 245L)
 })
 

@@ -1,8 +1,8 @@
 {
-  "terrio_version": "0.6.0",
-  "terrio_commit": "48efb49",
+  "terrio_version": "0.7.0",
+  "terrio_commit": "f24cd158b18bc53e84b21b8c024db0e44fc44f1c",
   "source": "json-usage",
-  "generated": "2026-11-06",
+  "generated": "2026-11-07",
   "commands": {
     "as-features": {
       "name": "as-features",
@@ -5018,7 +5018,7 @@
           "access_mode": "none",
           "create_when_arg_present": null,
           "update_when_arg_present": [],
-          "description": "An open option, as GDAL names it: `KEY=VALUE` (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES)",
+          "description": "An open option, as GDAL names it: `KEY=VALUE` (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; XLSX: HEADERS, FIELD_TYPES, the geometry column options of CSV; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; WFS: WFS_PAGE_SIZE, WFS_PAGING, WFS_MAX_VECTOR_BYTES; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES)",
           "required": false,
           "positional": false,
           "position": null,
@@ -5041,7 +5041,7 @@
           "access_mode": "none",
           "create_when_arg_present": null,
           "update_when_arg_present": [],
-          "description": "A vector layer creation option, as GDAL names it: `KEY=VALUE` (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE)",
+          "description": "A vector layer creation option, as GDAL names it: `KEY=VALUE` (CSV: GEOMETRY=AS_WKT|AS_XY; XLSX: GEOMETRY=AS_XY|AS_WKT|NONE, HEADER_STYLE=BOLD, FREEZE_HEADER=YES, AUTOFILTER=YES, COLUMN_WIDTH=AUTO|<n>, DATE_FORMAT, DATETIME_FORMAT, CREATION_TIME; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE)",
           "required": false,
           "positional": false,
           "position": null,
@@ -5167,6 +5167,84 @@
           "metavar": "PATH[=FILE]",
           "default_value": null,
           "choices": []
+        },
+        {
+          "name": "cityjson_version",
+          "flag": "--cityjson-version",
+          "aliases": [
+            "--cityjson-version"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "CityJSON output version (default: 2.0)",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "CITYJSON_VERSION",
+          "default_value": null,
+          "choices": [
+            "1.1",
+            "2.0"
+          ]
+        },
+        {
+          "name": "citygml_version",
+          "flag": "--citygml-version",
+          "aliases": [
+            "--citygml-version"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "CityGML output version (default: 3.0)",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "CITYGML_VERSION",
+          "default_value": null,
+          "choices": [
+            "2.0",
+            "3.0"
+          ]
+        },
+        {
+          "name": "citygml_lod0_surface",
+          "flag": "--citygml-lod0-surface",
+          "aliases": [
+            "--citygml-lod0-surface"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "CityGML 2.0 building LoD 0 property when the source has no footprint/roof hint",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "CITYGML_LOD0_SURFACE",
+          "default_value": null,
+          "choices": [
+            "footprint",
+            "roof-edge"
+          ]
         },
         {
           "name": "ct_opt",
@@ -40953,6 +41031,310 @@
         "pipeline_streamable": false
       }
     },
+    "preview": {
+      "name": "preview",
+      "full_path": "terrio preview",
+      "description": "Draw a raster or vector dataset as a PNG or in the terminal.\n\nReads only the overview or rows the image needs, so large remote files are quick to preview.",
+      "family": "meta",
+      "input_arguments": [
+        {
+          "name": "input",
+          "flag": null,
+          "aliases": [],
+          "type": "dataset",
+          "geo_type": "any_dataset",
+          "access_mode": "read_only",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Input raster or vector dataset (local, remote or archive member)",
+          "required": true,
+          "positional": true,
+          "position": 0,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 1,
+          "max_count": 1,
+          "metavar": "INPUT",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "overwrite",
+          "flag": "--overwrite",
+          "aliases": [
+            "--overwrite"
+          ],
+          "type": "boolean",
+          "geo_type": "boolean",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Replace an existing output file",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 0,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": null,
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "width",
+          "flag": "--width",
+          "aliases": [
+            "--width"
+          ],
+          "type": "integer",
+          "geo_type": "integer",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Image width in pixels. With only one of width and height, the other keeps the aspect ratio",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "WIDTH",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "height",
+          "flag": "--height",
+          "aliases": [
+            "--height"
+          ],
+          "type": "integer",
+          "geo_type": "integer",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Image height in pixels",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "HEIGHT",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "max_size",
+          "flag": "--max-size",
+          "aliases": [
+            "--max-size"
+          ],
+          "type": "integer",
+          "geo_type": "integer",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Longest side when no width or height is given; images are not enlarged to reach it",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "MAX_SIZE",
+          "default_value": "1024",
+          "choices": []
+        },
+        {
+          "name": "bands",
+          "flag": "--bands",
+          "aliases": [
+            "-b",
+            "--bands"
+          ],
+          "type": "integer",
+          "geo_type": "integer",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "One band, or three as red,green,blue. By default, from the color interpretation",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": true,
+          "min_count": 0,
+          "max_count": 2147483647,
+          "metavar": "BANDS",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "colormap",
+          "flag": "--colormap",
+          "aliases": [
+            "-c",
+            "--colormap"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Colormap of one band or a vector attribute: gray, viridis, magma, inferno, plasma, terrain, rdbu or rdylgn; add _r to reverse",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "COLORMAP",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "stretch",
+          "flag": "--stretch",
+          "aliases": [
+            "-s",
+            "--stretch"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Value range: auto, minmax, pLOW,pHIGH (percentiles) or LOW,HIGH (values)",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "STRETCH",
+          "default_value": "auto",
+          "choices": []
+        },
+        {
+          "name": "layer",
+          "flag": "--layer",
+          "aliases": [
+            "-l",
+            "--layer"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Vector: draw this layer. By default, all layers, which must share a CRS",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": true,
+          "min_count": 0,
+          "max_count": 2147483647,
+          "metavar": "LAYER",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "attribute",
+          "flag": "--attribute",
+          "aliases": [
+            "-a",
+            "--attribute"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Vector: color features by this numeric field",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "ATTRIBUTE",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "display",
+          "flag": "--display",
+          "aliases": [
+            "--display"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "How to draw in the terminal. By default, detected from the environment, and refused when standard output is not a terminal",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "DISPLAY",
+          "default_value": "auto",
+          "choices": [
+            "auto",
+            "kitty",
+            "iterm",
+            "sixel",
+            "blocks"
+          ]
+        }
+      ],
+      "output_arguments": [
+        {
+          "name": "output",
+          "flag": "--output",
+          "aliases": [
+            "-o",
+            "--output"
+          ],
+          "type": "dataset",
+          "geo_type": "path",
+          "access_mode": "create_or_overwrite",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Output PNG, or - for its bytes on standard output. Without it, draws in the terminal",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "OUTPUT",
+          "default_value": null,
+          "choices": []
+        }
+      ],
+      "input_output_arguments": [],
+      "subalgorithms": [],
+      "semantics": {
+        "idempotent": true,
+        "mutates_in_place": false,
+        "read_only": false,
+        "pipeline_streamable": false
+      }
+    },
     "proximity": {
       "name": "proximity",
       "full_path": "terrio proximity",
@@ -46447,7 +46829,7 @@
           "access_mode": "none",
           "create_when_arg_present": null,
           "update_when_arg_present": [],
-          "description": "Read-only OGR SQL subset: expressions, DISTINCT, summaries and attribute LEFT JOIN",
+          "description": "Read-only SQL subset: expressions, DISTINCT, grouped summaries, attribute LEFT JOIN and spatial functions",
           "required": true,
           "positional": false,
           "position": null,
@@ -47550,6 +47932,30 @@
           "max_count": 1,
           "metavar": "RESAMPLING",
           "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "overview",
+          "flag": "--overview",
+          "aliases": [
+            "--overview",
+            "--ovr"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Source overview, as gdal_translate -ovr: AUTO (the one GDAL's RasterIO chooses for the output size), AUTO-n, NONE, or a level numbered from 0, read alone",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "OVERVIEW",
+          "default_value": "AUTO",
           "choices": []
         },
         {
@@ -50224,7 +50630,7 @@
     "viewshed": {
       "name": "viewshed",
       "full_path": "terrio viewshed",
-      "description": "Single-observer visibility or minimum visible height.\n\nLike gdal_viewshed.",
+      "description": "Single or cumulative viewsheds and minimum visible height.\n\nLike gdal_viewshed.",
       "family": "raster",
       "input_arguments": [
         {
@@ -50260,12 +50666,12 @@
           "create_when_arg_present": null,
           "update_when_arg_present": [],
           "description": "Observer easting in the DEM CRS",
-          "required": true,
+          "required": false,
           "positional": false,
           "position": null,
           "nargs": 1,
           "repeatable": false,
-          "min_count": 1,
+          "min_count": 0,
           "max_count": 1,
           "metavar": "OX",
           "default_value": null,
@@ -50283,12 +50689,12 @@
           "create_when_arg_present": null,
           "update_when_arg_present": [],
           "description": "Observer northing in the DEM CRS",
-          "required": true,
+          "required": false,
           "positional": false,
           "position": null,
           "nargs": 1,
           "repeatable": false,
-          "min_count": 1,
+          "min_count": 0,
           "max_count": 1,
           "metavar": "OY",
           "default_value": null,
@@ -50397,7 +50803,7 @@
           "access_mode": "none",
           "create_when_arg_present": null,
           "update_when_arg_present": [],
-          "description": "NORMAL visibility, DEM minimum visible elevation, or GROUND minimum height above DEM",
+          "description": "NORMAL visibility, DEM minimum visible elevation, GROUND minimum height above DEM, or ACCUM cumulative visibility",
           "required": false,
           "positional": false,
           "position": null,
@@ -50407,6 +50813,29 @@
           "max_count": 1,
           "metavar": "OM",
           "default_value": "NORMAL",
+          "choices": []
+        },
+        {
+          "name": "os",
+          "flag": "--os",
+          "aliases": [
+            "--os"
+          ],
+          "type": "integer",
+          "geo_type": "integer",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Spacing between ACCUM observers, in pixels",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "OS",
+          "default_value": "10",
           "choices": []
         },
         {
@@ -53350,7 +53779,7 @@
           "access_mode": "none",
           "create_when_arg_present": null,
           "update_when_arg_present": [],
-          "description": "Statistics, comma-separated: count,min,max,mean,sum,stddev,median. Uses population standard deviation",
+          "description": "Statistics, comma-separated: count,min,max,mean,sum,stddev,median, weighted_mean,weighted_sum,weighted_stddev. Uses population standard deviation",
           "required": false,
           "positional": false,
           "position": null,
@@ -53383,6 +53812,75 @@
           "max_count": 1,
           "metavar": null,
           "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "fractional",
+          "flag": "--fractional",
+          "aliases": [
+            "--fractional"
+          ],
+          "type": "boolean",
+          "geo_type": "boolean",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Weight pixels by the polygon/cell intersection fraction. Incompatible with --all-touched",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 0,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": null,
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "weights",
+          "flag": "--weights",
+          "aliases": [
+            "--weights"
+          ],
+          "type": "string",
+          "geo_type": "string",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Weighting raster, aligned to every input grid (for weighted_mean, weighted_sum, weighted_stddev)",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "WEIGHTS",
+          "default_value": null,
+          "choices": []
+        },
+        {
+          "name": "weight_band",
+          "flag": "--weight-band",
+          "aliases": [
+            "--weight-band"
+          ],
+          "type": "integer",
+          "geo_type": "integer",
+          "access_mode": "none",
+          "create_when_arg_present": null,
+          "update_when_arg_present": [],
+          "description": "Weighting band, numbered from 1",
+          "required": false,
+          "positional": false,
+          "position": null,
+          "nargs": 1,
+          "repeatable": false,
+          "min_count": 0,
+          "max_count": 1,
+          "metavar": "WEIGHT_BAND",
+          "default_value": "1",
           "choices": []
         }
       ],
