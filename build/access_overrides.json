@@ -4671,5 +4671,34 @@
         ]
       }
     ]
+  },
+  "preview": {
+    "family": "meta",
+    "semantics": {
+      "idempotent": true,
+      "mutates_in_place": false,
+      "read_only": false,
+      "pipeline_streamable": false
+    },
+    "positionals": [
+      {
+        "name": "input",
+        "access_mode": "read_only",
+        "geo_type": "any_dataset",
+        "required": true,
+        "repeatable": false,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ],
+    "args": {
+      "output": {
+        "access_mode": "create_or_overwrite",
+        "geo_type": "path",
+        "type": "path",
+        "update_when_arg_present": []
+      }
+    },
+    "_comment": "-o FILE writes a PNG (create_or_overwrite); without -o it draws in the terminal and writes nothing. Not read_only in general."
   }
 }
