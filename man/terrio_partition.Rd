@@ -24,11 +24,11 @@ terrio_partition(
 
 \item{output}{The output directory. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{layer}{Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: \code{none}.}
+\item{layer}{Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{format}{The output format's short name. By default, the input's format. Type: string. Access: \code{none}.}
 
-\item{field}{Partition on this field (repeat for nested partitions): String or Integer fields, or OGR_GEOMETRY for the geometry type. Type: string. Access: \code{none}.}
+\item{field}{Partition on this field (repeat for nested partitions): String or Integer fields, or OGR_GEOMETRY for the geometry type. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{scheme}{hive (field=value directories) or flat (files named from the field values). Type: string. Default: \code{hive}. Access: \code{none}.}
 

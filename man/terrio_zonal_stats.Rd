@@ -26,7 +26,7 @@ terrio_zonal_stats(
 
 \item{output}{The output vector dataset. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{layer}{Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: \code{none}.}
+\item{layer}{Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{format}{The output format's short name. By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
@@ -36,17 +36,17 @@ terrio_zonal_stats(
 
 \item{overwrite}{Replace layers of the same name in an existing output, keeping other GeoPackage layers. Type: boolean. Access: \code{none}.}
 
-\item{raster}{An input raster (repeat for multiple rasters). Each raster is loaded into memory. Type: string. Access: \code{none}.}
+\item{raster}{An input raster (repeat for multiple rasters). Each raster is loaded into memory. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{band}{Bands from every raster, from 1, comma-separated. By default, band 1. Type: integer. Default: \code{1}. Access: \code{none}.}
+\item{band}{Bands from every raster, from 1, comma-separated. By default, band 1. Type: integer. Default: \code{1}. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{prefix}{Output field prefix, one per --raster in the same order. By default, its file stem. Base field names are PREFIX_bN; zonal statistics append the statistic name. Type: string. Access: \code{none}.}
+\item{prefix}{Output field prefix, one per --raster in the same order. By default, its file stem. Base field names are PREFIX_bN; zonal statistics append the statistic name. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{t_srs}{Reproject the output points or polygons after analysis (requires an input CRS). Type: string. Access: \code{none}.}
 
 \item{decimal_places}{Round newly computed values to this many decimal places (0-15); counts stay integers. Type: integer. Access: \code{none}.}
 
-\item{stats}{Statistics, comma-separated: count,min,max,mean,sum,stddev,median. Uses population standard deviation. Type: string. Default: \verb{count,min,max,mean,sum,stddev}. Access: \code{none}.}
+\item{stats}{Statistics, comma-separated: count,min,max,mean,sum,stddev,median. Uses population standard deviation. Type: string. Default: \verb{count,min,max,mean,sum,stddev}. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{all_touched}{Include every pixel touched by each polygon, instead of pixels whose centres are inside. Type: boolean. Access: \code{none}.}
 }

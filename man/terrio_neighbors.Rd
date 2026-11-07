@@ -27,9 +27,9 @@ terrio_neighbors(
 
 \item{band}{The band to filter, from 1. By default every band is filtered. Type: integer. Access: \code{none}.}
 
-\item{kernel}{A kernel: u, v, edge1, edge2, sharpen, gaussian, unsharp-masking, equal, or a matrix such as [[0,1,0],[1,1,1],[0,1,0]] (rows in order). Repeat for several output bands per input band. Type: string. Access: \code{none}.}
+\item{kernel}{A kernel: u, v, edge1, edge2, sharpen, gaussian, unsharp-masking, equal, or a matrix such as [[0,1,0],[1,1,1],[0,1,0]] (rows in order). Repeat for several output bands per input band. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{method}{How weighted neighbours are combined: sum, mean, min, max, stddev, median or mode. Once for every kernel, or once per kernel. By default sum for kernels whose coefficients sum to zero (u, v, edge1, edge2), mean for others. Type: string. Access: \code{none}.}
+\item{method}{How weighted neighbours are combined: sum, mean, min, max, stddev, median or mode. Once for every kernel, or once per kernel. By default sum for kernels whose coefficients sum to zero (u, v, edge1, edge2), mean for others. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{size}{The neighbourhood size: an odd number from 3 to 99 (any for equal; 3 or 5 for gaussian; 5 for unsharp-masking; 3 for the other named kernels). Type: integer. Access: \code{none}.}
 
@@ -45,7 +45,7 @@ terrio_neighbors(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

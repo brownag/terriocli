@@ -34,15 +34,15 @@ terrio_edit_raster(
 
 \item{geotransform}{Set the geotransform: six comma-separated values (\code{-a_gt}). Type: string. Access: \code{none}.}
 
-\item{gcp}{Georeference by a ground control point \verb{pixel,line,x,y\[,z\]} (repeatable). Type: string. Access: \code{none}.}
+\item{gcp}{Georeference by a ground control point \verb{pixel,line,x,y\[,z\]} (repeatable). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{nodata}{Set the nodata value of every band (a number, nan, inf, -inf); \code{none} removes it. Type: string. Access: \code{none}.}
 
 \item{unset_nodata}{Remove the nodata value. Type: boolean. Access: \code{none}.}
 
-\item{metadata}{Add or replace a dataset metadata item \code{KEY=VALUE} (repeatable; \code{-mo}). Type: string. Access: \code{none}.}
+\item{metadata}{Add or replace a dataset metadata item \code{KEY=VALUE} (repeatable; \code{-mo}). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{unset_metadata}{Remove a dataset metadata item (repeatable). Type: string. Access: \code{none}.}
+\item{unset_metadata}{Remove a dataset metadata item (repeatable). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{unset_all_metadata}{Remove every dataset metadata item first (\code{-unsetmd}). Type: boolean. Access: \code{none}.}
 

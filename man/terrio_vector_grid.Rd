@@ -51,7 +51,7 @@ terrio_vector_grid(
 
 \item{zmultiply}{Multiply the values by this (after --zoffset). Type: real. Default: \code{1}. Access: \code{none}.}
 
-\item{layer}{The layers to grid, one band each. Needed when the dataset has several. Type: string. Access: \code{none}.}
+\item{layer}{The layers to grid, one band each. Needed when the dataset has several. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{sql}{Grid the result of "SELECT fields FROM layer [WHERE ...]" instead of a layer. Type: string. Access: \code{none}.}
 
@@ -99,7 +99,7 @@ terrio_vector_grid(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

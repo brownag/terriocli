@@ -32,7 +32,7 @@ terrio_gti_create(
 )
 }
 \arguments{
-\item{input}{Input datasets/directories followed by the output. \verb{@FILE} reads input paths. Type: dataset. Access: \code{read_only}.}
+\item{input}{Input datasets/directories followed by the output. \verb{@FILE} reads input paths. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
@@ -46,7 +46,7 @@ terrio_gti_create(
 
 \item{recursive}{Scan subdirectories too. Type: boolean. Access: \code{none}.}
 
-\item{filename_filter}{Filename pattern (* and ?) for directory entries, repeatable. Type: string. Access: \code{none}.}
+\item{filename_filter}{Filename pattern (* and ?) for directory entries, repeatable. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{output_crs}{Target CRS (warped raster extent or transformed vector corners). Type: string. Access: \code{none}.}
 
@@ -54,7 +54,7 @@ terrio_gti_create(
 
 \item{source_crs_format}{auto, WKT, EPSG or PROJ. Type: string. Default: \code{auto}. Access: \code{none}.}
 
-\item{metadata}{Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable. Type: string. Access: \code{none}.}
+\item{metadata}{Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{overwrite}{Atomically replace a single-file output. Multi-file formats need a new basename. Type: boolean. Access: \code{none}.}
 
@@ -64,7 +64,7 @@ terrio_gti_create(
 
 \item{max_pixel_size}{Maximum envelope-based pixel size in index coordinates. Type: real. Access: \code{none}.}
 
-\item{fetch_metadata}{Copy metadata: KEY,FIELD,TYPE (String, Integer or Real), repeatable. Type: string. Access: \code{none}.}
+\item{fetch_metadata}{Copy metadata: KEY,FIELD,TYPE (String, Integer or Real), repeatable. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{resolution}{GTI virtual mosaic resolution in index CRS units (x,y). Type: string. Access: \code{none}.}
 
@@ -74,9 +74,9 @@ terrio_gti_create(
 
 \item{band_count}{GTI virtual raster band count. Type: integer. Access: \code{none}.}
 
-\item{nodata}{GTI nodata value, repeatable or comma separated (one or one per band). Type: real. Access: \code{none}.}
+\item{nodata}{GTI nodata value, repeatable or comma separated (one or one per band). Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{color_interpretation}{GTI band color interpretations (gray,red,green,blue,alpha,undefined). Type: string. Access: \code{none}.}
+\item{color_interpretation}{GTI band color interpretations (gray,red,green,blue,alpha,undefined). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{mask}{Declare a GTI dataset mask. Type: dataset. Access: \code{read_only}.}
 }

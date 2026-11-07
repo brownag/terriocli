@@ -78,7 +78,7 @@ terrio_tile(
 
 \item{max_tiles}{No description in terrio help. Type: integer. Default: \code{1000000}. Access: \code{none}.}
 
-\item{webviewer}{Publication companions: none, all, leaflet, openlayers, mapml, stac. Repeat as needed. Type: string. Access: \code{none}.}
+\item{webviewer}{Publication companions: none, all, leaflet, openlayers, mapml, stac. Repeat as needed. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{url}{URL of the published tile directory itself. Type: string. Access: \code{none}.}
 

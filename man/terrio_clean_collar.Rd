@@ -29,7 +29,7 @@ terrio_clean_collar(
 
 \item{update}{Update the input in place (a local GeoTIFF), rather than writing a new raster. Type: boolean. Access: \code{none}.}
 
-\item{color}{A collar color: black, white, or a value per non-alpha band (r,g,b). Repeatable. Type: string. Access: \code{none}.}
+\item{color}{A collar color: black, white, or a value per non-alpha band (r,g,b). Repeatable. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{white}{Search for nearly white pixels, set to 255 (nearblack's -white). Type: boolean. Access: \code{none}.}
 
@@ -51,7 +51,7 @@ terrio_clean_collar(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

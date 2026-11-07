@@ -19,7 +19,7 @@ terrio_crs(
 \arguments{
 \item{crs}{The CRS: \code{EPSG:4326}, \code{IAU_2015:49900}, \code{EPSG:4326+5773} (compound), WKT, PROJJSON, PROJ, or a file holding one. Type: string. Access: \code{none}.}
 
-\item{coords}{Coordinates to transform, grouped according to --dim (XY by default). Type: real. Access: \code{none}.}
+\item{coords}{Coordinates to transform, grouped according to --dim (XY by default). Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{wkt}{Print the WKT definition. Type: boolean. Access: \code{none}.}
 
@@ -31,7 +31,7 @@ terrio_crs(
 
 \item{t_coord_epoch}{The coordinate epoch of the target coordinates, for a dynamic target CRS, as \code{gdaltransform -t_coord_epoch}. Type: real. Access: \code{none}.}
 
-\item{ct_opt}{Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: \code{none}.}
+\item{ct_opt}{Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{dim}{Number of ordinates per positional point (2: XY, 3: XYZ, 4: XYZ and epoch). Type: integer. Default: \code{2}. Access: \code{none}.}
 }

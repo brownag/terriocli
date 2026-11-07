@@ -20,17 +20,17 @@ terrio_mdread(
 
 \item{array}{Absolute array path, such as /science/temperature. Type: string. Access: \code{none}.}
 
-\item{isel}{Select and remove an axis: dimension=index. May be repeated. Selections run in this order: --isel, --slice, --isel-axis, --slice-axis, then --transpose, regardless of their order on the command line. Type: string. Access: \code{none}.}
+\item{isel}{Select and remove an axis: dimension=index. May be repeated. Selections run in this order: --isel, --slice, --isel-axis, --slice-axis, then --transpose, regardless of their order on the command line. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{slice}{Positive-stride range after indexing: dimension=start,count[,step]. May be repeated. Type: string. Access: \code{none}.}
+\item{slice}{Positive-stride range after indexing: dimension=start,count[,step]. May be repeated. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{isel_axis}{Select/remove a zero-based axis after all named selections and earlier --isel-axis entries: axis=index. Useful for repeated names. Type: string. Access: \code{none}.}
+\item{isel_axis}{Select/remove a zero-based axis after all named selections and earlier --isel-axis entries: axis=index. Useful for repeated names. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{slice_axis}{Slice a zero-based axis after all indexing: axis=start,count[,step]. Type: string. Access: \code{none}.}
+\item{slice_axis}{Slice a zero-based axis after all indexing: axis=start,count[,step]. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{max_elements}{Maximum JSON element count; 0 explicitly permits an unlimited selection. Type: integer. Default: \code{1000000}. Access: \code{none}.}
 
-\item{transpose}{Reorder all remaining dimensions, by their comma-separated names. Type: string. Access: \code{none}.}
+\item{transpose}{Reorder all remaining dimensions, by their comma-separated names. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

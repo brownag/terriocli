@@ -26,7 +26,7 @@ terrio_vector_index(
 )
 }
 \arguments{
-\item{input}{Input datasets/directories followed by the output. \verb{@FILE} reads input paths. Type: dataset. Access: \code{read_only}.}
+\item{input}{Input datasets/directories followed by the output. \verb{@FILE} reads input paths. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
@@ -40,7 +40,7 @@ terrio_vector_index(
 
 \item{recursive}{Scan subdirectories too. Type: boolean. Access: \code{none}.}
 
-\item{filename_filter}{Filename pattern (* and ?) for directory entries, repeatable. Type: string. Access: \code{none}.}
+\item{filename_filter}{Filename pattern (* and ?) for directory entries, repeatable. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{output_crs}{Target CRS (warped raster extent or transformed vector corners). Type: string. Access: \code{none}.}
 
@@ -48,13 +48,13 @@ terrio_vector_index(
 
 \item{source_crs_format}{auto, WKT, EPSG or PROJ. Type: string. Default: \code{auto}. Access: \code{none}.}
 
-\item{metadata}{Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable. Type: string. Access: \code{none}.}
+\item{metadata}{Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{overwrite}{Atomically replace a single-file output. Multi-file formats need a new basename. Type: boolean. Access: \code{none}.}
 
-\item{source_layer_name}{Select layers with these names across the inputs, repeatable. Type: string. Access: \code{none}.}
+\item{source_layer_name}{Select layers with these names across the inputs, repeatable. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{source_layer_index}{Add original zero-based source layer numbers, repeatable. Type: integer. Access: \code{none}.}
+\item{source_layer_index}{Add original zero-based source layer numbers, repeatable. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{accept_different_crs}{Accept differing source CRSs without reprojection. Type: boolean. Access: \code{none}.}
 

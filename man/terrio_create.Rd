@@ -28,7 +28,7 @@ terrio_create(
 
 \item{like}{Use the layers of this dataset as templates (their fields, geometry types and CRSs). Type: dataset. Access: \code{read_only}.}
 
-\item{layer}{The template layers of --like or --schema (repeat for several). By default, every layer. Type: string. Access: \code{none}.}
+\item{layer}{The template layers of --like or --schema (repeat for several). By default, every layer. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{output_layer}{The layer name (a single layer; required without --like or --schema). Type: string. Access: \code{none}.}
 
@@ -38,7 +38,7 @@ terrio_create(
 
 \item{fid}{The FID column name (GeoPackage). Type: string. Access: \code{none}.}
 
-\item{field}{A field, NAME:TYPE[(WIDTH[,PRECISION])], TYPE one of INTEGER, INTEGER64, REAL, STRING, DATE, TIME, DATETIME, BINARY (repeat for several). Type: string. Access: \code{none}.}
+\item{field}{A field, NAME:TYPE[(WIDTH[,PRECISION])], TYPE one of INTEGER, INTEGER64, REAL, STRING, DATE, TIME, DATETIME, BINARY (repeat for several). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{update}{Add the layers to an existing GeoPackage. Type: boolean. Access: \code{none}.}
 

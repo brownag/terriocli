@@ -14,7 +14,7 @@ terrio_pipeline_cmd(
 )
 }
 \arguments{
-\item{arguments}{Steps separated by !. Supported: read, filter, select, clip, resize, reproject, set-type, buffer, simplify, segmentize, swap-xy, dissolve, as-features, rasterize, materialize and write. Quote expressions as one argument. Type: string. Access: \code{none}.}
+\item{arguments}{Steps separated by !. Supported: read, filter, select, clip, resize, reproject, set-type, buffer, simplify, segmentize, swap-xy, dissolve, as-features, rasterize, materialize and write. Quote expressions as one argument. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{load}{Load a .gdalg.json definition instead of supplying steps. Executes the definition's write and overwrite options, including named checkpoints. Type: dataset. Access: \code{read_only}.}
 

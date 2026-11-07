@@ -7,7 +7,7 @@
 terrio_dataset_delete(inputs = NULL, input_format = NULL, json = FALSE)
 }
 \arguments{
-\item{inputs}{Datasets to remove, including owned companions; VRT source assets are retained. Type: dataset. Access: \code{destructive_fs}.}
+\item{inputs}{Datasets to remove, including owned companions; VRT source assets are retained. Type: dataset. Access: \code{destructive_fs}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{input_format}{Restrict the input driver. Type: string. Access: \code{none}.}
 

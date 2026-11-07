@@ -32,13 +32,13 @@ terrio_edit(
 
 \item{geometry_type}{The declared geometry type (GEOMETRY, POINT, LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON, GEOMETRYCOLLECTION, with Z, M or ZM). Geometries are not changed. Type: string. Access: \code{none}.}
 
-\item{metadata}{Set a dataset metadata item (repeat for several). Type: string. Access: \code{none}.}
+\item{metadata}{Set a dataset metadata item (repeat for several). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{unset_metadata}{Remove a dataset metadata item (repeat for several). Type: string. Access: \code{none}.}
+\item{unset_metadata}{Remove a dataset metadata item (repeat for several). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{layer_metadata}{Set a layer metadata item (repeat for several). Type: string. Access: \code{none}.}
+\item{layer_metadata}{Set a layer metadata item (repeat for several). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{unset_layer_metadata}{Remove a layer metadata item (repeat for several). Type: string. Access: \code{none}.}
+\item{unset_layer_metadata}{Remove a layer metadata item (repeat for several). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{unset_fid}{Renumber the features and drop the FID column name (with an output). Type: boolean. Access: \code{none}.}
 

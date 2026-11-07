@@ -38,7 +38,7 @@ terrio_warp(
 )
 }
 \arguments{
-\item{input}{The input rasters, then the output path. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}.}
+\item{input}{The input rasters, then the output path. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
@@ -84,9 +84,9 @@ terrio_warp(
 
 \item{geoloc}{Require longitude/latitude geolocation arrays, as \code{gdalwarp -geoloc}. Type: boolean. Access: \code{none}.}
 
-\item{to}{A transformer option, as \code{gdalwarp -to} takes it: \verb{RPC_HEIGHT=}, \verb{RPC_HEIGHT_SCALE=}, \verb{RPC_DEM=}, \code{RPC_DEMINTERPOLATION=near|bilinear|cubic}, \verb{RPC_DEM_MISSING_VALUE=}, \verb{RPC_DEM_SRS=}, \verb{RPC_DEM_APPLY_VDATUM_SHIFT=}, \verb{RPC_PIXEL_ERROR_THRESHOLD=}, \verb{RPC_MAX_ITERATIONS=}, or \code{METHOD=RPC} (as \code{--rpc}). Type: string. Access: \code{none}.}
+\item{to}{A transformer option, as \code{gdalwarp -to} takes it: \verb{RPC_HEIGHT=}, \verb{RPC_HEIGHT_SCALE=}, \verb{RPC_DEM=}, \code{RPC_DEMINTERPOLATION=near|bilinear|cubic}, \verb{RPC_DEM_MISSING_VALUE=}, \verb{RPC_DEM_SRS=}, \verb{RPC_DEM_APPLY_VDATUM_SHIFT=}, \verb{RPC_PIXEL_ERROR_THRESHOLD=}, \verb{RPC_MAX_ITERATIONS=}, or \code{METHOD=RPC} (as \code{--rpc}). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{wo}{A warp option, as \code{gdalwarp -wo} takes it: \code{SOURCE_EXTRA=n}, \code{SAMPLE_STEPS=ALL}, \code{UNIFIED_SRC_NODATA=YES|NO|PARTIAL}, \code{SKIP_NOSOURCE=NO} (to warp beyond the footprint of a source with RPCs; \code{YES} is the default and changes nothing). Type: string. Access: \code{none}.}
+\item{wo}{A warp option, as \code{gdalwarp -wo} takes it: \code{SOURCE_EXTRA=n}, \code{SAMPLE_STEPS=ALL}, \code{UNIFIED_SRC_NODATA=YES|NO|PARTIAL}, \code{SKIP_NOSOURCE=NO} (to warp beyond the footprint of a source with RPCs; \code{YES} is the default and changes nothing). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
@@ -96,7 +96,7 @@ terrio_warp(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

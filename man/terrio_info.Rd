@@ -23,9 +23,9 @@ terrio_info(
 
 \item{hist}{Compute band histograms as \code{gdalinfo -hist} does: 256 buckets over the type's range for Byte and Int8 bands, otherwise over the band's approximate minimum and maximum (exact with \code{--stats}) widened by half a bucket. Type: boolean. Access: \code{none}.}
 
-\item{layer}{Only these layers of a vector dataset. Type: string. Access: \code{none}.}
+\item{layer}{Only these layers of a vector dataset. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{oo}{An open option of a vector dataset, as GDAL names it: \code{KEY=VALUE} (the options of \verb{terrio convert --oo}, such as HECRAS \verb{CELL_SUMMARIES=Maximum Water Surface}). Type: string. Access: \code{none}.}
+\item{oo}{An open option of a vector dataset, as GDAL names it: \code{KEY=VALUE} (the options of \verb{terrio convert --oo}, such as HECRAS \verb{CELL_SUMMARIES=Maximum Water Surface}). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{driver}{Open the input with this driver: \code{gdal} uses the GDAL backend (builds with the \code{gdal} feature), as a \verb{GDAL:} prefix on the path does. Type: string. Access: \code{none}.}
 }

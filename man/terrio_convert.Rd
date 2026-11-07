@@ -65,7 +65,7 @@ terrio_convert(
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}, \code{GPKG}, \verb{ESRI Shapefile}...). By default, chosen from the output's extension. Builds with the GDAL backend also write with any GDAL driver: rasters (\code{NITF}, \code{KEA}, \code{GRIB}...) and vector layers (\code{DXF}, \code{OpenFileGDB}, \verb{MapInfo File}, \code{SQLite}...), and choose GDAL's driver for extensions terrio has none for. With the \code{cad} feature, DXF output uses the native CAD writer even in GDAL builds. Type: string. Access: \code{none}.}
 
-\item{layer}{Only these layers of a vector dataset. Type: string. Access: \code{none}.}
+\item{layer}{Only these layers of a vector dataset. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{driver}{Open the input with this driver: \code{gdal} uses the GDAL backend (builds with the \code{gdal} feature), as a \verb{GDAL:} prefix on the path does. Type: string. Access: \code{none}.}
 
@@ -81,21 +81,21 @@ terrio_convert(
 
 \item{overview}{Convert a raster's overview N (0 is the largest) instead of its full resolution. Type: integer. Access: \code{none}.}
 
-\item{oo}{An open option, as GDAL names it: \code{KEY=VALUE} (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES). Type: string. Access: \code{none}.}
+\item{oo}{An open option, as GDAL names it: \code{KEY=VALUE} (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{lco}{A vector layer creation option, as GDAL names it: \code{KEY=VALUE} (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}.}
+\item{lco}{A vector layer creation option, as GDAL names it: \code{KEY=VALUE} (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{dsco}{A dataset creation option of a GDAL vector driver (\code{ogr2ogr -dsco}): \code{KEY=VALUE}. Builds with the GDAL backend only; GDAL drivers also take \code{--lco} as GDAL defines it. Type: string. Access: \code{none}.}
+\item{dsco}{A dataset creation option of a GDAL vector driver (\code{ogr2ogr -dsco}): \code{KEY=VALUE}. Builds with the GDAL backend only; GDAL drivers also take \code{--lco} as GDAL defines it. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{co}{A raster creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5; PMTiles and MBTiles: TILE_FORMAT, RESAMPLING, ZOOM_LEVEL_STRATEGY, MINZOOM, MAXZOOM, QUALITY, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}.}
+\item{co}{A raster creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5; PMTiles and MBTiles: TILE_FORMAT, RESAMPLING, ZOOM_LEVEL_STRATEGY, MINZOOM, MAXZOOM, QUALITY, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{minzoom}{Tile archives (PMTiles, MBTiles, MVT): the lowest zoom level written. Type: integer. Access: \code{none}.}
 
 \item{maxzoom}{Tile archives (PMTiles, MBTiles, MVT): the highest zoom level written. Type: integer. Access: \code{none}.}
 
-\item{kmz_resource}{KMZ output: a file packed into the archive, such as an icon image, by the relative path the styles refer to it with: \code{PATH} (read from that path) or \code{PATH=FILE}. A \code{PATH} that is an existing file is taken whole, even with an \code{=}. Repeat it for several files. Type: string. Access: \code{none}.}
+\item{kmz_resource}{KMZ output: a file packed into the archive, such as an icon image, by the relative path the styles refer to it with: \code{PATH} (read from that path) or \code{PATH=FILE}. A \code{PATH} that is an existing file is taken whole, even with an \code{=}. Repeat it for several files. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{ct_opt}{Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: \code{none}.}
+\item{ct_opt}{Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{where}{Keep the features matching this OGR SQL expression, such as "pop > 1e6 AND name LIKE 'A\%'". Type: string. Access: \code{none}.}
 
@@ -131,9 +131,9 @@ terrio_convert(
 
 \item{z_range}{Keep the points with z in this range. Type: real. Access: \code{none}.}
 
-\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}.}
+\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
+\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: \code{none}.}
 
@@ -149,7 +149,7 @@ terrio_convert(
 
 \item{offset}{The offset of the stored X, Y and Z. Type: real. Access: \code{none}.}
 
-\item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}.}
+\item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{ply_encoding}{PLY outputs: ascii (the default, as PDAL's), binary_little_endian or binary_big_endian. Type: string. Access: \code{none}.}
 

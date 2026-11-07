@@ -7,11 +7,11 @@
 terrio_mdmosaic(inputs = NULL, output = NULL, array = NULL)
 }
 \arguments{
-\item{inputs}{Input netCDF/HDF5 files or Zarr stores, in priority order (last wins). Type: dataset. Access: \code{read_only}.}
+\item{inputs}{Input netCDF/HDF5 files or Zarr stores, in priority order (last wins). Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{New .nc file or .zarr store; must not exist. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{array}{Array name or full path to mosaic; repeat to select several arrays. Type: string. Access: \code{none}.}
+\item{array}{Array name or full path to mosaic; repeat to select several arrays. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

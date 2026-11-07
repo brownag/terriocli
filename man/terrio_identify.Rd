@@ -14,7 +14,7 @@ terrio_identify(
 )
 }
 \arguments{
-\item{inputs}{Input files, local dataset directories or individual remote objects. Type: dataset. Access: \code{read_only}.}
+\item{inputs}{Input files, local dataset directories or individual remote objects. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{recursive}{Recursively scan local directories, stopping at recognized dataset directories. Type: boolean. Access: \code{none}.}
 

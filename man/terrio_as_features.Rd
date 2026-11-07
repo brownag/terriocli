@@ -23,7 +23,7 @@ terrio_as_features(
 
 \item{output}{The output vector dataset. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{band}{A band to report, from 1 (repeatable). All bands by default. Type: integer. Access: \code{none}.}
+\item{band}{A band to report, from 1 (repeatable). All bands by default. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{geometry_type}{The geometry of the features: none (an attribute table), point (pixel centres) or polygon (pixel squares). Type: string. Default: \code{none}. Access: \code{none}.}
 

@@ -44,9 +44,9 @@ terrio_filter_crop(
 
 \item{z_range}{Keep the points with z in this range. Type: real. Access: \code{none}.}
 
-\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}.}
+\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
+\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: \code{none}.}
 
@@ -62,7 +62,7 @@ terrio_filter_crop(
 
 \item{offset}{The offset of the stored X, Y and Z. Type: real. Access: \code{none}.}
 
-\item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}.}
+\item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{ply_encoding}{PLY outputs: ascii (the default, as PDAL's), binary_little_endian or binary_big_endian. Type: string. Access: \code{none}.}
 
@@ -74,11 +74,11 @@ terrio_filter_crop(
 
 \item{chunk_points}{The points read and written at a time: point clouds are converted in chunks, in bounded memory, whatever their size (about a million points by default). Type: integer. Default: \code{0}. Access: \code{none}.}
 
-\item{crop_bounds}{A box, as PDAL writes them: "([xmin, xmax], [ymin, ymax])" or with "[zmin, zmax]". Type: string. Access: \code{none}.}
+\item{crop_bounds}{A box, as PDAL writes them: "([xmin, xmax], [ymin, ymax])" or with "[zmin, zmax]". Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{polygon}{A polygon or multipolygon, as WKT or GeoJSON. Type: string. Access: \code{none}.}
+\item{polygon}{A polygon or multipolygon, as WKT or GeoJSON. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{point}{The centre of a circle (x,y) or sphere (x,y,z), with --distance. Type: string. Access: \code{none}.}
+\item{point}{The centre of a circle (x,y) or sphere (x,y,z), with --distance. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{distance}{The radius of the circles and spheres. Type: real. Default: \code{0}. Access: \code{none}.}
 

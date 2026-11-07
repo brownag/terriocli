@@ -24,9 +24,9 @@ terrio_pixel_info(
 \arguments{
 \item{input}{The raster to query. Type: dataset. Access: \code{read_only}.}
 
-\item{xy}{Positions: column and line (or X and Y with --position-crs), as \verb{X Y} pairs or \verb{X,Y}. Read from standard input (an \verb{X Y} pair per line, with any text after it reported as extra input) when neither these nor --position-dataset are given. Type: string. Access: \code{none}.}
+\item{xy}{Positions: column and line (or X and Y with --position-crs), as \verb{X Y} pairs or \verb{X,Y}. Read from standard input (an \verb{X Y} pair per line, with any text after it reported as extra input) when neither these nor --position-dataset are given. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own argument.}
 
-\item{position}{A position, \verb{X,Y} (repeat for several). Type: string. Access: \code{none}.}
+\item{position}{A position, \verb{X,Y} (repeat for several). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{position_crs}{What positions are in: \code{pixel} (column, line; the default), \code{dataset} (the raster's CRS) or a CRS (\code{EPSG:4326}, \code{WGS84}, WKT...), X being the longitude or easting. For --position-dataset, the layer's CRS by default. Type: string. Access: \code{none}.}
 
@@ -34,9 +34,9 @@ terrio_pixel_info(
 
 \item{layer}{The layer of --position-dataset (required when it has several). Type: string. Access: \code{none}.}
 
-\item{include_field}{Fields of --position-dataset copied to the output: names, \code{ALL} (the default) or \code{NONE}. Type: string. Access: \code{none}.}
+\item{include_field}{Fields of --position-dataset copied to the output: names, \code{ALL} (the default) or \code{NONE}. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{band}{Bands to query, from 1 (repeat, or comma-separated). By default, all bands. Type: integer. Access: \code{none}.}
+\item{band}{Bands to query, from 1 (repeat, or comma-separated). By default, all bands. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{overview}{Query this overview (from 0) instead of full resolution; positions stay full-resolution. Type: integer. Access: \code{none}.}
 

@@ -32,7 +32,7 @@ terrio_translate(
 
 \item{output}{The output path. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{band}{A band to keep, from 1; repeat for several. Type: integer. Access: \code{none}.}
+\item{band}{A band to keep, from 1; repeat for several. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{ot}{The output data type (Byte, Int16, UInt16, Int32, UInt32, Float32, Float64...). Type: string. Access: \code{none}.}
 
@@ -66,7 +66,7 @@ terrio_translate(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

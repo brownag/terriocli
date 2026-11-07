@@ -29,11 +29,11 @@ terrio_calc(
 \arguments{
 \item{output}{The output path (or --outfile). Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{calc}{An expression in NumPy syntax over the inputs; repeat for several output bands. Type: string. Access: \code{none}.}
+\item{calc}{An expression in NumPy syntax over the inputs; repeat for several output bands. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{input}{An input raster, as NAME=PATH (\verb{-A PATH} is the same as \verb{--input A=PATH}). Type: dataset. Access: \code{read_only}.}
+\item{input}{An input raster, as NAME=PATH (\verb{-A PATH} is the same as \verb{--input A=PATH}). Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{input_band}{The band of an input, as NAME=N (\verb{--A_band N} is the same as \verb{--input-band A=N}). Type: string. Access: \code{none}.}
+\item{input_band}{The band of an input, as NAME=N (\verb{--A_band N} is the same as \verb{--input-band A=N}). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{type}{The output type (Byte, Int16, UInt16, Int32, UInt32, Float32, Float64...). By default the smallest type holding all the inputs' types. Type: string. Access: \code{none}.}
 
@@ -61,7 +61,7 @@ terrio_calc(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{outfile}{The output path. Type: dataset. Access: \code{create_or_overwrite}.}
 }

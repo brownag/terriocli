@@ -41,9 +41,9 @@ terrio_filter_assign(
 
 \item{z_range}{Keep the points with z in this range. Type: real. Access: \code{none}.}
 
-\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}.}
+\item{class}{Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}.}
+\item{returns}{Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{max_level}{COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: \code{none}.}
 
@@ -59,7 +59,7 @@ terrio_filter_assign(
 
 \item{offset}{The offset of the stored X, Y and Z. Type: real. Access: \code{none}.}
 
-\item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}.}
+\item{dims}{For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{ply_encoding}{PLY outputs: ascii (the default, as PDAL's), binary_little_endian or binary_big_endian. Type: string. Access: \code{none}.}
 
@@ -71,11 +71,11 @@ terrio_filter_assign(
 
 \item{chunk_points}{The points read and written at a time: point clouds are converted in chunks, in bounded memory, whatever their size (about a million points by default). Type: integer. Default: \code{0}. Access: \code{none}.}
 
-\item{assignment}{A range and a value: "Classification[1:1]=2". Type: string. Access: \code{none}.}
+\item{assignment}{A range and a value: "Classification[1:1]=2". Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{condition}{Only change the points in this range, such as "ReturnNumber[1:1]". Type: string. Access: \code{none}.}
 
-\item{value}{An expression: "Classification = 2 WHERE HeightAboveGround < 0.5". Type: string. Access: \code{none}.}
+\item{value}{An expression: "Classification = 2 WHERE HeightAboveGround < 0.5". Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

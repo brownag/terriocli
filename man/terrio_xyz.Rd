@@ -23,7 +23,7 @@ terrio_xyz(
 
 \item{output}{The output text file; standard output when omitted or \code{-}. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{band}{Bands to write, from 1 (repeat, or comma-separated). By default, band 1. Type: integer. Access: \code{none}.}
+\item{band}{Bands to write, from 1 (repeat, or comma-separated). By default, band 1. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{allbands}{Write all bands. Type: boolean. Access: \code{none}.}
 
@@ -33,9 +33,9 @@ terrio_xyz(
 
 \item{skipnodata}{Leave out pixels whose values all equal the source nodata. Type: boolean. Access: \code{none}.}
 
-\item{srcnodata}{The source nodata: one value, or one per band (comma-separated). By default, the bands'. Type: real. Access: \code{none}.}
+\item{srcnodata}{The source nodata: one value, or one per band (comma-separated). By default, the bands'. Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{dstnodata}{Write these values for nodata pixels: one, or one per band (comma-separated). Type: real. Access: \code{none}.}
+\item{dstnodata}{Write these values for nodata pixels: one, or one per band (comma-separated). Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{csv}{Separate values with commas rather than spaces. Type: boolean. Access: \code{none}.}
 

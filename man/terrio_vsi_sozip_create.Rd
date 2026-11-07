@@ -17,7 +17,7 @@ terrio_vsi_sozip_create(
 )
 }
 \arguments{
-\item{paths}{The files (or directories, with -r) to add, then the output archive. Type: dataset. Access: \code{read_only}.}
+\item{paths}{The files (or directories, with -r) to add, then the output archive. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{recursive}{Add the files of directories, recursively. Type: boolean. Access: \code{none}.}
 

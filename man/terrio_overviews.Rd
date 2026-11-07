@@ -22,9 +22,9 @@ terrio_overviews(
 \arguments{
 \item{input}{The GeoTIFF. Type: dataset. Access: \code{update_in_place}.}
 
-\item{factors}{Decimation factors, as gdaladdo takes them (\verb{2 4 8 16}). Without them (or \code{--levels}), factors of 2, 4, 8... until the overview fits in \code{--min-size} pixels. Type: integer. Access: \code{none}.}
+\item{factors}{Decimation factors, as gdaladdo takes them (\verb{2 4 8 16}). Without them (or \code{--levels}), factors of 2, 4, 8... until the overview fits in \code{--min-size} pixels. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own argument.}
 
-\item{levels}{Decimation factors, comma-separated (\verb{2,4,8}), as \verb{gdal raster overview} takes them. Type: integer. Access: \code{none}.}
+\item{levels}{Decimation factors, comma-separated (\verb{2,4,8}), as \verb{gdal raster overview} takes them. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{resampling}{The resampling: nearest, average, min, max or mode. Refreshing defaults to each overview's own method (its RESAMPLING metadata item). Type: string. Access: \code{none}.}
 
@@ -38,9 +38,9 @@ terrio_overviews(
 
 \item{refresh}{Recompute existing overviews instead of building new ones. Type: boolean. Access: \code{none}.}
 
-\item{bbox}{With \code{--refresh}, recompute only the overviews over this extent: \verb{xmin,ymin,xmax,ymax} in the raster's CRS (repeatable). Type: string. Access: \code{none}.}
+\item{bbox}{With \code{--refresh}, recompute only the overviews over this extent: \verb{xmin,ymin,xmax,ymax} in the raster's CRS (repeatable). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{like}{With \code{--refresh}, recompute only the overviews over the extent of these rasters (sources that changed), repeatable. Type: dataset. Access: \code{read_only}.}
+\item{like}{With \code{--refresh}, recompute only the overviews over the extent of these rasters (sources that changed), repeatable. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{ignore_cog_layout_break}{Update a Cloud Optimized GeoTIFF even though that breaks its layout (GDAL's IGNORE_COG_LAYOUT_BREAK=YES open option): it stays a valid GeoTIFF. Type: boolean. Access: \code{none}.}
 }

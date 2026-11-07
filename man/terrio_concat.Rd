@@ -21,11 +21,11 @@ terrio_concat(
 )
 }
 \arguments{
-\item{input}{The input vector datasets, then the output dataset. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}.}
+\item{input}{The input vector datasets, then the output dataset. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{layer}{Read only this layer of each input (repeat for several). By default, every layer. Type: string. Access: \code{none}.}
+\item{layer}{Read only this layer of each input (repeat for several). By default, every layer. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{format}{The output format's short name. By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 

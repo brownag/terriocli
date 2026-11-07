@@ -22,7 +22,7 @@ terrio_combine(
 
 \item{output}{The output vector dataset. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{layer}{Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: \code{none}.}
+\item{layer}{Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{format}{The output format's short name. By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
@@ -32,7 +32,7 @@ terrio_combine(
 
 \item{overwrite}{Replace layers of the same name in an existing output, keeping other GeoPackage layers. Type: boolean. Access: \code{none}.}
 
-\item{group_by}{Combine the features with the same values of these fields (repeat or comma-separate). By default, each layer becomes one feature. Type: string. Access: \code{none}.}
+\item{group_by}{Combine the features with the same values of these fields (repeat or comma-separate). By default, each layer becomes one feature. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{keep_nested}{Add multi-part geometries whole, as members of a geometry collection. Type: boolean. Access: \code{none}.}
 

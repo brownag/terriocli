@@ -35,11 +35,11 @@ terrio_rasterize(
 
 \item{output}{The output raster. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{layer}{The layers to burn. Needed when the dataset has several. Type: string. Access: \code{none}.}
+\item{layer}{The layers to burn. Needed when the dataset has several. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{sql}{Burn the result of "SELECT fields FROM layer [WHERE ...]" instead of whole layers. Type: string. Access: \code{none}.}
 
-\item{burn}{A value to burn; give one per output band. Type: real. Access: \code{none}.}
+\item{burn}{A value to burn; give one per output band. Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{attribute}{Burn the values of this attribute field. Type: string. Access: \code{none}.}
 
@@ -57,7 +57,7 @@ terrio_rasterize(
 
 \item{ot}{The output data type: Byte, Int8, UInt16, Int16, UInt32, Int32, UInt64, Int64, Float32 or Float64 (the default). Type: string. Access: \code{none}.}
 
-\item{init}{The initial pixel values, one per band or one for all. 0 by default. Type: real. Access: \code{none}.}
+\item{init}{The initial pixel values, one per band or one for all. 0 by default. Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{a_nodata}{The nodata value of the output. Type: real. Access: \code{none}.}
 
@@ -75,7 +75,7 @@ terrio_rasterize(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

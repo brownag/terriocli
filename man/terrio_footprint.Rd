@@ -33,7 +33,7 @@ terrio_footprint(
 
 \item{overwrite}{Replace layers of the same name in an existing output, keeping other GeoPackage layers. Type: boolean. Access: \code{none}.}
 
-\item{band}{Bands from 1, comma-separated. By default, every band. Type: integer. Access: \code{none}.}
+\item{band}{Bands from 1, comma-separated. By default, every band. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{intersection}{Require every selected band to be valid. By default, at least one must be valid. Type: boolean. Access: \code{none}.}
 
@@ -41,7 +41,7 @@ terrio_footprint(
 
 \item{singlepart}{Emit one polygon feature per connected region, preserving holes and attributes. Type: boolean. Access: \code{none}.}
 
-\item{attribute}{Add a text attribute to every feature (repeat for multiple fields). Type: string. Access: \code{none}.}
+\item{attribute}{Add a text attribute to every feature (repeat for multiple fields). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{location_field}{Field holding the input path (remote URL credentials, query and fragment omitted). Type: string. Default: \code{location}. Access: \code{none}.}
 

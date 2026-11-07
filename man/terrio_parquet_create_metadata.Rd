@@ -12,7 +12,7 @@ terrio_parquet_create_metadata(
 )
 }
 \arguments{
-\item{inputs}{Explicit partition files in row-group order. Type: dataset. Access: \code{read_only}.}
+\item{inputs}{Explicit partition files in row-group order. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{overwrite}{Replace an existing metadata output. Type: boolean. Access: \code{none}.}
 

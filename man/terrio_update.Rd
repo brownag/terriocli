@@ -22,7 +22,7 @@ terrio_update(
 
 \item{output_layer}{The output layer (needed when the output has several). Type: string. Access: \code{none}.}
 
-\item{key}{A key field matching features (repeat for several). By default, feature ids. Type: string. Access: \code{none}.}
+\item{key}{A key field matching features (repeat for several). By default, feature ids. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{mode}{merge (update matched features, append the others), update-only or append-only. Type: string. Default: \code{merge}. Access: \code{none}.}
 }

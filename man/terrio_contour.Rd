@@ -40,7 +40,7 @@ terrio_contour(
 
 \item{offset}{Offset for interval levels. Type: real. Default: \code{0}. Access: \code{none}.}
 
-\item{levels}{Fixed elevation levels, comma-separated. Can be combined with an interval. Type: real. Access: \code{none}.}
+\item{levels}{Fixed elevation levels, comma-separated. Can be combined with an interval. Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{field}{Elevation field name. Type: string. Default: \code{ELEV}. Access: \code{none}.}
 

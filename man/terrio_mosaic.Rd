@@ -26,7 +26,7 @@ terrio_mosaic(
 )
 }
 \arguments{
-\item{input}{The input rasters, then the output path. A \code{.vrt} output is a virtual mosaic referencing the inputs, as \code{gdalbuildvrt} writes. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}.}
+\item{input}{The input rasters, then the output path. A \code{.vrt} output is a virtual mosaic referencing the inputs, as \code{gdalbuildvrt} writes. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
@@ -40,7 +40,7 @@ terrio_mosaic(
 
 \item{separate}{Put each input in its own band instead of mosaicking them. Type: boolean. Access: \code{none}.}
 
-\item{band}{A band to use, from 1; repeat for several. Type: integer. Access: \code{none}.}
+\item{band}{A band to use, from 1; repeat for several. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{nodata}{Ignore input pixels with this value and use it as the output nodata. Type: string. Access: \code{none}.}
 
@@ -60,7 +60,7 @@ terrio_mosaic(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

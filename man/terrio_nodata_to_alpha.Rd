@@ -20,7 +20,7 @@ terrio_nodata_to_alpha(
 
 \item{output}{The output path. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{nodata}{Nodata value overriding the first band's (a number, nan, inf or -inf): once for its mask, or once per band (transparent where every band has its value). Type: real. Access: \code{none}.}
+\item{nodata}{Nodata value overriding the first band's (a number, nan, inf or -inf): once for its mask, or once per band (transparent where every band has its value). Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{format}{The output format's short name (\code{GTiff}, \code{COG}...). By default, chosen from the output's extension. Type: string. Access: \code{none}.}
 
@@ -30,7 +30,7 @@ terrio_nodata_to_alpha(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

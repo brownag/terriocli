@@ -14,7 +14,7 @@ terrio_export_schema(
 \arguments{
 \item{input}{The input vector dataset. Type: dataset. Access: \code{read_only}.}
 
-\item{layer}{Only these layers (repeat for several). By default, every layer. Type: string. Access: \code{none}.}
+\item{layer}{Only these layers (repeat for several). By default, every layer. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{overwrite}{Replace an existing schema output. Type: boolean. Access: \code{none}.}
 

@@ -26,13 +26,13 @@ terrio_pansharpen(
 \arguments{
 \item{pan}{Panchromatic input, spectral inputs (optionally PATH,band=N), then output. Type: dataset. Access: \code{read_only}.}
 
-\item{spectral}{No description in terrio help. Type: dataset. Access: \code{read_only}.}
+\item{spectral}{No description in terrio help. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
-\item{weight}{Weight per spectral input band; repeat for all bands. Defaults to equal weights. Type: real. Access: \code{none}.}
+\item{weight}{Weight per spectral input band; repeat for all bands. Defaults to equal weights. Type: real. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{band}{Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity. Type: integer. Access: \code{none}.}
+\item{band}{Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity. Type: integer. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{pan_band}{Panchromatic band, from 1. Type: integer. Default: \code{1}. Access: \code{none}.}
 
@@ -54,7 +54,7 @@ terrio_pansharpen(
 
 \item{bigtiff}{Write BigTIFF. Type: boolean. Access: \code{none}.}
 
-\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}.}
+\item{co}{A creation option, as GDAL names it: \code{KEY=VALUE} (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

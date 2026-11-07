@@ -28,7 +28,7 @@ terrio_retile(
 )
 }
 \arguments{
-\item{inputs}{Input rasters, in overwrite order (later inputs win). Type: dataset. Access: \code{read_only}.}
+\item{inputs}{Input rasters, in overwrite order (later inputs win). Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{tile_size}{Output tile width and height in pixels. Type: integer. Default: \code{256}. Access: \code{none}.}
 
@@ -50,7 +50,7 @@ terrio_retile(
 
 \item{source_srs}{No description in terrio help. Type: string. Access: \code{none}.}
 
-\item{co}{Raster writer creation option, NAME=VALUE; repeat as needed. Type: string. Access: \code{none}.}
+\item{co}{Raster writer creation option, NAME=VALUE; repeat as needed. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{csv_delimiter}{No description in terrio help. Type: string. Default: \verb{;}. Access: \code{none}.}
 
