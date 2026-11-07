@@ -165,7 +165,12 @@
     nargs <- if (min_values == max_values) max_values else min_values
   }
   min_count <- if (positional || isTRUE(a$required)) 1L else 0L
-  max_count <- 1L
+
+  # D-48: an `append` option with a unit or unbounded value maximum repeats.
+  # Fixed multi-value appends (`te`, `tr`, `bounds`) keep `nargs = k`.
+  repeatable <- identical(action, "append") &&
+    (is.null(max_values) || max_values == 1L)
+  max_count <- if (repeatable) 2147483647L else 1L
 
   default_value <- NULL
   if (!is_flag) {
@@ -182,8 +187,8 @@
     paste(value_names, collapse = " ")
   }
 
-  list(
-    name = name,
+  .new_arg(
+    name,
     flag = flag,
     aliases = aliases,
     type = type,
@@ -196,7 +201,7 @@
     positional = positional,
     position = if (positional) as.integer(position) else NULL,
     nargs = nargs,
-    repeatable = FALSE,
+    repeatable = repeatable,
     min_count = min_count,
     max_count = max_count,
     metavar = metavar,

@@ -485,3 +485,48 @@ test_that("native_spec rejects fallback keys that are not unknown arguments", {
   )
   expect_identical(names(spec$commands), "warp")
 })
+
+test_that("native_arg marks unit and unbounded append options repeatable", {
+  sort <- native_tree()[["sort"]]
+  layer <- .native_arg(native_find_arg(sort, "layers"), NULL, "sort")
+  expect_true(layer$repeatable)
+  expect_identical(layer$max_count, 2147483647L)
+  expect_identical(layer$nargs, 1L)
+
+  create <- native_tree()[["vsi sozip create"]]
+  paths <- .native_arg(native_find_arg(create, "paths"), 0L, "vsi sozip create")
+  expect_true(paths$repeatable)
+  expect_identical(paths$max_count, 2147483647L)
+  expect_identical(paths$nargs, 1L)
+})
+
+test_that("native_arg keeps fixed multi-value append options non-repeatable", {
+  warp <- native_tree()[["warp"]]
+  tr <- .native_arg(native_find_arg(warp, "tr"), NULL, "warp")
+  expect_false(tr$repeatable)
+  expect_identical(tr$nargs, 2L)
+  expect_identical(tr$max_count, 1L)
+
+  te <- .native_arg(
+    list(
+      name = "te", long = "te", type = "number", action = "append",
+      num_args = list(min = 4, max = 4)
+    ),
+    NULL, "cmd"
+  )
+  expect_false(te$repeatable)
+  expect_identical(te$nargs, 4L)
+  expect_identical(te$max_count, 1L)
+})
+
+test_that("native_arg leaves non-append options non-repeatable", {
+  warp <- native_tree()[["warp"]]
+  tap <- .native_arg(native_find_arg(warp, "tap"), NULL, "warp")
+  expect_false(tap$repeatable)
+  expect_identical(tap$max_count, 1L)
+
+  delete <- native_tree()[["vsi delete"]]
+  path <- .native_arg(native_find_arg(delete, "path"), 0L, "vsi delete")
+  expect_false(path$repeatable)
+  expect_identical(path$max_count, 1L)
+})
