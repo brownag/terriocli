@@ -33,7 +33,7 @@
   }
   if (!is.null(arg$default_value) && arg$type != "boolean") {
     default <- arg$default_value
-    if (arg$type %in% c("integer", "real")) {
+    if (arg$type %in% c("integer", "real") && length(default) == 1L) {
       num <- suppressWarnings(as.numeric(default))
       if (!is.na(num)) default <- if (arg$type == "integer") as.integer(num) else num
     }

@@ -58,6 +58,8 @@ test_that("integer and boolean args map to JSON types; booleans get no default",
   expect_identical(.schema_prop(num)$default, 4L)
   kept <- .fx_arg("txt", type = "integer", default_value = "auto")
   expect_equal(.schema_prop(kept)$default, "auto")
+  pair <- .fx_arg("tile", type = "integer", nargs = 2L, default_value = c("256", "256"))
+  expect_equal(.schema_prop(pair)$default, c("256", "256"))
 })
 
 test_that("vsi delete maps to a terrio_ name with underscores", {
