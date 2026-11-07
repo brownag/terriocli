@@ -10,13 +10,13 @@
 #'
 #' @param input The raster. Type: dataset. Access: `read_only`.
 #' @param output The output text file; standard output when omitted or `-`. Type: dataset. Access: `create_or_overwrite`.
-#' @param band Bands to write, from 1 (repeat, or comma-separated). By default, band 1. Type: integer. Access: `none`.
+#' @param band Bands to write, from 1 (repeat, or comma-separated). By default, band 1. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param allbands Write all bands. Type: boolean. Access: `none`.
 #' @param skip Write every Nth column and row: `N`, or `X,Y` for columns and rows. Type: string. Default: `1`. Access: `none`.
 #' @param srcwin Write only this window, in pixels. Type: integer. Access: `none`.
 #' @param skipnodata Leave out pixels whose values all equal the source nodata. Type: boolean. Access: `none`.
-#' @param srcnodata The source nodata: one value, or one per band (comma-separated). By default, the bands'. Type: real. Access: `none`.
-#' @param dstnodata Write these values for nodata pixels: one, or one per band (comma-separated). Type: real. Access: `none`.
+#' @param srcnodata The source nodata: one value, or one per band (comma-separated). By default, the bands'. Type: real. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param dstnodata Write these values for nodata pixels: one, or one per band (comma-separated). Type: real. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param csv Separate values with commas rather than spaces. Type: boolean. Access: `none`.
 #' @param delimiter Separate values with this text. Type: string. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

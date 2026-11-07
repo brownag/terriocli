@@ -9,13 +9,13 @@
 #' Idempotent: yes.
 #'
 #' @param crs The CRS: `EPSG:4326`, `IAU_2015:49900`, `EPSG:4326+5773` (compound), WKT, PROJJSON, PROJ, or a file holding one. Type: string. Access: `none`.
-#' @param coords Coordinates to transform, grouped according to --dim (XY by default). Type: real. Access: `none`.
+#' @param coords Coordinates to transform, grouped according to --dim (XY by default). Type: real. Access: `none`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param wkt Print the WKT definition. Type: boolean. Access: `none`.
 #' @param projjson Print only the PROJJSON definition, so that the output is a PROJJSON file (refused for a CRS it would describe wrongly). Type: boolean. Access: `none`.
 #' @param to Transform coordinates into this CRS. Reads `x y` pairs from the arguments, or lines of `x y`, `x y z` or `x y z t` (t: a decimal year) from standard input when none are given, as `gdaltransform` does (printing `transformation failed.` for a point that fails). Heights go through geoid models between CRSs with heights (geographic 3D and compound CRSs). Type: string. Access: `none`.
 #' @param s_coord_epoch The coordinate epoch of the source coordinates (a decimal year), for a dynamic source CRS, as `gdaltransform -s_coord_epoch`. Type: real. Access: `none`.
 #' @param t_coord_epoch The coordinate epoch of the target coordinates, for a dynamic target CRS, as `gdaltransform -t_coord_epoch`. Type: real. Access: `none`.
-#' @param ct_opt Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: `none`.
+#' @param ct_opt Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param dim Number of ordinates per positional point (2: XY, 3: XYZ, 4: XYZ and epoch). Type: integer. Default: `2`. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_crs

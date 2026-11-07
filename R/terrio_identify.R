@@ -8,7 +8,7 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param inputs Input files, local dataset directories or individual remote objects. Type: dataset. Access: `read_only`.
+#' @param inputs Input files, local dataset directories or individual remote objects. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param recursive Recursively scan local directories, stopping at recognized dataset directories. Type: boolean. Access: `none`.
 #' @param force_recursive Also descend into recognized directories, such as Zarr stores. Type: boolean. Access: `none`.
 #' @param deep Permit dataset readers when a bounded header cannot identify the format. Fallback readers may materialize formats without lazy metadata support. Type: boolean. Access: `none`.

@@ -11,7 +11,7 @@
 #' @param input The input dataset. Type: dataset. Access: `read_only`.
 #' @param output The output path. Type: dataset. Access: `create_or_overwrite`.
 #' @param format The output format's short name (`GTiff`, `COG`, `GPKG`, `ESRI Shapefile`...). By default, chosen from the output's extension. Builds with the GDAL backend also write with any GDAL driver: rasters (`NITF`, `KEA`, `GRIB`...) and vector layers (`DXF`, `OpenFileGDB`, `MapInfo File`, `SQLite`...), and choose GDAL's driver for extensions terrio has none for. With the `cad` feature, DXF output uses the native CAD writer even in GDAL builds. Type: string. Access: `none`.
-#' @param layer Only these layers of a vector dataset. Type: string. Access: `none`.
+#' @param layer Only these layers of a vector dataset. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param driver Open the input with this driver: `gdal` uses the GDAL backend (builds with the `gdal` feature), as a `GDAL:` prefix on the path does. Type: string. Access: `none`.
 #' @param t_srs Reproject into this CRS. Type: string. Access: `none`.
 #' @param compress Compression: GeoTIFF/COG NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP; Zarr NONE, ZLIB (v2), GZIP, ZSTD; GeoPackage tiles PNG, JPEG. Type: string. Access: `none`.
@@ -19,14 +19,14 @@
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
 #' @param srcwin Convert only this window of a raster: first column, first row, width and height (in the overview's pixels with --overview). GeoTIFFs, local or remote, are read in place. Type: integer. Access: `none`.
 #' @param overview Convert a raster's overview N (0 is the largest) instead of its full resolution. Type: integer. Access: `none`.
-#' @param oo An open option, as GDAL names it: `KEY=VALUE` (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES). Type: string. Access: `none`.
-#' @param lco A vector layer creation option, as GDAL names it: `KEY=VALUE` (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: `none`.
-#' @param dsco A dataset creation option of a GDAL vector driver (`ogr2ogr -dsco`): `KEY=VALUE`. Builds with the GDAL backend only; GDAL drivers also take `--lco` as GDAL defines it. Type: string. Access: `none`.
-#' @param co A raster creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5; PMTiles and MBTiles: TILE_FORMAT, RESAMPLING, ZOOM_LEVEL_STRATEGY, MINZOOM, MAXZOOM, QUALITY, NAME, DESCRIPTION, TYPE). Type: string. Access: `none`.
+#' @param oo An open option, as GDAL names it: `KEY=VALUE` (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param lco A vector layer creation option, as GDAL names it: `KEY=VALUE` (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param dsco A dataset creation option of a GDAL vector driver (`ogr2ogr -dsco`): `KEY=VALUE`. Builds with the GDAL backend only; GDAL drivers also take `--lco` as GDAL defines it. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param co A raster creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5; PMTiles and MBTiles: TILE_FORMAT, RESAMPLING, ZOOM_LEVEL_STRATEGY, MINZOOM, MAXZOOM, QUALITY, NAME, DESCRIPTION, TYPE). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param minzoom Tile archives (PMTiles, MBTiles, MVT): the lowest zoom level written. Type: integer. Access: `none`.
 #' @param maxzoom Tile archives (PMTiles, MBTiles, MVT): the highest zoom level written. Type: integer. Access: `none`.
-#' @param kmz_resource KMZ output: a file packed into the archive, such as an icon image, by the relative path the styles refer to it with: `PATH` (read from that path) or `PATH=FILE`. A `PATH` that is an existing file is taken whole, even with an `=`. Repeat it for several files. Type: string. Access: `none`.
-#' @param ct_opt Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: `none`.
+#' @param kmz_resource KMZ output: a file packed into the archive, such as an icon image, by the relative path the styles refer to it with: `PATH` (read from that path) or `PATH=FILE`. A `PATH` that is an existing file is taken whole, even with an `=`. Repeat it for several files. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param ct_opt Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param where Keep the features matching this OGR SQL expression, such as "pop > 1e6 AND name LIKE 'A%'". Type: string. Access: `none`.
 #' @param spat Keep the features intersecting this rectangle. Type: real. Access: `none`.
 #' @param spat_srs The CRS of the --spat rectangle. By default, that of the layer. Type: string. Access: `none`.
@@ -44,8 +44,8 @@
 #' @param overwrite Replace the layers of the same name in an existing output (other GeoPackage layers stay). Type: boolean. Access: `none`.
 #' @param bounds Keep the points in these bounds, in the input's CRS. Type: real. Access: `none`.
 #' @param z_range Keep the points with z in this range. Type: real. Access: `none`.
-#' @param class Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: `none`.
-#' @param returns Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: `none`.
+#' @param class Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param returns Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param max_level COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: `none`.
 #' @param resolution COPC and EPT: read the octree levels needed for this point spacing. Type: real. Access: `none`.
 #' @param max_points Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: integer. Access: `none`.
@@ -53,7 +53,7 @@
 #' @param las_version The output LAS version, such as 1.2 or 1.4. By default, the input's, raised as the point format needs. Type: string. Access: `none`.
 #' @param scale The scale of the stored X, Y and Z. Type: real. Access: `none`.
 #' @param offset The offset of the stored X, Y and Z. Type: real. Access: `none`.
-#' @param dims For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: `none`.
+#' @param dims For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param ply_encoding PLY outputs: ascii (the default, as PDAL's), binary_little_endian or binary_big_endian. Type: string. Access: `none`.
 #' @param ply_precision PLY ASCII outputs: the digits after the decimal point of floats (by default, as many as needed to read the same values back). Type: integer. Access: `none`.
 #' @param ept_data_type EPT outputs: how the nodes' points are stored: laszip (the default, as Entwine), binary or zstandard. Type: string. Access: `none`.

@@ -14,10 +14,10 @@
 #' @param active_layer Change only this layer. By default, every layer. Type: string. Access: `none`.
 #' @param crs Assign this CRS without reprojecting ("none" removes it). Type: string. Access: `none`.
 #' @param geometry_type The declared geometry type (GEOMETRY, POINT, LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON, GEOMETRYCOLLECTION, with Z, M or ZM). Geometries are not changed. Type: string. Access: `none`.
-#' @param metadata Set a dataset metadata item (repeat for several). Type: string. Access: `none`.
-#' @param unset_metadata Remove a dataset metadata item (repeat for several). Type: string. Access: `none`.
-#' @param layer_metadata Set a layer metadata item (repeat for several). Type: string. Access: `none`.
-#' @param unset_layer_metadata Remove a layer metadata item (repeat for several). Type: string. Access: `none`.
+#' @param metadata Set a dataset metadata item (repeat for several). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param unset_metadata Remove a dataset metadata item (repeat for several). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param layer_metadata Set a layer metadata item (repeat for several). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param unset_layer_metadata Remove a layer metadata item (repeat for several). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param unset_fid Renumber the features and drop the FID column name (with an output). Type: boolean. Access: `none`.
 #' @param overwrite Replace an existing output. Type: boolean. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

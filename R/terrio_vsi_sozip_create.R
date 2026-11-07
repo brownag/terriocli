@@ -8,7 +8,7 @@
 #'
 #' Idempotent: no.
 #'
-#' @param paths The files (or directories, with -r) to add, then the output archive. Type: dataset. Access: `read_only`.
+#' @param paths The files (or directories, with -r) to add, then the output archive. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param recursive Add the files of directories, recursively. Type: boolean. Access: `none`.
 #' @param junk_paths Store files by their names alone, without directories. Type: boolean. Access: `none`.
 #' @param content_type A Content-Type stored with each file added. Type: string. Access: `none`.

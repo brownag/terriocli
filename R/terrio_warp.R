@@ -8,7 +8,7 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param input The input rasters, then the output path. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`.
+#' @param input The input rasters, then the output path. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param s_srs The sources' CRS, overriding what they declare. Type: string. Access: `none`.
 #' @param t_srs The output CRS: `EPSG:4326`, WKT, a PROJ string, or a file holding one. By default, the first input's. Type: string. Access: `none`.
@@ -31,13 +31,13 @@
 #' @param tps Fit thin plate splines to the first source's GCPs, as `gdalwarp -tps`. Type: boolean. Access: `none`.
 #' @param rpc Georeference the first source by its RPCs (the GeoTIFF RPC tag, or a `_RPC.TXT` or `.RPB` sidecar), as `gdalwarp -rpc`. Type: boolean. Access: `none`.
 #' @param geoloc Require longitude/latitude geolocation arrays, as `gdalwarp -geoloc`. Type: boolean. Access: `none`.
-#' @param to A transformer option, as `gdalwarp -to` takes it: `RPC_HEIGHT=`, `RPC_HEIGHT_SCALE=`, `RPC_DEM=`, `RPC_DEMINTERPOLATION=near|bilinear|cubic`, `RPC_DEM_MISSING_VALUE=`, `RPC_DEM_SRS=`, `RPC_DEM_APPLY_VDATUM_SHIFT=`, `RPC_PIXEL_ERROR_THRESHOLD=`, `RPC_MAX_ITERATIONS=`, or `METHOD=RPC` (as `--rpc`). Type: string. Access: `none`.
-#' @param wo A warp option, as `gdalwarp -wo` takes it: `SOURCE_EXTRA=n`, `SAMPLE_STEPS=ALL`, `UNIFIED_SRC_NODATA=YES|NO|PARTIAL`, `SKIP_NOSOURCE=NO` (to warp beyond the footprint of a source with RPCs; `YES` is the default and changes nothing). Type: string. Access: `none`.
+#' @param to A transformer option, as `gdalwarp -to` takes it: `RPC_HEIGHT=`, `RPC_HEIGHT_SCALE=`, `RPC_DEM=`, `RPC_DEMINTERPOLATION=near|bilinear|cubic`, `RPC_DEM_MISSING_VALUE=`, `RPC_DEM_SRS=`, `RPC_DEM_APPLY_VDATUM_SHIFT=`, `RPC_PIXEL_ERROR_THRESHOLD=`, `RPC_MAX_ITERATIONS=`, or `METHOD=RPC` (as `--rpc`). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param wo A warp option, as `gdalwarp -wo` takes it: `SOURCE_EXTRA=n`, `SAMPLE_STEPS=ALL`, `UNIFIED_SRC_NODATA=YES|NO|PARTIAL`, `SKIP_NOSOURCE=NO` (to warp beyond the footprint of a source with RPCs; `YES` is the default and changes nothing). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param format The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension. Type: string. Access: `none`.
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster
 #' @seealso [terrio_run()]

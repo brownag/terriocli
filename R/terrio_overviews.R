@@ -9,16 +9,16 @@
 #' Idempotent: yes.
 #'
 #' @param input The GeoTIFF. Type: dataset. Access: `update_in_place`.
-#' @param factors Decimation factors, as gdaladdo takes them (`2 4 8 16`). Without them (or `--levels`), factors of 2, 4, 8... until the overview fits in `--min-size` pixels. Type: integer. Access: `none`.
-#' @param levels Decimation factors, comma-separated (`2,4,8`), as `gdal raster overview` takes them. Type: integer. Access: `none`.
+#' @param factors Decimation factors, as gdaladdo takes them (`2 4 8 16`). Without them (or `--levels`), factors of 2, 4, 8... until the overview fits in `--min-size` pixels. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own argument.
+#' @param levels Decimation factors, comma-separated (`2,4,8`), as `gdal raster overview` takes them. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param resampling The resampling: nearest, average, min, max or mode. Refreshing defaults to each overview's own method (its RESAMPLING metadata item). Type: string. Access: `none`.
 #' @param min_size Automatic levels stop at the first overview that fits in this many pixels. Type: integer. Default: `256`. Access: `none`.
 #' @param external Use the external `.ovr` sidecar (gdaladdo's `-ro`) instead of internal overviews. Type: boolean. Access: `none`.
 #' @param compress The overviews' compression (COMPRESS_OVERVIEW): by default the image's for internal overviews, NONE for external ones. Type: string. Access: `none`.
 #' @param clean Delete the overviews (gdaladdo's `-clean`). Type: boolean. Access: `none`.
 #' @param refresh Recompute existing overviews instead of building new ones. Type: boolean. Access: `none`.
-#' @param bbox With `--refresh`, recompute only the overviews over this extent: `xmin,ymin,xmax,ymax` in the raster's CRS (repeatable). Type: string. Access: `none`.
-#' @param like With `--refresh`, recompute only the overviews over the extent of these rasters (sources that changed), repeatable. Type: dataset. Access: `read_only`.
+#' @param bbox With `--refresh`, recompute only the overviews over this extent: `xmin,ymin,xmax,ymax` in the raster's CRS (repeatable). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param like With `--refresh`, recompute only the overviews over the extent of these rasters (sources that changed), repeatable. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param ignore_cog_layout_break Update a Cloud Optimized GeoTIFF even though that breaks its layout (GDAL's IGNORE_COG_LAYOUT_BREAK=YES open option): it stays a valid GeoTIFF. Type: boolean. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster

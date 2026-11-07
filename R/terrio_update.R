@@ -12,7 +12,7 @@
 #' @param output The existing dataset to update (in place). Type: dataset. Access: `update_in_place`.
 #' @param input_layer The input layer (needed when the input has several). Type: string. Access: `none`.
 #' @param output_layer The output layer (needed when the output has several). Type: string. Access: `none`.
-#' @param key A key field matching features (repeat for several). By default, feature ids. Type: string. Access: `none`.
+#' @param key A key field matching features (repeat for several). By default, feature ids. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param mode merge (update matched features, append the others), update-only or append-only. Type: string. Default: `merge`. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_vector

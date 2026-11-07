@@ -9,9 +9,9 @@
 #' Idempotent: yes.
 #'
 #' @param output The output path (or --outfile). Type: dataset. Access: `create_or_overwrite`.
-#' @param calc An expression in NumPy syntax over the inputs; repeat for several output bands. Type: string. Access: `none`.
-#' @param input An input raster, as NAME=PATH (`-A PATH` is the same as `--input A=PATH`). Type: dataset. Access: `read_only`.
-#' @param input_band The band of an input, as NAME=N (`--A_band N` is the same as `--input-band A=N`). Type: string. Access: `none`.
+#' @param calc An expression in NumPy syntax over the inputs; repeat for several output bands. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param input An input raster, as NAME=PATH (`-A PATH` is the same as `--input A=PATH`). Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param input_band The band of an input, as NAME=N (`--A_band N` is the same as `--input-band A=N`). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param type The output type (Byte, Int16, UInt16, Int32, UInt32, Float32, Float64...). By default the smallest type holding all the inputs' types. Type: string. Access: `none`.
 #' @param NoDataValue The output nodata value, or `none`. By default a value depending on the output type. Type: string. Access: `none`.
 #' @param hideNoData Ignore the inputs' nodata values. Type: boolean. Access: `none`.
@@ -25,7 +25,7 @@
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param outfile The output path. Type: dataset. Access: `create_or_overwrite`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster

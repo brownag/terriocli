@@ -10,12 +10,12 @@
 #'
 #' @param input The input raster. Type: dataset. Access: `read_only`.
 #' @param output The output path. Type: dataset. Access: `create_or_overwrite`.
-#' @param nodata Nodata value overriding the first band's (a number, nan, inf or -inf): once for its mask, or once per band (transparent where every band has its value). Type: real. Access: `none`.
+#' @param nodata Nodata value overriding the first band's (a number, nan, inf or -inf): once for its mask, or once per band (transparent where every band has its value). Type: real. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param format The output format's short name (`GTiff`, `COG`...). By default, chosen from the output's extension. Type: string. Access: `none`.
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster
 #' @seealso [terrio_run()]

@@ -12,11 +12,11 @@
 #' @param crs Assign a CRS without reprojecting (`-a_srs`); `none` removes it. Type: string. Access: `none`.
 #' @param bbox Set a north-up geotransform from the extent `xmin,ymin,xmax,ymax`. Type: string. Access: `none`.
 #' @param geotransform Set the geotransform: six comma-separated values (`-a_gt`). Type: string. Access: `none`.
-#' @param gcp Georeference by a ground control point `pixel,line,x,y\[,z\]` (repeatable). Type: string. Access: `none`.
+#' @param gcp Georeference by a ground control point `pixel,line,x,y\[,z\]` (repeatable). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param nodata Set the nodata value of every band (a number, nan, inf, -inf); `none` removes it. Type: string. Access: `none`.
 #' @param unset_nodata Remove the nodata value. Type: boolean. Access: `none`.
-#' @param metadata Add or replace a dataset metadata item `KEY=VALUE` (repeatable; `-mo`). Type: string. Access: `none`.
-#' @param unset_metadata Remove a dataset metadata item (repeatable). Type: string. Access: `none`.
+#' @param metadata Add or replace a dataset metadata item `KEY=VALUE` (repeatable; `-mo`). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param unset_metadata Remove a dataset metadata item (repeatable). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param unset_all_metadata Remove every dataset metadata item first (`-unsetmd`). Type: boolean. Access: `none`.
 #' @param stats Compute and store band statistics from every pixel. Type: boolean. Access: `none`.
 #' @param approx_stats Compute and store approximate band statistics (an overview, or sampled blocks). Type: boolean. Access: `none`.

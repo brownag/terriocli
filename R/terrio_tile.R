@@ -29,7 +29,7 @@
 #' @param skip_blank No description in terrio help. Type: boolean. Access: `none`.
 #' @param resume Fill missing files; existing tiles are trusted without checking their contents/options. Type: boolean. Access: `none`.
 #' @param max_tiles No description in terrio help. Type: integer. Default: `1000000`. Access: `none`.
-#' @param webviewer Publication companions: none, all, leaflet, openlayers, mapml, stac. Repeat as needed. Type: string. Access: `none`.
+#' @param webviewer Publication companions: none, all, leaflet, openlayers, mapml, stac. Repeat as needed. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param url URL of the published tile directory itself. Type: string. Access: `none`.
 #' @param title No description in terrio help. Type: string. Access: `none`.
 #' @param copyright No description in terrio help. Type: string. Access: `none`.

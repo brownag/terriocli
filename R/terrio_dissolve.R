@@ -10,12 +10,12 @@
 #'
 #' @param input The input vector dataset. Type: dataset. Access: `read_only`.
 #' @param output The output vector dataset. Type: dataset. Access: `create_or_overwrite`.
-#' @param layer Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: `none`.
+#' @param layer Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param format The output format's short name. By default, chosen from the output's extension. Type: string. Access: `none`.
 #' @param nln The output layer name (requires a single input layer). Type: string. Access: `none`.
 #' @param append Append features to layers of the same name in an existing GeoPackage. Type: boolean. Access: `none`.
 #' @param overwrite Replace layers of the same name in an existing output, keeping other GeoPackage layers. Type: boolean. Access: `none`.
-#' @param field Group by these fields (repeat or comma-separate). By default, dissolve the whole layer. Type: string. Access: `none`.
+#' @param field Group by these fields (repeat or comma-separate). By default, dissolve the whole layer. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_vector
 #' @seealso [terrio_run()]

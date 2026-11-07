@@ -14,11 +14,11 @@
 #' @param nln The output layer name (requires a single input layer). Type: string. Access: `none`.
 #' @param append Append features to layers of the same name in an existing GeoPackage. Type: boolean. Access: `none`.
 #' @param overwrite Replace layers of the same name in an existing output, keeping other GeoPackage layers. Type: boolean. Access: `none`.
-#' @param band Bands from 1, comma-separated. By default, every band. Type: integer. Access: `none`.
+#' @param band Bands from 1, comma-separated. By default, every band. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param intersection Require every selected band to be valid. By default, at least one must be valid. Type: boolean. Access: `none`.
 #' @param mask Include only finite, nonzero, non-nodata pixels of this mask's first band, on the input grid. Type: dataset. Access: `read_only`.
 #' @param singlepart Emit one polygon feature per connected region, preserving holes and attributes. Type: boolean. Access: `none`.
-#' @param attribute Add a text attribute to every feature (repeat for multiple fields). Type: string. Access: `none`.
+#' @param attribute Add a text attribute to every feature (repeat for multiple fields). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param location_field Field holding the input path (remote URL credentials, query and fragment omitted). Type: string. Default: `location`. Access: `none`.
 #' @param no_location Omit the default source-path attribute. Type: boolean. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

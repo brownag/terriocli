@@ -12,8 +12,8 @@
 #' @param json Print JSON. Type: boolean. Access: `none`.
 #' @param stats Compute band statistics; for point clouds, read every point to count classifications and returns and give each dimension's range. Type: boolean. Access: `none`.
 #' @param hist Compute band histograms as `gdalinfo -hist` does: 256 buckets over the type's range for Byte and Int8 bands, otherwise over the band's approximate minimum and maximum (exact with `--stats`) widened by half a bucket. Type: boolean. Access: `none`.
-#' @param layer Only these layers of a vector dataset. Type: string. Access: `none`.
-#' @param oo An open option of a vector dataset, as GDAL names it: `KEY=VALUE` (the options of `terrio convert --oo`, such as HECRAS `CELL_SUMMARIES=Maximum Water Surface`). Type: string. Access: `none`.
+#' @param layer Only these layers of a vector dataset. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param oo An open option of a vector dataset, as GDAL names it: `KEY=VALUE` (the options of `terrio convert --oo`, such as HECRAS `CELL_SUMMARIES=Maximum Water Surface`). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param driver Open the input with this driver: `gdal` uses the GDAL backend (builds with the `gdal` feature), as a `GDAL:` prefix on the path does. Type: string. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_meta

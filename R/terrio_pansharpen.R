@@ -9,10 +9,10 @@
 #' Idempotent: yes.
 #'
 #' @param pan Panchromatic input, spectral inputs (optionally PATH,band=N), then output. Type: dataset. Access: `read_only`.
-#' @param spectral No description in terrio help. Type: dataset. Access: `read_only`.
+#' @param spectral No description in terrio help. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
-#' @param weight Weight per spectral input band; repeat for all bands. Defaults to equal weights. Type: real. Access: `none`.
-#' @param band Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity. Type: integer. Access: `none`.
+#' @param weight Weight per spectral input band; repeat for all bands. Defaults to equal weights. Type: real. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param band Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param pan_band Panchromatic band, from 1. Type: integer. Default: `1`. Access: `none`.
 #' @param resampling Spectral upsampling: nearest, bilinear, cubic, cubicspline, lanczos or average. Type: string. Default: `cubic`. Access: `none`.
 #' @param bitdepth Clamp unsigned samples to this bit depth (1..31, fitting the input type). Type: integer. Access: `none`.
@@ -23,7 +23,7 @@
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster
 #' @seealso [terrio_run()]

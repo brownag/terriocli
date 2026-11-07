@@ -10,12 +10,12 @@
 #'
 #' @param input netCDF/HDF5 file or local/remote Zarr store. Type: dataset. Access: `read_only`.
 #' @param array Absolute array path, such as /science/temperature. Type: string. Access: `none`.
-#' @param isel Select and remove an axis: dimension=index. May be repeated. Selections run in this order: --isel, --slice, --isel-axis, --slice-axis, then --transpose, regardless of their order on the command line. Type: string. Access: `none`.
-#' @param slice Positive-stride range after indexing: dimension=start,count\[,step\]. May be repeated. Type: string. Access: `none`.
-#' @param isel_axis Select/remove a zero-based axis after all named selections and earlier --isel-axis entries: axis=index. Useful for repeated names. Type: string. Access: `none`.
-#' @param slice_axis Slice a zero-based axis after all indexing: axis=start,count\[,step\]. Type: string. Access: `none`.
+#' @param isel Select and remove an axis: dimension=index. May be repeated. Selections run in this order: --isel, --slice, --isel-axis, --slice-axis, then --transpose, regardless of their order on the command line. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param slice Positive-stride range after indexing: dimension=start,count\[,step\]. May be repeated. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param isel_axis Select/remove a zero-based axis after all named selections and earlier --isel-axis entries: axis=index. Useful for repeated names. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param slice_axis Slice a zero-based axis after all indexing: axis=start,count\[,step\]. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param max_elements Maximum JSON element count; 0 explicitly permits an unlimited selection. Type: integer. Default: `1000000`. Access: `none`.
-#' @param transpose Reorder all remaining dimensions, by their comma-separated names. Type: string. Access: `none`.
+#' @param transpose Reorder all remaining dimensions, by their comma-separated names. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_multidim
 #' @seealso [terrio_run()]

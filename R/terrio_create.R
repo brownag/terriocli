@@ -12,12 +12,12 @@
 #' @param format The output format's short name. By default, chosen from the output's extension. Type: string. Access: `none`.
 #' @param schema An OGR_SCHEMA document, or a file holding one (as `terrio export-schema` writes). Type: dataset. Access: `read_only`.
 #' @param like Use the layers of this dataset as templates (their fields, geometry types and CRSs). Type: dataset. Access: `read_only`.
-#' @param layer The template layers of --like or --schema (repeat for several). By default, every layer. Type: string. Access: `none`.
+#' @param layer The template layers of --like or --schema (repeat for several). By default, every layer. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param output_layer The layer name (a single layer; required without --like or --schema). Type: string. Access: `none`.
 #' @param geometry_type The geometry type: GEOMETRY, POINT, LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON or GEOMETRYCOLLECTION (Z, M or ZM suffixes are accepted, not recorded). Type: string. Access: `none`.
 #' @param crs The CRS of the layer. Type: string. Access: `none`.
 #' @param fid The FID column name (GeoPackage). Type: string. Access: `none`.
-#' @param field A field, NAME:TYPE\[(WIDTH\[,PRECISION\])\], TYPE one of INTEGER, INTEGER64, REAL, STRING, DATE, TIME, DATETIME, BINARY (repeat for several). Type: string. Access: `none`.
+#' @param field A field, NAME:TYPE\[(WIDTH\[,PRECISION\])\], TYPE one of INTEGER, INTEGER64, REAL, STRING, DATE, TIME, DATETIME, BINARY (repeat for several). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param update Add the layers to an existing GeoPackage. Type: boolean. Access: `none`.
 #' @param overwrite Replace an existing dataset. Type: boolean. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

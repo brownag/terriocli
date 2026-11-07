@@ -189,3 +189,28 @@ test_that("a suffixed name that also collides still errors", {
   expect_error(.generate_wrappers(.local_generated_fixture(spec), out), "collide")
 })
 
+
+test_that("repeatable arguments document the repeat rule in their @param text", {
+  spec <- fixture_spec()
+  spec$commands[["info"]]$input_arguments <- c(
+    spec$commands[["info"]]$input_arguments,
+    list(
+      .fx_arg("tag", flag = "--tag", repeatable = TRUE, max_count = 2147483647L,
+              description = "Tag to add"),
+      .fx_arg("src", positional = TRUE, position = 1L, repeatable = TRUE,
+              max_count = 2147483647L, description = "Source path"),
+      .fx_arg("mode", flag = "--mode", description = "Single mode")
+    )
+  )
+  out <- withr::local_tempdir()
+  .generate_wrappers(.local_generated_fixture(spec), out)
+  txt <- readLines(file.path(out, "terrio_info.R"), warn = FALSE)
+  param <- function(formal) {
+    grep(sprintf("^#' @param %s ", formal), txt, value = TRUE)
+  }
+  repeat_flag <- "Repeatable: pass a vector; each value is passed as its own flag."
+  repeat_arg <- "Repeatable: pass a vector; each value is passed as its own argument."
+  expect_true(grepl(repeat_flag, param("tag"), fixed = TRUE))
+  expect_true(grepl(repeat_arg, param("src"), fixed = TRUE))
+  expect_false(grepl("Repeatable:", param("mode"), fixed = TRUE))
+})

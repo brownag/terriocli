@@ -10,9 +10,9 @@
 #'
 #' @param input The input vector dataset. Type: dataset. Access: `read_only`.
 #' @param output The output directory. Type: dataset. Access: `create_or_overwrite`.
-#' @param layer Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: `none`.
+#' @param layer Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param format The output format's short name. By default, the input's format. Type: string. Access: `none`.
-#' @param field Partition on this field (repeat for nested partitions): String or Integer fields, or OGR_GEOMETRY for the geometry type. Type: string. Access: `none`.
+#' @param field Partition on this field (repeat for nested partitions): String or Integer fields, or OGR_GEOMETRY for the geometry type. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param scheme hive (field=value directories) or flat (files named from the field values). Type: string. Default: `hive`. Access: `none`.
 #' @param pattern The file name pattern, with \{LAYER_NAME\}, \{FIELD_VALUE\} and one %d part number ("part_%010d" for hive, "\{LAYER_NAME\}_\{FIELD_VALUE\}_%010d" for flat). Type: string. Access: `none`.
 #' @param feature_limit The most features per file. Type: integer. Access: `none`.

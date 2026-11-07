@@ -17,7 +17,7 @@
 #' @param band Band to contour, from 1. Type: integer. Default: `1`. Access: `none`.
 #' @param interval Positive elevation interval. Supply an interval or fixed levels. Type: real. Access: `none`.
 #' @param offset Offset for interval levels. Type: real. Default: `0`. Access: `none`.
-#' @param levels Fixed elevation levels, comma-separated. Can be combined with an interval. Type: real. Access: `none`.
+#' @param levels Fixed elevation levels, comma-separated. Can be combined with an interval. Type: real. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param field Elevation field name. Type: string. Default: `ELEV`. Access: `none`.
 #' @param opt_3d Include elevation in each vertex's Z coordinate. Type: boolean. Access: `none`. Terrio argument `3d`.
 #' @param nodata Override the input nodata value. Type: real. Access: `none`.

@@ -8,7 +8,7 @@
 #'
 #' Idempotent: no.
 #'
-#' @param arguments Steps separated by !. Supported: read, filter, select, clip, resize, reproject, set-type, buffer, simplify, segmentize, swap-xy, dissolve, as-features, rasterize, materialize and write. Quote expressions as one argument. Type: string. Access: `none`.
+#' @param arguments Steps separated by !. Supported: read, filter, select, clip, resize, reproject, set-type, buffer, simplify, segmentize, swap-xy, dissolve, as-features, rasterize, materialize and write. Quote expressions as one argument. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param load Load a .gdalg.json definition instead of supplying steps. Executes the definition's write and overwrite options, including named checkpoints. Type: dataset. Access: `read_only`.
 #' @param input_kind Explicit input family: auto, raster or vector. Type: string. Access: `none`.
 #' @param overwrite Replace the final output if it exists. Also available on each write step. Type: boolean. Access: `none`.

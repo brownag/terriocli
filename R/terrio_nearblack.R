@@ -11,7 +11,7 @@
 #' @param input The input raster (normally of Byte bands). Type: dataset. Access: `conditional_update`.
 #' @param output The output path (a new Byte raster). Without it, --update updates the input in place. Type: dataset. Access: `create_or_overwrite`.
 #' @param update Update the input in place (a local GeoTIFF), rather than writing a new raster. Type: boolean. Access: `none`.
-#' @param color A collar color: black, white, or a value per non-alpha band (r,g,b). Repeatable. Type: string. Access: `none`.
+#' @param color A collar color: black, white, or a value per non-alpha band (r,g,b). Repeatable. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param white Search for nearly white pixels, set to 255 (nearblack's -white). Type: boolean. Access: `none`.
 #' @param color_threshold How far from the colors values can be and still be part of the collar. Type: integer. Default: `15`. Access: `none`.
 #' @param pixel_distance How many consecutive non-collar pixels the search inwards goes past. Type: integer. Default: `2`. Access: `none`.
@@ -22,7 +22,7 @@
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster
 #' @seealso [terrio_run()]

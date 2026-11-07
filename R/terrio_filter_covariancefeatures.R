@@ -13,8 +13,8 @@
 #' @param a_srs Assign this CRS to the points, without reprojecting (when the file has none or a wrong one). Type: string. Access: `none`.
 #' @param bounds Keep the points in these bounds, in the input's CRS. Type: real. Access: `none`.
 #' @param z_range Keep the points with z in this range. Type: real. Access: `none`.
-#' @param class Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: `none`.
-#' @param returns Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: `none`.
+#' @param class Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param returns Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param max_level COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: `none`.
 #' @param resolution COPC and EPT: read the octree levels needed for this point spacing. Type: real. Access: `none`.
 #' @param max_points Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: integer. Access: `none`.
@@ -22,7 +22,7 @@
 #' @param las_version The output LAS version, such as 1.2 or 1.4. By default, the input's, raised as the point format needs. Type: string. Access: `none`.
 #' @param scale The scale of the stored X, Y and Z. Type: real. Access: `none`.
 #' @param offset The offset of the stored X, Y and Z. Type: real. Access: `none`.
-#' @param dims For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: `none`.
+#' @param dims For vector, PLY and E57 outputs, the dimensions written (comma-separated). All by default. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param ply_encoding PLY outputs: ascii (the default, as PDAL's), binary_little_endian or binary_big_endian. Type: string. Access: `none`.
 #' @param ply_precision PLY ASCII outputs: the digits after the decimal point of floats (by default, as many as needed to read the same values back). Type: integer. Access: `none`.
 #' @param ept_data_type EPT outputs: how the nodes' points are stored: laszip (the default, as Entwine), binary or zstandard. Type: string. Access: `none`.
@@ -32,7 +32,7 @@
 #' @param radius Take the points within this radius instead of the nearest. Type: real. Access: `none`.
 #' @param min_k With a radius, the fewest points (itself included) of a neighbourhood computed. Type: integer. Default: `3`. Access: `none`.
 #' @param knn The neighbours of each point. Type: integer. Default: `10`. Access: `none`.
-#' @param feature_set The features (comma-separated): Dimensionality (Linearity, Planarity, Scattering and Verticality), All, or Linearity, Planarity, Scattering, Verticality, Omnivariance, Anisotropy, Eigenentropy, EigenvalueSum, SurfaceVariation, DemantkeVerticality, Density. Type: string. Default: `Dimensionality`. Access: `none`.
+#' @param feature_set The features (comma-separated): Dimensionality (Linearity, Planarity, Scattering and Verticality), All, or Linearity, Planarity, Scattering, Verticality, Omnivariance, Anisotropy, Eigenentropy, EigenvalueSum, SurfaceVariation, DemantkeVerticality, Density. Type: string. Default: `Dimensionality`. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param mode How the eigenvalues are scaled: raw, sqrt or normalized. Type: string. Default: `sqrt`. Access: `none`.
 #' @param optimized Use each point's OptimalKNN nearest points. Type: boolean. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

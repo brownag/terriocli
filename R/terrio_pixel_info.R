@@ -9,13 +9,13 @@
 #' Idempotent: yes.
 #'
 #' @param input The raster to query. Type: dataset. Access: `read_only`.
-#' @param xy Positions: column and line (or X and Y with --position-crs), as `X Y` pairs or `X,Y`. Read from standard input (an `X Y` pair per line, with any text after it reported as extra input) when neither these nor --position-dataset are given. Type: string. Access: `none`.
-#' @param position A position, `X,Y` (repeat for several). Type: string. Access: `none`.
+#' @param xy Positions: column and line (or X and Y with --position-crs), as `X Y` pairs or `X,Y`. Read from standard input (an `X Y` pair per line, with any text after it reported as extra input) when neither these nor --position-dataset are given. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own argument.
+#' @param position A position, `X,Y` (repeat for several). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param position_crs What positions are in: `pixel` (column, line; the default), `dataset` (the raster's CRS) or a CRS (`EPSG:4326`, `WGS84`, WKT...), X being the longitude or easting. For --position-dataset, the layer's CRS by default. Type: string. Access: `none`.
 #' @param position_dataset A vector dataset whose points (or the centroids of other geometries) are the positions. Type: dataset. Access: `read_only`.
 #' @param layer The layer of --position-dataset (required when it has several). Type: string. Access: `none`.
-#' @param include_field Fields of --position-dataset copied to the output: names, `ALL` (the default) or `NONE`. Type: string. Access: `none`.
-#' @param band Bands to query, from 1 (repeat, or comma-separated). By default, all bands. Type: integer. Access: `none`.
+#' @param include_field Fields of --position-dataset copied to the output: names, `ALL` (the default) or `NONE`. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param band Bands to query, from 1 (repeat, or comma-separated). By default, all bands. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param overview Query this overview (from 0) instead of full resolution; positions stay full-resolution. Type: integer. Access: `none`.
 #' @param resampling nearest (the default), bilinear, cubic or cubicspline. Type: string. Default: `nearest`. Access: `none`.
 #' @param promote_pixel_value_to_z Put the pixel value as the Z of GeoJSON points (a single band). Type: boolean. Access: `none`.

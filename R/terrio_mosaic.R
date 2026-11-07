@@ -8,14 +8,14 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param input The input rasters, then the output path. A `.vrt` output is a virtual mosaic referencing the inputs, as `gdalbuildvrt` writes. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`.
+#' @param input The input rasters, then the output path. A `.vrt` output is a virtual mosaic referencing the inputs, as `gdalbuildvrt` writes. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param resolution The resolution: highest, lowest, average, or user (with `--tr`). Type: string. Default: `average`. Access: `none`.
 #' @param tr The output resolution (implies `--resolution user`). Type: real. Access: `none`.
 #' @param te The output extent. Type: real. Access: `none`.
 #' @param tap Align the extent on multiples of the resolution. Type: boolean. Access: `none`.
 #' @param separate Put each input in its own band instead of mosaicking them. Type: boolean. Access: `none`.
-#' @param band A band to use, from 1; repeat for several. Type: integer. Access: `none`.
+#' @param band A band to use, from 1; repeat for several. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param nodata Ignore input pixels with this value and use it as the output nodata. Type: string. Access: `none`.
 #' @param srcnodata Ignore input pixels with these values (or `none` to ignore the inputs' nodata). Type: string. Access: `none`.
 #' @param dstnodata The output nodata (or `none`). By default, the inputs'. Type: string. Access: `none`.
@@ -25,7 +25,7 @@
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster
 #' @seealso [terrio_run()]

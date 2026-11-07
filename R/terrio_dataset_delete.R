@@ -8,7 +8,7 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param inputs Datasets to remove, including owned companions; VRT source assets are retained. Type: dataset. Access: `destructive_fs`.
+#' @param inputs Datasets to remove, including owned companions; VRT source assets are retained. Type: dataset. Access: `destructive_fs`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param input_format Restrict the input driver. Type: string. Access: `none`.
 #' @param json Emit one report per dataset as JSON. Type: boolean. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

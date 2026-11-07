@@ -10,14 +10,14 @@
 #'
 #' @param input The input vector dataset. Type: dataset. Access: `read_only`.
 #' @param output The output vector dataset. Type: dataset. Access: `create_or_overwrite`.
-#' @param layer Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: `none`.
+#' @param layer Read only this layer (repeat to choose multiple layers). By default, every layer. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param format The output format's short name. By default, chosen from the output's extension. Type: string. Access: `none`.
 #' @param nln The output layer name (requires a single input layer). Type: string. Access: `none`.
 #' @param append Append features to layers of the same name in an existing GeoPackage. Type: boolean. Access: `none`.
 #' @param overwrite Replace layers of the same name in an existing output, keeping other GeoPackage layers. Type: boolean. Access: `none`.
-#' @param raster An input raster (repeat for multiple rasters). Each raster is loaded into memory. Type: dataset. Access: `read_only`.
-#' @param band Bands from every raster, from 1, comma-separated. By default, band 1. Type: integer. Default: `1`. Access: `none`.
-#' @param prefix Output field prefix, one per --raster in the same order. By default, its file stem. Base field names are PREFIX_bN; zonal statistics append the statistic name. Type: string. Access: `none`.
+#' @param raster An input raster (repeat for multiple rasters). Each raster is loaded into memory. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param band Bands from every raster, from 1, comma-separated. By default, band 1. Type: integer. Default: `1`. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param prefix Output field prefix, one per --raster in the same order. By default, its file stem. Base field names are PREFIX_bN; zonal statistics append the statistic name. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param t_srs Reproject the output points or polygons after analysis (requires an input CRS). Type: string. Access: `none`.
 #' @param decimal_places Round newly computed values to this many decimal places (0-15); counts stay integers. Type: integer. Access: `none`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

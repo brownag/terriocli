@@ -8,9 +8,9 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param inputs Input netCDF/HDF5 files or Zarr stores, in priority order (last wins). Type: dataset. Access: `read_only`.
+#' @param inputs Input netCDF/HDF5 files or Zarr stores, in priority order (last wins). Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output New .nc file or .zarr store; must not exist. Type: dataset. Access: `create_or_overwrite`.
-#' @param array Array name or full path to mosaic; repeat to select several arrays. Type: string. Access: `none`.
+#' @param array Array name or full path to mosaic; repeat to select several arrays. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_multidim
 #' @seealso [terrio_run()]

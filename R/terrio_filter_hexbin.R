@@ -13,8 +13,8 @@
 #' @param a_srs Assign this CRS to the points (when the file has none or a wrong one). Type: string. Access: `none`.
 #' @param bounds Keep the points in these bounds, in the input's CRS. Type: real. Access: `none`.
 #' @param z_range Keep the points with z in this range. Type: real. Access: `none`.
-#' @param class Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: `none`.
-#' @param returns Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: `none`.
+#' @param class Keep the points of these classifications (comma-separated, such as 2,6). Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param returns Keep these returns of each pulse (comma-separated): first, last, intermediate, only. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param max_level COPC and EPT: read down to this octree level (0 is the root). Type: integer. Access: `none`.
 #' @param resolution COPC and EPT: read the octree levels needed for this point spacing. Type: real. Access: `none`.
 #' @param max_points Read at most about this many points: COPC and EPT down to the deepest level that fits, others by keeping every n-th point. Type: integer. Access: `none`.

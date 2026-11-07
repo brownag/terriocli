@@ -8,21 +8,21 @@
 #'
 #' Idempotent: no.
 #'
-#' @param input Input datasets/directories followed by the output. `@FILE` reads input paths. Type: dataset. Access: `read_only`.
+#' @param input Input datasets/directories followed by the output. `@FILE` reads input paths. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param format Output vector format (otherwise inferred from the filename). Type: string. Access: `none`.
 #' @param output_layer Output layer name. Raster: output basename; vector: tileindex. Type: string. Access: `none`.
 #' @param location_name Field containing source locations. Type: string. Default: `location`. Access: `none`.
 #' @param absolute_path Store absolute local source paths. Type: boolean. Access: `none`.
 #' @param recursive Scan subdirectories too. Type: boolean. Access: `none`.
-#' @param filename_filter Filename pattern (* and ?) for directory entries, repeatable. Type: string. Access: `none`.
+#' @param filename_filter Filename pattern (* and ?) for directory entries, repeatable. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param output_crs Target CRS (warped raster extent or transformed vector corners). Type: string. Access: `none`.
 #' @param source_crs_field_name Add a field containing each original source CRS. Type: string. Access: `none`.
 #' @param source_crs_format auto, WKT, EPSG or PROJ. Type: string. Default: `auto`. Access: `none`.
-#' @param metadata Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable. Type: string. Access: `none`.
+#' @param metadata Layer metadata KEY=VALUE (GeoPackage/FlatGeobuf), repeatable. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param overwrite Atomically replace a single-file output. Multi-file formats need a new basename. Type: boolean. Access: `none`.
-#' @param source_layer_name Select layers with these names across the inputs, repeatable. Type: string. Access: `none`.
-#' @param source_layer_index Add original zero-based source layer numbers, repeatable. Type: integer. Access: `none`.
+#' @param source_layer_name Select layers with these names across the inputs, repeatable. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param source_layer_index Add original zero-based source layer numbers, repeatable. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param accept_different_crs Accept differing source CRSs without reprojection. Type: boolean. Access: `none`.
 #' @param accept_different_schemas Accept differing source field schemas. Type: boolean. Access: `none`.
 #' @param dataset_name_only Omit the comma and layer index from locations. Type: boolean. Access: `none`.

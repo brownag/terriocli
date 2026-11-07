@@ -11,8 +11,8 @@
 #' @param input The input raster. Type: dataset. Access: `read_only`.
 #' @param output The output path. Type: dataset. Access: `create_or_overwrite`.
 #' @param band The band to filter, from 1. By default every band is filtered. Type: integer. Access: `none`.
-#' @param kernel A kernel: u, v, edge1, edge2, sharpen, gaussian, unsharp-masking, equal, or a matrix such as \[\[0,1,0\],\[1,1,1\],\[0,1,0\]\] (rows in order). Repeat for several output bands per input band. Type: string. Access: `none`.
-#' @param method How weighted neighbours are combined: sum, mean, min, max, stddev, median or mode. Once for every kernel, or once per kernel. By default sum for kernels whose coefficients sum to zero (u, v, edge1, edge2), mean for others. Type: string. Access: `none`.
+#' @param kernel A kernel: u, v, edge1, edge2, sharpen, gaussian, unsharp-masking, equal, or a matrix such as \[\[0,1,0\],\[1,1,1\],\[0,1,0\]\] (rows in order). Repeat for several output bands per input band. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
+#' @param method How weighted neighbours are combined: sum, mean, min, max, stddev, median or mode. Once for every kernel, or once per kernel. By default sum for kernels whose coefficients sum to zero (u, v, edge1, edge2), mean for others. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param size The neighbourhood size: an odd number from 3 to 99 (any for equal; 3 or 5 for gaussian; 5 for unsharp-masking; 3 for the other named kernels). Type: integer. Access: `none`.
 #' @param ot The output data type (Float64 by default). Type: string. Default: `Float64`. Access: `none`.
 #' @param nodata The output nodata value: a number, nan, inf, -inf or none. By default the input band's. Type: string. Access: `none`.
@@ -20,7 +20,7 @@
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster
 #' @seealso [terrio_run()]

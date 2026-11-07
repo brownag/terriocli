@@ -9,7 +9,7 @@
 #' Idempotent: no.
 #'
 #' @param input The input vector dataset. Type: dataset. Access: `read_only`.
-#' @param layer Only these layers (repeat for several). By default, every layer. Type: string. Access: `none`.
+#' @param layer Only these layers (repeat for several). By default, every layer. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param overwrite Replace an existing schema output. Type: boolean. Access: `none`.
 #' @param output Write the schema to this file instead of standard output. Type: dataset. Access: `create_or_overwrite`.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.

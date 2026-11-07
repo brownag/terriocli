@@ -14,7 +14,7 @@
 #' @param zfield Take the values from this field rather than from the geometries' Z. Type: string. Access: `none`.
 #' @param zoffset Add this to the values (before --zmultiply). Type: real. Default: `0`. Access: `none`.
 #' @param zmultiply Multiply the values by this (after --zoffset). Type: real. Default: `1`. Access: `none`.
-#' @param layer The layers to grid, one band each. Needed when the dataset has several. Type: string. Access: `none`.
+#' @param layer The layers to grid, one band each. Needed when the dataset has several. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param sql Grid the result of "SELECT fields FROM layer \[WHERE ...\]" instead of a layer. Type: string. Access: `none`.
 #' @param where Only grid the features matching this OGR SQL expression. Type: string. Access: `none`.
 #' @param bbox Only grid the points strictly inside this rectangle (gdal_grid's -clipsrc). Type: real. Access: `none`.
@@ -38,7 +38,7 @@
 #' @param compress GeoTIFF/COG compression: NONE, LZW, DEFLATE, ZSTD, PACKBITS, LERC, LERC_DEFLATE, LERC_ZSTD, JXL, JPEG, WEBP. GeoPackage tiles: PNG, JPEG. Type: string. Access: `none`.
 #' @param tile_size GeoTIFF/COG tile size. Type: integer. Access: `none`.
 #' @param bigtiff Write BigTIFF. Type: boolean. Access: `none`.
-#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`.
+#' @param co A creation option, as GDAL names it: `KEY=VALUE` (Zarr: FORMAT=ZARR_V2|ZARR_V3; netCDF: FORMAT=NC|NC2|NC5|NC4|NC4C, COMPRESS=DEFLATE, ZLEVEL=1..9, CHUNKING=YES|NO). Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @return A [new_terrio_job()] object, or a [terrio_pipeline()] when the first input is a job or pipeline.
 #' @family terrio_raster
 #' @seealso [terrio_run()]

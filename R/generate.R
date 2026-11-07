@@ -98,6 +98,11 @@
                                 paste(sprintf("\"%s\"", ch), collapse = ", ")))
     }
     parts <- c(parts, sprintf("Access: `%s`.", a$access_mode))
+    if (isTRUE(a$repeatable)) {
+      unit <- if (isTRUE(a$positional)) "argument" else "flag"
+      parts <- c(parts, sprintf(
+        "Repeatable: pass a vector; each value is passed as its own %s.", unit))
+    }
     if (!identical(a$formal, a$name)) {
       parts <- c(parts, sprintf("Terrio argument `%s`.", a$name))
     }

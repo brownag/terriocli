@@ -10,7 +10,7 @@
 #'
 #' @param input The input raster. Type: dataset. Access: `read_only`.
 #' @param output The output vector dataset. Type: dataset. Access: `create_or_overwrite`.
-#' @param band A band to report, from 1 (repeatable). All bands by default. Type: integer. Access: `none`.
+#' @param band A band to report, from 1 (repeatable). All bands by default. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param geometry_type The geometry of the features: none (an attribute table), point (pixel centres) or polygon (pixel squares). Type: string. Default: `none`. Access: `none`.
 #' @param skip_nodata Leave out the pixels whose first reported band has its nodata value. Type: boolean. Access: `none`.
 #' @param include_xy Add CENTER_X and CENTER_Y fields with the pixel centres. Type: boolean. Access: `none`.

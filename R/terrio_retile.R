@@ -8,7 +8,7 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param inputs Input rasters, in overwrite order (later inputs win). Type: dataset. Access: `read_only`.
+#' @param inputs Input rasters, in overwrite order (later inputs win). Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param tile_size Output tile width and height in pixels. Type: integer. Default: `256`. Access: `none`.
 #' @param overlap No description in terrio help. Type: integer. Default: `0`. Access: `none`.
 #' @param levels Additional recursive pyramid levels. Type: integer. Default: `0`. Access: `none`.
@@ -19,7 +19,7 @@
 #' @param output_type No description in terrio help. Type: string. Access: `none`.
 #' @param resampling No description in terrio help. Type: string. Default: `nearest`. Access: `none`.
 #' @param source_srs No description in terrio help. Type: string. Access: `none`.
-#' @param co Raster writer creation option, NAME=VALUE; repeat as needed. Type: string. Access: `none`.
+#' @param co Raster writer creation option, NAME=VALUE; repeat as needed. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param csv_delimiter No description in terrio help. Type: string. Default: `;`. Access: `none`.
 #' @param tile_index_field No description in terrio help. Type: string. Default: `location`. Access: `none`.
 #' @param max_tiles No description in terrio help. Type: integer. Default: `1000000`. Access: `none`.

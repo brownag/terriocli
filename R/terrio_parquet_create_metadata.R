@@ -8,7 +8,7 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param inputs Explicit partition files in row-group order. Type: dataset. Access: `read_only`.
+#' @param inputs Explicit partition files in row-group order. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param overwrite Replace an existing metadata output. Type: boolean. Access: `none`.
 #' @param json Emit row-group counts, rows, bytes and omitted metadata keys as JSON. Type: boolean. Access: `none`.
 #' @param output Metadata-only output, conventionally named _metadata. Type: dataset. Access: `create_or_overwrite`.
