@@ -46,9 +46,9 @@
 }
 
 # Arguments in formal order: positionals by `position`, then options in
-# .all_args() order. Each entry gains a `formal` field.
+# .cmd_all_args() order. Each entry gains a `formal` field.
 .gen_args <- function(key, usage) {
-  all <- .all_args(usage)
+  all <- .cmd_all_args(usage)
   pos <- Filter(function(a) isTRUE(a$positional), all)
   opt <- Filter(function(a) !isTRUE(a$positional), all)
   if (length(pos) > 0L) {
@@ -64,26 +64,16 @@
   lapply(seq_along(args), function(i) c(args[[i]], list(formal = formals_[[i]])))
 }
 
-# Base wrapper name for a spec key.
-.gen_fn_name <- function(key) {
-  paste0("terrio_", gsub("[- ]", "_", key))
-}
-
-# TRUE when `fn` is bound in `ns` to a function that is not a generated
-# wrapper. Non-function bindings and absent names are not taken.
-.gen_taken <- function(fn, ns) {
-  if (!fn %in% ls(ns, all.names = TRUE)) {
-    return(FALSE)
-  }
-  f <- get(fn, envir = ns)
-  is.function(f) && !any(grepl(".terrio_call", deparse(body(f)), fixed = TRUE))
+# TRUE when `fn` is one of the hand-written wrapper names (D-54).
+.gen_taken <- function(fn) {
+  fn %in% .reserved_wrapper_names()
 }
 
 # The whole wrapper file for one command, as a character vector.
 .gen_render <- function(key, usage, meta, fn = NULL, renamed_from = NULL) {
   args <- .gen_args(key, usage)
   if (is.null(fn)) {
-    fn <- .gen_fn_name(key)
+    fn <- .cmd_fn_name(key)
   }
 
   dataset <- Filter(function(a) identical(a$type, "dataset"), args)
@@ -185,22 +175,21 @@
   keep <- !vapply(spec$commands, is_group, logical(1)) & !keys %in% c("help", "mcp")
   keys <- keys[unname(keep)]
 
-  fn_names <- unname(vapply(keys, .gen_fn_name, character(1)))
+  fn_names <- unname(vapply(keys, .cmd_fn_name, character(1)))
   if (anyDuplicated(fn_names) > 0L) {
     stop("Generated wrapper names collide.", call. = FALSE)
   }
 
   # A name held by a hand-written function is suffixed with `_cmd`, applied per
   # collision; the spec key (and so .terrio_call()) is unchanged.
-  ns <- environment(.generate_wrappers)
   renamed_from <- rep(NA_character_, length(fn_names))
   for (i in seq_along(fn_names)) {
     fn <- fn_names[[i]]
-    if (!.gen_taken(fn, ns)) {
+    if (!.gen_taken(fn)) {
       next
     }
     suffixed <- paste0(fn, "_cmd")
-    if (.gen_taken(suffixed, ns)) {
+    if (.gen_taken(suffixed)) {
       stop(sprintf("Generated wrapper '%s' collides with an existing function; '%s' is also taken.",
                    fn, suffixed), call. = FALSE)
     }

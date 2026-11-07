@@ -145,15 +145,18 @@ test_that("a formal clash stops generation", {
   spec
 }
 
-test_that("only hand-written functions make a bound name taken", {
-  env <- new.env(parent = emptyenv())
-  env$terrio_plain <- function() 1
-  env$terrio_generated <- function() .terrio_call("x", list())
-  env$terrio_value <- 1
-  expect_true(.gen_taken("terrio_plain", env))
-  expect_false(.gen_taken("terrio_generated", env))
-  expect_false(.gen_taken("terrio_value", env))
-  expect_false(.gen_taken("terrio_absent", env))
+test_that("only the reserved hand-written wrapper names are taken", {
+  expect_true(.gen_taken("terrio_pipeline"))
+  expect_true(.gen_taken("terrio_run"))
+  expect_true(.gen_taken("terrio_bin"))
+  expect_false(.gen_taken("terrio_warp"))
+  expect_false(.gen_taken("terrio_pipeline_cmd"))
+  expect_false(.gen_taken("terrio_absent"))
+})
+
+test_that("the reserved set is the eleven hand-written wrapper names", {
+  expect_length(.reserved_wrapper_names(), 11L)
+  expect_true(all(startsWith(.reserved_wrapper_names(), "terrio_")))
 })
 
 test_that("a colliding key is written under a _cmd name and keeps its spec key", {
@@ -186,13 +189,3 @@ test_that("a suffixed name that also collides still errors", {
   expect_error(.generate_wrappers(.local_generated_fixture(spec), out), "collide")
 })
 
-test_that("a hand-written suffixed name still errors", {
-  taken <- c("terrio_pipeline", "terrio_pipeline_cmd")
-  local_mocked_bindings(.gen_taken = function(fn, ns) fn %in% taken)
-  out <- withr::local_tempdir()
-  expect_error(
-    .generate_wrappers(.local_generated_fixture(.colliding_fixture()), out),
-    "'terrio_pipeline_cmd' is also taken",
-    fixed = TRUE
-  )
-})

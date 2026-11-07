@@ -2,11 +2,6 @@
 # binary is needed. Operates on one command's Usage object (see
 # docs/spec-format.md) and a named list of the call's argument values.
 
-# All arguments of a command, across the three buckets.
-.usage_args <- function(usage) {
-  c(usage$input_arguments, usage$output_arguments, usage$input_output_arguments)
-}
-
 # Archive members (`archive.zip!member`) are judged by the part before `!`.
 .local_part <- function(x) {
   sub("!.*$", "", x)
@@ -106,7 +101,7 @@ validate_access_intent <- function(usage,
   idempotent <- isTRUE(usage$semantics$idempotent)
   backup_targets <- character(0)
 
-  for (arg in .usage_args(usage)) {
+  for (arg in .cmd_all_args(usage)) {
     if (identical(arg$access_mode, "none")) next
     values <- args[[arg$name]]
     if (is.null(values)) next

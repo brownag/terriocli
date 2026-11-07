@@ -1,14 +1,5 @@
 # Agent tool schemas: MCP and OpenAI function-calling shapes built from the spec.
 
-.schema_name <- function(command) {
-  paste0("terrio_", gsub("[- ]", "_", command))
-}
-
-# Group parents (filter, vsi, lineref) carry subalgorithms and no arguments.
-.is_group <- function(usage) {
-  length(usage$subalgorithms) > 0L || is.null(usage$family)
-}
-
 .schema_type <- function(type) {
   switch(type,
     integer = "integer",
@@ -55,7 +46,7 @@
 }
 
 .schema_input <- function(usage) {
-  args <- .all_args(usage)
+  args <- .cmd_all_args(usage)
   props <- lapply(args, .schema_prop)
   names(props) <- vapply(args, function(a) a$name, character(1))
   if (length(props) == 0L) props <- structure(list(), names = character(0))
@@ -90,10 +81,10 @@
 terrio_tool_schema <- function(command, provider = c("mcp", "openai")) {
   provider <- match.arg(provider)
   usage <- terrio_spec(command)
-  if (.is_group(usage)) {
+  if (.cmd_is_group(usage)) {
     stop(sprintf("'%s' is a command group, not a tool", command), call. = FALSE)
   }
-  name <- .schema_name(command)
+  name <- .cmd_mcp_name(command)
   input <- .schema_input(usage)
   sem <- usage$semantics
   description <- .schema_description(usage, provider)
@@ -131,7 +122,7 @@ terrio_tool_schemas <- function(provider = c("mcp", "openai"), commands = NULL) 
   if (is.null(commands)) {
     commands <- names(.terrio_registry()$commands)
   }
-  commands <- Filter(function(cmd) !.is_group(terrio_spec(cmd)), commands)
+  commands <- Filter(function(cmd) !.cmd_is_group(terrio_spec(cmd)), commands)
   lapply(commands, terrio_tool_schema, provider = provider)
 }
 

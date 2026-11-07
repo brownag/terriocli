@@ -65,6 +65,15 @@ test_that("vsi delete maps to a terrio_ name with underscores", {
   expect_equal(terrio_tool_schema("vsi delete")$name, "terrio_vsi_delete")
 })
 
+test_that("the pipeline command's MCP name is terrio_pipeline_cmd", {
+  spec <- fixture_spec()
+  spec$commands$pipeline <- spec$commands$warp
+  .local_fixture_spec(spec = spec)
+  expect_equal(terrio_tool_schema("pipeline")$name, "terrio_pipeline_cmd")
+  expect_equal(terrio_tool_schema("pipeline", provider = "openai")$name,
+               "terrio_pipeline_cmd")
+})
+
 test_that("OpenAI form folds annotations into the description", {
   .local_fixture_spec()
   tool <- terrio_tool_schema("rename-layer", provider = "openai")

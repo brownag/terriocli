@@ -28,11 +28,6 @@
   )
 }
 
-# All arguments of a usage: input, output, then input_output buckets.
-.all_args <- function(usage) {
-  c(usage$input_arguments, usage$output_arguments, usage$input_output_arguments)
-}
-
 #' Look Up One terrio Command in the Spec
 #'
 #' @param command Command key after `terrio`, space-separated, e.g. `"warp"`
