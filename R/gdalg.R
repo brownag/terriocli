@@ -23,16 +23,6 @@
   stop(errorCondition(msg, class = "terriocli_gdalg_error"))
 }
 
-# The source of a pipeline: lowest-position positional input of type dataset.
-.gdalg_source_arg <- function(usage) {
-  ins <- Filter(function(a) isTRUE(a$positional) && identical(a$type, "dataset"),
-                usage$input_arguments)
-  if (length(ins) == 0L) {
-    return(NULL)
-  }
-  ins[[which.min(vapply(ins, function(a) as.numeric(a$position), numeric(1)))]]
-}
-
 # Tokens for one supplied argument, given its map value (a flag, "@positional",
 # or NULL). Booleans emit the flag only when TRUE. Values are comma-joined.
 .gdalg_arg_tokens <- function(flag, value, name, command) {
@@ -55,8 +45,10 @@
 # its args is supplied.
 .gdalg_job_steps <- function(command, usage, args, entry) {
   args <- as.list(args)
+  # The source is input-only (ruling 1): an in-place-only step has no source.
+  src <- .cmd_lowest_positional(usage$input_arguments, dataset = TRUE)
   skip <- c(
-    if (!is.null(.gdalg_source_arg(usage))) .gdalg_source_arg(usage)$name,
+    if (!is.null(src)) src$name,
     vapply(c(usage$output_arguments, usage$input_output_arguments),
            function(a) a$name, character(1))
   )
@@ -149,7 +141,7 @@ as_gdalg_json <- function(pipeline, file = NULL) {
     steps <- c(steps, .gdalg_job_steps(job$command, job$spec, job$args, entry))
   }
 
-  src <- .gdalg_source_arg(jobs[[1]]$spec)
+  src <- .cmd_lowest_positional(jobs[[1]]$spec$input_arguments, dataset = TRUE)
   source_value <- if (!is.null(src)) jobs[[1]]$args[[src$name]] else NULL
   if (is.null(source_value)) {
     stop("The first step needs an input dataset to export as GDALG.", call. = FALSE)

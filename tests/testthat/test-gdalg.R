@@ -180,3 +180,19 @@ test_that("GDAL reads the exported dem hillshade GDALG", {
   res <- processx::run("gdal", c("raster", "info", path), error_on_status = FALSE)
   expect_equal(res$status, 0L)
 })
+
+test_that("a pipeline exports the same .gdalg.json as before the Command move (D-52 parity)", {
+  .local_fixture_spec()
+  p <- terrio_pipeline(
+    new_terrio_job("warp", list(input = "in.tif", t_srs = "EPSG:4326")),
+    new_terrio_job("translate", list(ot = "Float32"))
+  )
+  expected <- paste0(
+    "{\n",
+    "  \"type\": \"gdal_streamed_alg\",\n",
+    "  \"command_line\": \"gdal raster pipeline read in.tif ! reproject --dst-crs EPSG:4326 ! set-type --ot Float32\",\n",
+    "  \"relative_paths_relative_to_this_file\": false\n",
+    "}"
+  )
+  expect_identical(as_gdalg_json(p), expected)
+})

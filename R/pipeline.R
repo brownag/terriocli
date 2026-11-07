@@ -2,28 +2,6 @@
 # the next step's first positional input. A piped step keeps that input unset
 # in its job args and is marked in `piped`; the wiring happens in .plan_pipeline().
 
-# The lowest-position positional dataset input, or NULL. Non-dataset
-# positionals (e.g. dem's `mode`) are skipped, so the previous output is never
-# wired into them.
-.pipe_input_arg <- function(spec) {
-  ins <- Filter(function(a) isTRUE(a$positional) && identical(a$type, "dataset"),
-                spec$input_arguments)
-  if (length(ins) == 0L) {
-    return(NULL)
-  }
-  ins[[which.min(vapply(ins, function(a) as.numeric(a$position), numeric(1)))]]
-}
-
-# The first positional of the output (then in-place) arguments, or NULL.
-.pipe_output_arg <- function(spec) {
-  for (a in c(spec$output_arguments, spec$input_output_arguments)) {
-    if (isTRUE(a$positional)) {
-      return(a)
-    }
-  }
-  NULL
-}
-
 .new_pipeline <- function(steps, piped) {
   structure(list(steps = steps, piped = piped), class = "terrio_pipeline")
 }
@@ -37,7 +15,7 @@
       stop(sprintf("Step %d ('%s') mutates in-place and cannot be an intermediate pipeline node.",
                    i, cmd), call. = FALSE)
     }
-    if (i < n && p$piped[i + 1L] && is.null(.pipe_output_arg(p$steps[[i]]$spec))) {
+    if (i < n && p$piped[i + 1L] && is.null(.cmd_primary_output(p$steps[[i]]$spec))) {
       stop(errorCondition(
         sprintf("Step %d ('%s') has no output to pass to the next step.", i, cmd),
         class = "terriocli_pipeline_error"
@@ -51,7 +29,7 @@
 # input extends a pipeline; anything else builds a plain job.
 .terrio_call <- function(command, args = list()) {
   spec <- terrio_spec(command)
-  a <- .pipe_input_arg(spec)
+  a <- .cmd_primary_input(spec)
   up <- if (!is.null(a)) args[[a$name]] else NULL
   if (!inherits(up, c("terrio_job", "terrio_pipeline"))) {
     return(new_terrio_job(command, args))
@@ -82,7 +60,7 @@ terrio_pipeline <- function(...) {
   }
   piped <- rep(FALSE, length(steps))
   for (i in seq_along(steps)[-1L]) {
-    a <- .pipe_input_arg(steps[[i]]$spec)
+    a <- .cmd_primary_input(steps[[i]]$spec)
     if (!is.null(a) && is.null(steps[[i]]$args[[a$name]])) {
       piped[i] <- TRUE
     }
@@ -105,11 +83,11 @@ terrio_pipeline <- function(...) {
   prev_out <- NULL
   for (i in seq_len(n)) {
     job <- jobs[[i]]
-    in_arg <- .pipe_input_arg(job$spec)
+    in_arg <- .cmd_primary_input(job$spec)
     if (p$piped[i]) {
       job$args[[in_arg$name]] <- prev_out
     }
-    out_arg <- .pipe_output_arg(job$spec)
+    out_arg <- .cmd_primary_output(job$spec)
     if (!is.null(out_arg) && is.null(job$args[[out_arg$name]])) {
       in_val <- job$args[[in_arg$name]]
       if (!is.null(in_val)) {
@@ -173,7 +151,7 @@ terrio_run.terrio_pipeline <- function(x,
     job <- jobs[[i]]
     args <- job$args
     if (x$piped[i]) {
-      args[[.pipe_input_arg(job$spec)$name]] <- NULL
+      args[[.cmd_primary_input(job$spec)$name]] <- NULL
     }
     validate_access_intent(usage = job$spec, args = args,
                            allow_update = .allow_update,
@@ -188,10 +166,11 @@ terrio_run.terrio_pipeline <- function(x,
       results[[i]] <- .new_terrio_result(terrio_command_line(job), NA_integer_, "", "",
                                          .job_outputs(job), character(0), NULL)
     } else {
+      # A piped input is a pipeline-owned tempfile (D-51): no backup.
       results[[i]] <- terrio_run(job,
                                  .allow_update = .allow_update,
                                  .overwrite = overwrite_for(i),
-                                 .backup = .backup,
+                                 .backup = if (isTRUE(x$piped[i])) FALSE else .backup,
                                  dry_run = FALSE,
                                  echo = echo)
     }

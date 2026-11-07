@@ -27,30 +27,9 @@
                path, ext), call. = FALSE)
 }
 
-# Positional output arg with the lowest position, from the output bucket
-# and then the input_output bucket. NULL when the command has none.
-.first_output_arg <- function(usage) {
-  outs <- Filter(function(a) isTRUE(a$positional),
-                 c(usage$output_arguments, usage$input_output_arguments))
-  if (length(outs) == 0L) {
-    return(NULL)
-  }
-  outs[[which.min(vapply(outs, function(a) as.numeric(a$position), numeric(1)))]]
-}
-
-# Positional dataset input arg with the lowest position (skips e.g. dem `mode`).
-.first_input_arg <- function(usage) {
-  ins <- Filter(function(a) isTRUE(a$positional) && identical(a$type, "dataset"),
-                usage$input_arguments)
-  if (length(ins) == 0L) {
-    return(NULL)
-  }
-  ins[[which.min(vapply(ins, function(a) as.numeric(a$position), numeric(1)))]]
-}
-
 # "raster" or "vector" from the job's output geo_type; NA for anything else.
 .job_geo_kind <- function(job) {
-  out <- .first_output_arg(job$spec)
+  out <- .cmd_primary_output(job$spec)
   geo <- if (is.null(out)) "" else out$geo_type
   switch(geo,
     raster_dataset = "raster",
@@ -61,11 +40,11 @@
 
 # Give a job without an output path a default one in a fresh temp directory.
 .set_default_output <- function(job) {
-  out <- .first_output_arg(job$spec)
+  out <- .cmd_primary_output(job$spec)
   if (is.null(out) || !is.null(job$args[[out$name]])) {
     return(job)
   }
-  inp <- .first_input_arg(job$spec)
+  inp <- .cmd_primary_input(job$spec)
   input <- if (is.null(inp)) NULL else job$args[[inp$name]]
   if (is.null(input)) {
     stop("Cannot pick a default output path: the job has no input to name it after.",

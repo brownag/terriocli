@@ -228,3 +228,89 @@ test_that("a piped dem step is wired into its dataset input, not `mode`", {
   expect_identical(jobs[[2]]$args$mode, "hillshade")
   expect_identical(jobs[[2]]$args$input, jobs[[1]]$args$output)
 })
+
+# In-place-only fixture: `overviews` has one dataset positional, and it is
+# update_in_place. It has no output, so it can only close a pipeline (D-50).
+.overviews_spec <- function() {
+  spec <- fixture_spec()
+  spec$commands[["overviews"]] <- .fx_command(
+    name = "overviews",
+    full_path = "terrio overviews",
+    family = "raster",
+    description = "Build overviews in place",
+    semantics = list(idempotent = TRUE, mutates_in_place = TRUE,
+                     read_only = FALSE, pipeline_streamable = FALSE),
+    args = list(
+      .fx_arg("input", type = "dataset", geo_type = "raster_dataset",
+              access_mode = "update_in_place", description = "The raster to update",
+              required = TRUE, positional = TRUE, position = 0L, min_count = 1L,
+              metavar = "INPUT")
+    )
+  )
+  spec
+}
+
+# Stub the binary and the subprocess, so terrio_run.terrio_job runs for real
+# (backup and guardrail logic included) without terrio. Records every call.
+.mock_terrio_run <- function(env = parent.frame()) {
+  calls <- new.env(parent = emptyenv())
+  calls$run <- 0L
+  fake <- function(command, args = character(), ...) {
+    calls$run <- calls$run + 1L
+    list(status = 0L, stdout = "", stderr = "")
+  }
+  testthat::local_mocked_bindings(terrio_bin = function(...) "terrio-fake", .env = env)
+  testthat::local_mocked_bindings(.check_version_once = function(bin) invisible(NULL), .env = env)
+  testthat::local_mocked_bindings(run = fake, .package = "processx", .env = env)
+  calls
+}
+
+test_that("an in-place-only final step accepts piped input and runs (D-50)", {
+  .local_fixture_spec(spec = .overviews_spec())
+  calls <- .mock_terrio_run()
+  w <- new_terrio_job("warp", list(input = .sample_tif()))
+  o <- new_terrio_job("overviews", list())
+  p <- terrio_pipeline(w, o)
+  expect_equal(p$piped, c(FALSE, TRUE))
+  # The warp output is a pipeline tempfile: the in-place step needs it to exist.
+  target <- .plan_pipeline(p)$jobs[[1]]$args$output
+  file.create(target)
+  res <- terrio_run(p, .allow_update = TRUE)
+  expect_length(attr(res, "steps"), 2L)
+  expect_equal(calls$run, 2L)
+})
+
+test_that("an in-place step in the intermediate position still errors (D-50)", {
+  .local_fixture_spec(spec = .overviews_spec())
+  msg <- "Step 1 \\('overviews'\\) mutates in-place and cannot be an intermediate pipeline node\\."
+  o <- new_terrio_job("overviews", list(input = .sample_tif()))
+  w <- new_terrio_job("warp", list())
+  expect_error(terrio_pipeline(o, w), msg)
+})
+
+test_that("an in-place final step on a pipeline tempfile writes no .bak- file (D-51)", {
+  .local_fixture_spec(spec = .overviews_spec())
+  .mock_terrio_run()
+  w <- new_terrio_job("warp", list(input = .sample_tif()))
+  p <- terrio_pipeline(w, new_terrio_job("overviews", list()))
+  target <- .plan_pipeline(p)$jobs[[1]]$args$output
+  file.create(target)
+  withr::local_options(terriocli.backup_on_write = TRUE)
+  res <- terrio_run(p, .allow_update = TRUE)
+  expect_length(attr(res, "steps")[[2]]$backups, 0L)
+  expect_length(list.files(dirname(target), pattern = "\\.bak-"), 0L)
+})
+
+test_that("an in-place step on a user input keeps its backup and still needs allow_in_place (D-51)", {
+  .local_fixture_spec(spec = .overviews_spec())
+  .mock_terrio_run()
+  user <- withr::local_tempfile(fileext = ".tif")
+  file.copy(.sample_tif(), user)
+  job <- new_terrio_job("overviews", list(input = user))
+  expect_error(terrio_run(job, .allow_update = FALSE, .backup = TRUE),
+               class = "terriocli_in_place_error")
+  res <- terrio_run(job, .allow_update = TRUE, .backup = TRUE)
+  expect_length(res$backups, 1L)
+  expect_true(file.exists(res$backups[[1]]))
+  expect_match(basename(res$backups[[1]]), "\\.bak-")
+})
