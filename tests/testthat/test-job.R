@@ -115,3 +115,21 @@ test_that("print of an incomplete job shows missing names without erroring", {
   out <- capture.output(print(job))
   expect_true(any(grepl("<incomplete: missing output>", out, fixed = TRUE)))
 })
+
+test_that(".job_outputs returns set output and in-place dataset paths only", {
+  .local_fixture_spec()
+  job <- new_terrio_job("warp", list(input = "a.tif", output = "out.tif"))
+  expect_equal(.job_outputs(job), "out.tif")
+
+  spec <- list(
+    input_arguments = list(),
+    output_arguments = list(list(name = "dst", type = "dataset", positional = TRUE, position = 1)),
+    input_output_arguments = list(list(name = "target", type = "dataset", positional = TRUE, position = 0))
+  )
+  job <- structure(list(command = "x", spec = spec,
+                        args = list(target = "t.gpkg", dst = "d.gpkg")),
+                   class = "terrio_job")
+  expect_equal(.job_outputs(job), c("d.gpkg", "t.gpkg"))
+  job$args$dst <- NULL
+  expect_equal(.job_outputs(job), "t.gpkg")
+})

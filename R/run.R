@@ -158,12 +158,14 @@ print.terrio_result <- function(x, ...) {
 # Default output path for a command: a file in `dir` named after the input and
 # the command, with the extension taken from the output's geo_type.
 .default_output_path <- function(usage, input, dir) {
-  outputs <- c(usage$output_arguments, usage$input_output_arguments)
-  geo <- if (length(outputs) > 0L && !is.null(outputs[[1]]$geo_type)) {
-    outputs[[1]]$geo_type
-  } else {
-    ""
+  out <- .cmd_primary_output(usage)
+  if (is.null(out)) {
+    # No positional output or in-place target: fall back to the first output
+    # argument, as before D-52, so non-positional outputs keep their extension.
+    legacy <- c(usage$output_arguments, usage$input_output_arguments)
+    out <- if (length(legacy) > 0L) legacy[[1]] else NULL
   }
+  geo <- if (!is.null(out) && !is.null(out$geo_type)) out$geo_type else ""
   local_input <- .local_part(input)
   ext <- switch(geo,
     raster_dataset = "tif",

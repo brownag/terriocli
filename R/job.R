@@ -16,7 +16,7 @@ new_terrio_job <- function(command, args = list()) {
   if (length(args) > 0L && (is.null(names(args)) || any(!nzchar(names(args))))) {
     stop("`args` must be a named list.", call. = FALSE)
   }
-  known <- vapply(.all_args(spec), function(a) a$name, character(1))
+  known <- vapply(.cmd_all_args(spec), function(a) a$name, character(1))
   unknown <- setdiff(names(args), known)
   if (length(unknown) > 0L) {
     stop(sprintf("Unknown argument(s) for 'terrio %s': %s",
@@ -27,7 +27,7 @@ new_terrio_job <- function(command, args = list()) {
 
 # Names of required arguments with no value in the job.
 .missing_required <- function(job) {
-  req <- Filter(function(a) isTRUE(a$required), .all_args(job$spec))
+  req <- Filter(function(a) isTRUE(a$required), .cmd_all_args(job$spec))
   miss <- vapply(req, function(a) a$name, character(1))
   miss[vapply(miss, function(n) is.null(job$args[[n]]), logical(1))]
 }
@@ -79,11 +79,8 @@ new_terrio_job <- function(command, args = list()) {
     stop(sprintf("Missing required argument(s) for 'terrio %s': %s",
                  job$command, paste(miss, collapse = ", ")), call. = FALSE)
   }
-  all <- .all_args(job$spec)
-  is_pos <- vapply(all, function(a) isTRUE(a$positional), logical(1))
-  pos <- all[is_pos]
-  opts <- all[!is_pos]
-  pos <- pos[order(vapply(pos, function(a) as.numeric(a$position), numeric(1)))]
+  pos <- .cmd_positionals(job$spec)
+  opts <- .cmd_options(job$spec)
   tokens <- c(
     strsplit(job$command, " ", fixed = TRUE)[[1]],
     unlist(lapply(pos, function(a) .arg_tokens(a, job$args[[a$name]])), use.names = FALSE),
@@ -135,7 +132,7 @@ print.terrio_job <- function(x, ...) {
   cat("<terrio_job>\n")
   cat("Command: ", cmd, "\n", sep = "")
   datasets <- Filter(function(a) identical(a$type, "dataset") && !is.null(x$args[[a$name]]),
-                     .all_args(x$spec))
+                     .cmd_all_args(x$spec))
   if (length(datasets) > 0L) {
     cat("Access:\n")
     for (a in datasets) {

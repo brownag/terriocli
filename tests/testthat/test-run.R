@@ -201,9 +201,36 @@ test_that("default output path takes the output geo_type extension and never equ
                "d/in_rename_layer.gpkg")
   expect_equal(.default_output_path(terrio_spec("convert"), "d/a.shp", "d"),
                "d/a_convert.shp")
-  pc <- list(name = "x", output_arguments = list(list(geo_type = "pointcloud_dataset")),
+  pc <- list(name = "x",
+             output_arguments = list(list(name = "output", positional = TRUE, position = 0,
+                                          type = "dataset", geo_type = "pointcloud_dataset")),
              input_output_arguments = list())
   expect_equal(.default_output_path(pc, "d/p.las", "d"), "d/p_x.laz")
+})
+
+test_that("default output path falls back to a non-positional output's geo_type", {
+  d <- withr::local_tempdir()
+  usage <- list(name = "pixel-info",
+                output_arguments = list(list(name = "output", positional = FALSE,
+                                             type = "dataset", geo_type = "vector_dataset")),
+                input_output_arguments = list())
+  expect_equal(.default_output_path(usage, "d/a.las", d),
+               file.path(d, "a_pixel_info.gpkg"))
+})
+
+test_that("default output path uses an in-place positional as the primary output", {
+  d <- withr::local_tempdir()
+  usage <- list(name = "x", output_arguments = list(),
+                input_output_arguments = list(list(name = "input", positional = TRUE,
+                                                   position = 0, type = "dataset",
+                                                   geo_type = "raster_dataset")))
+  expect_equal(.default_output_path(usage, "d/a.jpg", d), file.path(d, "a_x.tif"))
+})
+
+test_that("default output path with no output slot keeps the input extension", {
+  d <- withr::local_tempdir()
+  usage <- list(name = "x", output_arguments = list(), input_output_arguments = list())
+  expect_equal(.default_output_path(usage, "d/a.shp", d), file.path(d, "a_x.shp"))
 })
 
 test_that("info with json = TRUE on the sample raster returns json type raster", {
