@@ -8,7 +8,7 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param input The input rasters, then the output path. A `.vrt` output is a virtual mosaic referencing the inputs, as `gdalbuildvrt` writes. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
+#' @param input The input rasters. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param resolution The resolution: highest, lowest, average, or user (with `--tr`). Type: string. Default: `average`. Access: `none`.
 #' @param tr The output resolution (implies `--resolution user`). Type: real. Access: `none`.

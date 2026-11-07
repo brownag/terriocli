@@ -8,7 +8,7 @@
 #'
 #' Idempotent: no.
 #'
-#' @param input The input vector datasets, then the output dataset. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
+#' @param input The input vector datasets. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param layer Read only this layer of each input (repeat for several). By default, every layer. Type: string. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param format The output format's short name. By default, chosen from the output's extension. Type: string. Access: `none`.

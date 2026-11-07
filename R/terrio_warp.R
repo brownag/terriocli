@@ -8,7 +8,7 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param input The input rasters, then the output path. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
+#' @param input The input rasters. `@FILE` reads input paths from FILE, one per line. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param s_srs The sources' CRS, overriding what they declare. Type: string. Access: `none`.
 #' @param t_srs The output CRS: `EPSG:4326`, WKT, a PROJ string, or a file holding one. By default, the first input's. Type: string. Access: `none`.

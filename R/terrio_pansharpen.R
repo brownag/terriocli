@@ -8,8 +8,8 @@
 #'
 #' Idempotent: yes.
 #'
-#' @param pan Panchromatic input, spectral inputs (optionally PATH,band=N), then output. Type: dataset. Access: `read_only`.
-#' @param spectral No description in terrio help. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
+#' @param pan The panchromatic input raster. Type: dataset. Access: `read_only`.
+#' @param spectral The spectral input rasters, each optionally as PATH,band=N. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param weight Weight per spectral input band; repeat for all bands. Defaults to equal weights. Type: real. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.
 #' @param band Spectral inputs to output, from 1; repeat to select/reorder. All contribute intensity. Type: integer. Access: `none`. Repeatable: pass a vector; each value is passed as its own flag.

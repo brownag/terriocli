@@ -9,7 +9,7 @@
 #' Idempotent: yes.
 #'
 #' @param mode The processing: hillshade, slope, aspect, color-relief, TRI, TPI or roughness. Type: string. Access: `none`.
-#' @param input The input DEM, then (for color-relief) the color file, then the output path. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
+#' @param input The input DEM. For color-relief, the color file follows it. Type: dataset. Access: `read_only`. Repeatable: pass a vector; each value is passed as its own argument.
 #' @param output No description in terrio help. Type: dataset. Access: `create_or_overwrite`.
 #' @param kernel_version GDAL arithmetic version: 3.12 (default) or 3.13 (slope/standard hillshade). GDAL 3.13 hillshade rounding may differ across CPUs and architectures. Type: string. Default: `3.12`. Access: `none`.
 #' @param band The band to process, from 1. Type: integer. Default: `1`. Access: `none`.

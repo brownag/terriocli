@@ -472,7 +472,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2147483647
+        "max_count": 2147483647,
+        "description": "The input vector datasets. `@FILE` reads input paths from FILE, one per line."
       },
       {
         "name": "output",
@@ -848,7 +849,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2
+        "max_count": 2,
+        "description": "The input DEM. For color-relief, the color file follows it."
       },
       {
         "name": "output",
@@ -2483,7 +2485,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2147483647
+        "max_count": 2147483647,
+        "description": "Input datasets or directories. `@FILE` reads input paths from FILE, one per line."
       },
       {
         "name": "output",
@@ -2909,7 +2912,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2147483647
+        "max_count": 2147483647,
+        "description": "The input rasters. `@FILE` reads input paths from FILE, one per line."
       },
       {
         "name": "output",
@@ -3139,7 +3143,8 @@
         "required": true,
         "repeatable": false,
         "min_count": 1,
-        "max_count": 1
+        "max_count": 1,
+        "description": "The panchromatic input raster."
       },
       {
         "name": "spectral",
@@ -3148,7 +3153,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2147483647
+        "max_count": 2147483647,
+        "description": "The spectral input rasters, each optionally as PATH,band=N."
       },
       {
         "name": "output",
@@ -3400,7 +3406,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2147483647
+        "max_count": 2147483647,
+        "description": "Input datasets or directories. `@FILE` reads input paths from FILE, one per line."
       },
       {
         "name": "output",
@@ -4265,7 +4272,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2147483647
+        "max_count": 2147483647,
+        "description": "Input datasets or directories. `@FILE` reads input paths from FILE, one per line."
       },
       {
         "name": "output",
@@ -4586,7 +4594,8 @@
         "required": true,
         "repeatable": true,
         "min_count": 1,
-        "max_count": 2147483647
+        "max_count": 2147483647,
+        "description": "The input rasters. `@FILE` reads input paths from FILE, one per line."
       },
       {
         "name": "output",
