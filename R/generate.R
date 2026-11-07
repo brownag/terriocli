@@ -45,11 +45,6 @@
   .gen_escape(sub("\\.\\s.*$", ".", d))
 }
 
-# Syntactic R formal for a spec argument name.
-.gen_formal <- function(name) {
-  if (identical(make.names(name), name)) name else paste0("opt_", name)
-}
-
 # Arguments in formal order: positionals by `position`, then options in
 # .all_args() order. Each entry gains a `formal` field.
 .gen_args <- function(key, usage) {
@@ -60,7 +55,7 @@
     pos <- pos[order(vapply(pos, function(a) as.numeric(a$position), numeric(1)))]
   }
   args <- c(pos, opt)
-  formals_ <- vapply(args, function(a) .gen_formal(a$name), character(1))
+  formals_ <- vapply(args, function(a) .arg_formal(a$name), character(1))
   clash <- unique(formals_[duplicated(formals_) | formals_ %in% c("args", "...")])
   if (length(clash) > 0L) {
     stop(sprintf("Argument name clash in 'terrio %s': %s",

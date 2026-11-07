@@ -21,10 +21,10 @@ test_that("known non-ASCII help characters are transliterated", {
 })
 
 test_that("formals are syntactic and renamed when needed", {
-  expect_equal(.gen_formal("t_srs"), "t_srs")
-  expect_equal(.gen_formal("8"), "opt_8")
-  expect_equal(.gen_formal("3d"), "opt_3d")
-  expect_equal(.gen_formal("if"), "opt_if")
+  expect_equal(.arg_formal("t_srs"), "t_srs")
+  expect_equal(.arg_formal("8"), "opt_8")
+  expect_equal(.arg_formal("3d"), "opt_3d")
+  expect_equal(.arg_formal("if"), "opt_if")
 })
 
 test_that("titles are the first sentence, with a placeholder when empty", {
