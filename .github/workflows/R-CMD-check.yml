@@ -26,9 +26,6 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    env:
-      TERRIO_DEST: ${{ runner.temp }}/terrio-install
-      CARGO_TARGET_DIR: ${{ runner.temp }}/terrio-target
     steps:
       - uses: actions/checkout@v4
 
@@ -45,13 +42,16 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             ${{ runner.temp }}/terrio-target
-            ${{ env.TERRIO_DEST }}
+            ${{ runner.temp }}/terrio-install
           key: terrio-${{ env.TERRIO_REF }}-${{ runner.os }}
 
       - name: Build terrio with cargo
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/terrio-target
+          TERRIO_DEST: ${{ runner.temp }}/terrio-install
         run: |
           Rscript -e 'pkgload::load_all(quiet = TRUE); terrio_install(method = "cargo", ref = Sys.getenv("TERRIO_REF"), dest = Sys.getenv("TERRIO_DEST"))'
-          echo "TERRIO_BIN=${TERRIO_DEST}/bin/terrio" >> "$GITHUB_ENV"
+          echo "TERRIO_BIN=$TERRIO_DEST/bin/terrio" >> "$GITHUB_ENV"
 
       - name: Run tests against the terrio binary
         run: make test
