@@ -48,6 +48,17 @@ test_that("geo_type defaults to type and must match unless type is dataset", {
   expect_error(.new_arg("d", type = "dataset"), "dataset geo_type", fixed = TRUE)
 })
 
+test_that("positional keeps the geo_type string convention for a real type", {
+  arg <- .new_arg("coords", type = "real", geo_type = "string", positional = TRUE)
+  expect_identical(arg$geo_type, "string")
+  expect_identical(arg$type, "real")
+})
+
+test_that("non-positional real type with geo_type string is rejected", {
+  expect_error(.new_arg("coords", type = "real", geo_type = "string", positional = FALSE),
+               "must match", fixed = TRUE)
+})
+
 test_that("repeatable with unbounded count is accepted", {
   arg <- .new_arg("bands", repeatable = TRUE)
   expect_true(arg$repeatable)

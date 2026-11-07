@@ -2,8 +2,9 @@
 # `.new_arg()` returns the 19-field record in `.arg_fields` order, with the
 # `.blank_arg()` defaults, and enforces the construction invariants. Base R only.
 
-# Derived R formal for a spec argument name, matching `.gen_formal()` in
-# R/generate.R: the name itself when it is already syntactic, else `opt_<name>`.
+# Derived R formal for a spec argument name, matching `.arg_formal()` (the rule
+# is the one in `.gen_formal()`, R/generate.R): the name itself when it is
+# already syntactic, else `opt_<name>`.
 .arg_formal <- function(name) {
   if (identical(make.names(name), name)) name else paste0("opt_", name)
 }
@@ -34,7 +35,8 @@
   for (f in names(overrides)) {
     arg[f] <- list(overrides[[f]])
   }
-  # geo_type defaults to type when not given (invariant 3).
+  # geo_type defaults to type when not given (invariant 3). Positionals may keep
+  # the parser convention geo_type = "string" for any type.
   if (is.null(arg$geo_type)) {
     arg["geo_type"] <- list(arg$type)
   }
@@ -43,7 +45,8 @@
       stop("A dataset argument `", name, "` needs a dataset geo_type, got `",
            arg$geo_type, "`.", call. = FALSE)
     }
-  } else if (!identical(arg$geo_type, arg$type)) {
+  } else if (!identical(arg$geo_type, arg$type) &&
+             !(isTRUE(arg$positional) && identical(arg$geo_type, "string"))) {
     stop("Argument `", name, "` has geo_type `", arg$geo_type,
          "` but type `", arg$type, "`; they must match unless type is `dataset`.",
          call. = FALSE)
