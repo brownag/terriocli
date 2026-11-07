@@ -9,3 +9,4 @@
 ^terriocli_.*\.tar\.gz$
 ^terriocli\.Rcheck$
 ^README\.html$
+^\.github$
