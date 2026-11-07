@@ -41,7 +41,7 @@ three methods:
 terrio_install()
 
 # 2. Build from source with cargo. Pass a git revision with `ref`.
-terrio_install(method = "cargo", ref = "48844b1")
+terrio_install(method = "cargo", ref = "v0.7.0")
 
 # 3. Python environment with pip. Sets the session option terriocli.terrio_bin.
 terrio_install(method = "pip")

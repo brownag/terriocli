@@ -34,7 +34,7 @@ supports three methods:
 terrio_install()
 
 # 2. Build from source with cargo. Pass a git revision with `ref`.
-terrio_install(method = "cargo", ref = "48844b1")
+terrio_install(method = "cargo", ref = "v0.7.0")
 
 # 3. Python environment with pip. Sets the session option terriocli.terrio_bin.
 terrio_install(method = "pip")
@@ -212,7 +212,7 @@ v <- as_sf(terrio_run(vector_job)) # reads the result's output as an sf object
 
 ## Version
 
-terriocli is pinned to terrio 0.5.0 at commit 48844b1 (the spec file’s
+terriocli is pinned to terrio 0.7.0 at commit f24cd158 (tag `v0.7.0`; the spec file’s
 `terrio_version` and `terrio_commit`). The wrappers are generated from
 that spec.
 
