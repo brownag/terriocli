@@ -332,3 +332,13 @@ test_that("long layout: an empty line inside an entry does not truncate it", {
   expect_equal(find_arg(u$input_arguments, "flag")$description, "Toggle it")
   expect_equal(find_arg(u$input_arguments, "other")$description, "Other")
 })
+
+test_that("help records and .blank_arg are built by .new_arg", {
+  u <- .parse_terrio_help(fixture_help_long("warp"), "warp")
+  args <- c(u$input_arguments, u$output_arguments, u$input_output_arguments)
+  expect_gt(length(args), 0L)
+  for (a in args) {
+    expect_identical(names(a), .arg_fields)
+  }
+  expect_identical(.blank_arg("x"), .new_arg("x"))
+})

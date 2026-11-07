@@ -234,26 +234,18 @@
     if (!length(hit)) {
       hit <- Filter(function(a) a$first == name, arg_labels)
     }
-    list(
-      name = name,
-      flag = NULL,
-      aliases = list(),
+    .new_arg(
+      name,
       type = "string",
       geo_type = "string",
-      access_mode = "read_only",
-      create_when_arg_present = NULL,
-      update_when_arg_present = list(),
       description = if (length(hit)) hit[[1]]$desc else "",
       required = n_req > 0,
       positional = TRUE,
       position = k - 1L,
-      nargs = 1L,
       repeatable = rep,
       min_count = as.integer(n_req),
       max_count = if (rep) 2147483647L else 1L,
-      metavar = label[first],
-      default_value = NULL,
-      choices = list()
+      metavar = label[first]
     )
   }, runs, seq_along(runs)))
 }
@@ -309,23 +301,16 @@
     } else {
       "string"
     }
-    out[[length(out) + 1]] <- list(
-      name = gsub("-", "_", sub("^-+", "", flag)),
+    out[[length(out) + 1]] <- .new_arg(
+      gsub("-", "_", sub("^-+", "", flag)),
       flag = flag,
       aliases = as.list(unique(c(short, flag, tg$aliases))),
       type = type,
       geo_type = type,
       access_mode = "none",
-      create_when_arg_present = NULL,
-      update_when_arg_present = list(),
       description = tg$desc,
-      required = FALSE,
       positional = FALSE,
-      position = NULL,
       nargs = as.integer(nargs),
-      repeatable = FALSE,
-      min_count = 0L,
-      max_count = 1L,
       metavar = metavar,
       default_value = dflt,
       choices = as.list(tg$choices)

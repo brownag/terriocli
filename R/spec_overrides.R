@@ -190,14 +190,7 @@
 # A positional with every spec field present, used when an override adds one
 # that the parser did not see.
 .blank_arg <- function(name) {
-  list(
-    name = name, flag = NULL, aliases = list(), type = "string",
-    geo_type = "string", access_mode = "read_only",
-    create_when_arg_present = NULL, update_when_arg_present = list(),
-    description = "", required = FALSE, positional = TRUE, position = NULL,
-    nargs = 1L, repeatable = FALSE, min_count = 0L, max_count = 1L,
-    metavar = NULL, default_value = NULL, choices = list()
-  )
+  .new_arg(name)
 }
 
 # Set each field of `patch` on `arg`. NULL values are kept as NULL elements.
