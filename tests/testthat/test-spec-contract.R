@@ -2,12 +2,19 @@
 # the committed R/terrio_*.R wrappers, and the MCP tool names. No binary, no
 # network. Nothing under build/ is sourced.
 
+# The spec is installed, so system.file() finds it under load_all() and R CMD check.
 .contract_spec_path <- function() {
-  testthat::test_path("..", "..", "inst", "specs", "terrio_usage.json")
+  system.file("specs", "terrio_usage.json", package = "terriocli")
 }
 
+# The committed wrapper sources exist only in the source tree. R CMD check runs
+# the tests from an installed copy, where they are absent, so those tests skip.
 .contract_r_dir <- function() {
   testthat::test_path("..", "..", "R")
+}
+
+.skip_without_r_sources <- function() {
+  testthat::skip_if_not(dir.exists(.contract_r_dir()), "R sources not available (installed check)")
 }
 
 .contract_spec <- function() {
@@ -67,6 +74,7 @@ test_that("repeatable options are unbounded and counts match D-48", {
 })
 
 test_that("regenerating the shipped spec reproduces the committed wrappers byte-for-byte", {
+  .skip_without_r_sources()
   out <- withr::local_tempdir()
   paths <- .generate_wrappers(.contract_spec_path(), out)
 
@@ -82,6 +90,7 @@ test_that("regenerating the shipped spec reproduces the committed wrappers byte-
 })
 
 test_that("MCP tool names match the wrapper function names", {
+  .skip_without_r_sources()
   withr::local_options(terriocli.spec_path = .contract_spec_path())
   spec <- .contract_spec()
   keys <- .contract_keys(spec)
