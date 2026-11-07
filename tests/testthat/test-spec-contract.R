@@ -73,6 +73,29 @@ test_that("repeatable options are unbounded and counts match D-48", {
   expect_length(fixed_multi, 245L)
 })
 
+test_that("dem input is the only repeatable positional with nargs > 1 (D-62)", {
+  spec <- .contract_spec()
+
+  # The dem input slot: a repeatable positional holding the DEM, the color file and the output.
+  dem_input <- Filter(function(a) identical(a$name, "input"), spec$commands$dem$input_arguments)
+  expect_length(dem_input, 1L)
+  dem_input <- dem_input[[1]]
+  expect_true(isTRUE(dem_input$positional))
+  expect_true(isTRUE(dem_input$repeatable))
+  expect_identical(as.integer(dem_input$nargs), 2L)
+  expect_identical(as.integer(dem_input$max_count), 2L)
+  expect_identical(as.integer(dem_input$min_count), 1L)
+
+  # No other repeatable positional may take more than one value per occurrence.
+  positional_repeatable <- Filter(
+    function(a) isTRUE(a$positional) && isTRUE(a$repeatable),
+    unlist(lapply(spec$commands, function(u) u$input_arguments), recursive = FALSE)
+  )
+  multi <- Filter(function(a) as.integer(a$nargs) > 1L, positional_repeatable)
+  expect_length(multi, 1L)
+  expect_identical(multi[[1]]$name, "input")
+})
+
 test_that("regenerating the shipped spec reproduces the committed wrappers byte-for-byte", {
   .skip_without_r_sources()
   out <- withr::local_tempdir()
