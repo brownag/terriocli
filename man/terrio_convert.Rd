@@ -23,6 +23,9 @@ terrio_convert(
   minzoom = NULL,
   maxzoom = NULL,
   kmz_resource = NULL,
+  cityjson_version = NULL,
+  citygml_version = NULL,
+  citygml_lod0_surface = NULL,
   ct_opt = NULL,
   where = NULL,
   spat = NULL,
@@ -81,9 +84,9 @@ terrio_convert(
 
 \item{overview}{Convert a raster's overview N (0 is the largest) instead of its full resolution. Type: integer. Access: \code{none}.}
 
-\item{oo}{An open option, as GDAL names it: \code{KEY=VALUE} (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
+\item{oo}{An open option, as GDAL names it: \code{KEY=VALUE} (CSV: X_POSSIBLE_NAMES, Y_POSSIBLE_NAMES, GEOM_POSSIBLE_NAMES, AUTODETECT_TYPE, KEEP_GEOM_COLUMNS, SEPARATOR; XLSX: HEADERS, FIELD_TYPES, the geometry column options of CSV; Shapefile: ORGANIZE_POLYGONS, the methods of GDAL's OGR_ORGANIZE_POLYGONS; PMTiles, MBTiles and MVT: ZOOM_LEVEL, CLIP; WFS: WFS_PAGE_SIZE, WFS_PAGING, WFS_MAX_VECTOR_BYTES; HECRAS: MESHES, GEOMETRY_POLICY, CELL_SUMMARIES, FACE_SUMMARIES, CELL_ATTRIBUTES, FACE_ATTRIBUTES, CELL_SERIES, FACE_SERIES, CELL_MAXIMUM, CELL_MINIMUM, FACE_MAXIMUM, FACE_MINIMUM, TIME_STEP, XS_SUMMARIES, XS_RESULTS, XS_PROFILE, XS_GEOMETRY, STRUCTURE_SERIES, BC_SERIES, REFERENCE_LINE_SERIES, REFERENCE_POINT_SERIES, METADATA_MAX_BYTES, MAX_BYTES). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
-\item{lco}{A vector layer creation option, as GDAL names it: \code{KEY=VALUE} (CSV: GEOMETRY=AS_WKT|AS_XY; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
+\item{lco}{A vector layer creation option, as GDAL names it: \code{KEY=VALUE} (CSV: GEOMETRY=AS_WKT|AS_XY; XLSX: GEOMETRY=AS_XY|AS_WKT|NONE, HEADER_STYLE=BOLD, FREEZE_HEADER=YES, AUTOFILTER=YES, COLUMN_WIDTH=AUTO|\if{html}{\out{<n>}}, DATE_FORMAT, DATETIME_FORMAT, CREATION_TIME; GeoJSON: RFC7946=YES, ID_FIELD, ID_TYPE; GeoJSONSeq: ID_FIELD, ID_TYPE; vector tiles: MINZOOM, MAXZOOM, EXTENT, BUFFER, SIMPLIFICATION, SIMPLIFICATION_MAX_ZOOM, NAME, DESCRIPTION, TYPE). Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{dsco}{A dataset creation option of a GDAL vector driver (\code{ogr2ogr -dsco}): \code{KEY=VALUE}. Builds with the GDAL backend only; GDAL drivers also take \code{--lco} as GDAL defines it. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
@@ -94,6 +97,12 @@ terrio_convert(
 \item{maxzoom}{Tile archives (PMTiles, MBTiles, MVT): the highest zoom level written. Type: integer. Access: \code{none}.}
 
 \item{kmz_resource}{KMZ output: a file packed into the archive, such as an icon image, by the relative path the styles refer to it with: \code{PATH} (read from that path) or \code{PATH=FILE}. A \code{PATH} that is an existing file is taken whole, even with an \code{=}. Repeat it for several files. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
+
+\item{cityjson_version}{CityJSON output version (default: 2.0). Type: string. Choices: "1.1", "2.0". Access: \code{none}.}
+
+\item{citygml_version}{CityGML output version (default: 3.0). Type: string. Choices: "2.0", "3.0". Access: \code{none}.}
+
+\item{citygml_lod0_surface}{CityGML 2.0 building LoD 0 property when the source has no footprint/roof hint. Type: string. Choices: "footprint", "roof-edge". Access: \code{none}.}
 
 \item{ct_opt}{Coordinate operation options: ALLOW_BALLPARK=YES|NO, ONLY_BEST=YES|NO, PROMOTE_TO_3D=YES|NO. Type: string. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 

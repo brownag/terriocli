@@ -41,6 +41,7 @@ Other terrio_meta:
 \code{\link[=terrio_formats]{terrio_formats()}},
 \code{\link[=terrio_gpkg_validate]{terrio_gpkg_validate()}},
 \code{\link[=terrio_identify]{terrio_identify()}},
-\code{\link[=terrio_info]{terrio_info()}}
+\code{\link[=terrio_info]{terrio_info()}},
+\code{\link[=terrio_preview]{terrio_preview()}}
 }
 \concept{terrio_meta}

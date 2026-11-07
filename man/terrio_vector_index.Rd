@@ -26,7 +26,7 @@ terrio_vector_index(
 )
 }
 \arguments{
-\item{input}{Input datasets/directories followed by the output. \verb{@FILE} reads input paths. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
+\item{input}{Input datasets or directories. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 

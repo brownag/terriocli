@@ -30,7 +30,7 @@ terrio_sql(
 
 \item{overwrite}{Replace layers of the same name in an existing output, keeping other GeoPackage layers. Type: boolean. Access: \code{none}.}
 
-\item{query}{Read-only OGR SQL subset: expressions, DISTINCT, summaries and attribute LEFT JOIN. Type: string. Access: \code{none}.}
+\item{query}{Read-only SQL subset: expressions, DISTINCT, grouped summaries, attribute LEFT JOIN and spatial functions. Type: string. Access: \code{none}.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

@@ -18,7 +18,10 @@ terrio_zonal_stats(
   t_srs = NULL,
   decimal_places = NULL,
   stats = NULL,
-  all_touched = FALSE
+  all_touched = FALSE,
+  fractional = FALSE,
+  weights = NULL,
+  weight_band = NULL
 )
 }
 \arguments{
@@ -46,9 +49,15 @@ terrio_zonal_stats(
 
 \item{decimal_places}{Round newly computed values to this many decimal places (0-15); counts stay integers. Type: integer. Access: \code{none}.}
 
-\item{stats}{Statistics, comma-separated: count,min,max,mean,sum,stddev,median. Uses population standard deviation. Type: string. Default: \verb{count,min,max,mean,sum,stddev}. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
+\item{stats}{Statistics, comma-separated: count,min,max,mean,sum,stddev,median, weighted_mean,weighted_sum,weighted_stddev. Uses population standard deviation. Type: string. Default: \verb{count,min,max,mean,sum,stddev}. Access: \code{none}. Repeatable: pass a vector; each value is passed as its own flag.}
 
 \item{all_touched}{Include every pixel touched by each polygon, instead of pixels whose centres are inside. Type: boolean. Access: \code{none}.}
+
+\item{fractional}{Weight pixels by the polygon/cell intersection fraction. Incompatible with --all-touched. Type: boolean. Access: \code{none}.}
+
+\item{weights}{Weighting raster, aligned to every input grid (for weighted_mean, weighted_sum, weighted_stddev). Type: string. Access: \code{none}.}
+
+\item{weight_band}{Weighting band, numbered from 1. Type: integer. Default: \code{1}. Access: \code{none}.}
 }
 \value{
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.

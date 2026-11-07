@@ -15,6 +15,7 @@ terrio_translate(
   outsize = NULL,
   tr = NULL,
   resampling = NULL,
+  overview = NULL,
   scale = NULL,
   exponent = NULL,
   a_nodata = NULL,
@@ -47,6 +48,8 @@ terrio_translate(
 \item{tr}{The output resolution. Type: real. Access: \code{none}.}
 
 \item{resampling}{Resampling when resizing: near, bilinear, cubic, cubicspline, lanczos, average, rms, mode. Type: string. Access: \code{none}.}
+
+\item{overview}{Source overview, as gdal_translate -ovr: AUTO (the one GDAL's RasterIO chooses for the output size), AUTO-n, NONE, or a level numbered from 0, read alone. Type: string. Default: \code{AUTO}. Access: \code{none}.}
 
 \item{scale}{Rescale values: \code{--scale} (band min/max to the type's range), \verb{--scale SRC_MIN SRC_MAX}, or \verb{--scale SRC_MIN SRC_MAX DST_MIN DST_MAX}. Type: real. Access: \code{none}.}
 

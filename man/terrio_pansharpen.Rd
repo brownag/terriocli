@@ -24,9 +24,9 @@ terrio_pansharpen(
 )
 }
 \arguments{
-\item{pan}{Panchromatic input, spectral inputs (optionally PATH,band=N), then output. Type: dataset. Access: \code{read_only}.}
+\item{pan}{The panchromatic input raster. Type: dataset. Access: \code{read_only}.}
 
-\item{spectral}{No description in terrio help. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
+\item{spectral}{The spectral input rasters, each optionally as PATH,band=N. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 

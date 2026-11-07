@@ -21,7 +21,7 @@ terrio_concat(
 )
 }
 \arguments{
-\item{input}{The input vector datasets, then the output dataset. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
+\item{input}{The input vector datasets. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 

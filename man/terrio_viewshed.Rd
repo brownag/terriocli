@@ -2,7 +2,7 @@
 % Please edit documentation in R/terrio_viewshed.R
 \name{terrio_viewshed}
 \alias{terrio_viewshed}
-\title{Single-observer visibility or minimum visible height.}
+\title{Single or cumulative viewsheds and minimum visible height.}
 \usage{
 terrio_viewshed(
   input = NULL,
@@ -14,6 +14,7 @@ terrio_viewshed(
   md = NULL,
   cc = NULL,
   om = NULL,
+  os = NULL,
   ov = NULL,
   band = NULL,
   format = NULL,
@@ -40,7 +41,9 @@ terrio_viewshed(
 
 \item{cc}{Curvature coefficient (1 minus refraction). 0 disables curvature, 1 disables refraction. Type: real. Access: \code{none}.}
 
-\item{om}{NORMAL visibility, DEM minimum visible elevation, or GROUND minimum height above DEM. Type: string. Default: \code{NORMAL}. Access: \code{none}.}
+\item{om}{NORMAL visibility, DEM minimum visible elevation, GROUND minimum height above DEM, or ACCUM cumulative visibility. Type: string. Default: \code{NORMAL}. Access: \code{none}.}
+
+\item{os}{Spacing between ACCUM observers, in pixels. Type: integer. Default: \code{10}. Access: \code{none}.}
 
 \item{ov}{Output value outside the maximum distance. Type: integer. Default: \code{0}. Access: \code{none}.}
 
@@ -60,7 +63,7 @@ terrio_viewshed(
 A \code{\link[=new_terrio_job]{new_terrio_job()}} object, or a \code{\link[=terrio_pipeline]{terrio_pipeline()}} when the first input is a job or pipeline.
 }
 \description{
-Single-observer visibility or minimum visible height. Like gdal_viewshed.
+Single or cumulative viewsheds and minimum visible height. Like gdal_viewshed.
 
 Access: input (read_only); output (create_or_overwrite).
 

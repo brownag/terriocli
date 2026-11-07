@@ -38,7 +38,7 @@ terrio_dem(
 \arguments{
 \item{mode}{The processing: hillshade, slope, aspect, color-relief, TRI, TPI or roughness. Type: string. Access: \code{none}.}
 
-\item{input}{The input DEM, then (for color-relief) the color file, then the output path. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
+\item{input}{The input DEM. For color-relief, the color file follows it. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 

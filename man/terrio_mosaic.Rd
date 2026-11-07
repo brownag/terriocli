@@ -26,7 +26,7 @@ terrio_mosaic(
 )
 }
 \arguments{
-\item{input}{The input rasters, then the output path. A \code{.vrt} output is a virtual mosaic referencing the inputs, as \code{gdalbuildvrt} writes. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
+\item{input}{The input rasters. \verb{@FILE} reads input paths from FILE, one per line. Type: dataset. Access: \code{read_only}. Repeatable: pass a vector; each value is passed as its own argument.}
 
 \item{output}{No description in terrio help. Type: dataset. Access: \code{create_or_overwrite}.}
 
