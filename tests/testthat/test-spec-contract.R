@@ -1,0 +1,118 @@
+# Contract tests over the shipped artifacts: inst/specs/terrio_usage.json,
+# the committed R/terrio_*.R wrappers, and the MCP tool names. No binary, no
+# network. Nothing under build/ is sourced.
+
+.contract_spec_path <- function() {
+  testthat::test_path("..", "..", "inst", "specs", "terrio_usage.json")
+}
+
+.contract_r_dir <- function() {
+  testthat::test_path("..", "..", "R")
+}
+
+.contract_spec <- function() {
+  jsonlite::read_json(.contract_spec_path(), simplifyVector = FALSE)
+}
+
+# Same group rule as .generate_wrappers(): groups are not tools or wrappers.
+.contract_is_group <- function(u) {
+  is.null(u$family) && length(u$subalgorithms) > 0L
+}
+
+# Non-group spec keys, excluding the generator's reserved help/mcp keys.
+.contract_keys <- function(spec) {
+  keys <- names(spec$commands)
+  keep <- !vapply(spec$commands, .contract_is_group, logical(1)) &
+    !keys %in% c("help", "mcp")
+  keys[unname(keep)]
+}
+
+# Top-level `name <- function(...)` assignments in a file, parsed, not sourced.
+.contract_defined_functions <- function(path) {
+  exprs <- parse(file = path, keep.source = FALSE)
+  out <- character(0)
+  for (e in exprs) {
+    if (is.call(e) && identical(e[[1]], as.name("<-")) &&
+        is.name(e[[2]]) && is.call(e[[3]]) &&
+        identical(e[[3]][[1]], as.name("function"))) {
+      out <- c(out, as.character(e[[2]]))
+    }
+  }
+  out
+}
+
+# Option entries only (positionals are out of D-48 scope).
+.contract_options <- function(spec) {
+  args <- unlist(lapply(spec$commands, function(u) u$input_arguments), recursive = FALSE)
+  Filter(function(a) isFALSE(a$positional), args)
+}
+
+test_that("repeatable options are unbounded and counts match D-48", {
+  opts <- .contract_options(.contract_spec())
+
+  repeatable <- Filter(function(a) isTRUE(a$repeatable), opts)
+  fixed_multi <- Filter(function(a) is.numeric(a$nargs) && a$nargs > 1 && isFALSE(a$repeatable), opts)
+
+  # Implication 1: repeatable options carry the unbounded max.
+  bad_max <- Filter(function(a) !identical(as.integer(a$max_count), 2147483647L), repeatable)
+  expect_length(bad_max, 0L)
+
+  # Implication 2: fixed multi-value options are not repeatable.
+  bad_fixed <- Filter(function(a) isTRUE(a$repeatable), fixed_multi)
+  expect_length(bad_fixed, 0L)
+
+  # Exact counts: a regenerated spec that changes them fails here.
+  expect_length(repeatable, 282L)
+  expect_length(fixed_multi, 245L)
+})
+
+test_that("regenerating the shipped spec reproduces the committed wrappers byte-for-byte", {
+  out <- withr::local_tempdir()
+  paths <- .generate_wrappers(.contract_spec_path(), out)
+
+  committed <- list.files(.contract_r_dir(), pattern = "^terrio_.*\\.R$", full.names = TRUE)
+  committed <- committed[vapply(committed, .gen_is_generated, logical(1))]
+
+  expect_setequal(basename(paths), basename(committed))
+  for (p in paths) {
+    ref <- file.path(.contract_r_dir(), basename(p))
+    expect_identical(readBin(p, "raw", file.size(p)), readBin(ref, "raw", file.size(ref)),
+                     info = basename(p))
+  }
+})
+
+test_that("MCP tool names match the wrapper function names", {
+  withr::local_options(terriocli.spec_path = .contract_spec_path())
+  spec <- .contract_spec()
+  keys <- .contract_keys(spec)
+
+  schemas <- terrio_tool_schemas(provider = "mcp", commands = keys)
+  mcp_names <- vapply(schemas, function(s) s$name, character(1))
+  expect_identical(mcp_names, vapply(keys, .cmd_mcp_name, character(1), USE.NAMES = FALSE))
+
+  # Expected wrapper name: base name, plus `_cmd` when it is reserved.
+  expected <- vapply(keys, function(k) {
+    fn <- .cmd_fn_name(k)
+    if (fn %in% .reserved_wrapper_names()) paste0(fn, "_cmd") else fn
+  }, character(1), USE.NAMES = FALSE)
+  expect_identical(mcp_names, expected)
+
+  # The names must be the functions the committed wrapper files define.
+  defined <- unlist(lapply(
+    list.files(.contract_r_dir(), pattern = "^terrio_.*\\.R$", full.names = TRUE),
+    function(p) {
+      if (!.gen_is_generated(p)) return(character(0))
+      .contract_defined_functions(p)
+    }
+  ))
+  expect_setequal(expected, defined)
+})
+
+test_that("the _cmd rename set is exactly the pipeline command", {
+  spec <- .contract_spec()
+  keys <- .contract_keys(spec)
+  base <- vapply(keys, .cmd_fn_name, character(1), USE.NAMES = FALSE)
+  renamed <- base[base %in% .reserved_wrapper_names()]
+  expect_identical(renamed, "terrio_pipeline")
+  expect_identical(.cmd_mcp_name("pipeline"), "terrio_pipeline_cmd")
+})
