@@ -12,7 +12,7 @@
   if (isTRUE(.terrio_run_state$checked[[key]])) {
     return(invisible(NULL))
   }
-  terrio_check_version()
+  terrio_check_version(bin = bin)
   .terrio_run_state$checked[[key]] <- TRUE
   invisible(NULL)
 }
@@ -27,6 +27,26 @@
     }
   }
   out
+}
+
+# TRUE when the job is non-idempotent and has a local in-place target. This
+# mirrors the in-place rule in validate_access_intent() for the ledger.
+.inplace_local_job <- function(job) {
+  if (isTRUE(job$spec$semantics$idempotent)) {
+    return(FALSE)
+  }
+  for (arg in .cmd_all_args(job$spec)) {
+    if (identical(arg$access_mode, "none")) next
+    values <- job$args[[arg$name]]
+    if (is.null(values)) next
+    for (v in as.character(values)) {
+      mode <- .effective_access(arg, job$args, v)
+      if (mode %in% c("update_in_place", "destructive_fs") && !.is_remote_path(v)) {
+        return(TRUE)
+      }
+    }
+  }
+  FALSE
 }
 
 .new_terrio_result <- function(command_line, status, stdout, stderr,
@@ -59,6 +79,10 @@
 #'   `getOption("terriocli.allow_overwrite", FALSE)`.
 #' @param .backup Back up in-place targets before they change. Defaults to
 #'   `getOption("terriocli.backup_on_write", FALSE)`.
+#' @param .break_lock Remove an existing lock directory on an in-place target
+#'   before taking it. Use only when no other process is writing the target.
+#' @param .retry Run a non-idempotent in-place job again even though the same
+#'   job already ran in this session.
 #' @param dry_run If `TRUE`, return the command without running it.
 #' @param echo Passed to `processx::run()`; echoes the child output.
 #'
@@ -69,6 +93,8 @@ terrio_run <- function(x,
                        .allow_update = getOption("terriocli.allow_in_place", FALSE),
                        .overwrite = getOption("terriocli.allow_overwrite", FALSE),
                        .backup = getOption("terriocli.backup_on_write", FALSE),
+                       .break_lock = FALSE,
+                       .retry = FALSE,
                        dry_run = FALSE,
                        echo = FALSE) {
   UseMethod("terrio_run")
@@ -81,6 +107,8 @@ terrio_run.terrio_job <- function(x,
                                   .allow_update = getOption("terriocli.allow_in_place", FALSE),
                                   .overwrite = getOption("terriocli.allow_overwrite", FALSE),
                                   .backup = getOption("terriocli.backup_on_write", FALSE),
+                                  .break_lock = FALSE,
+                                  .retry = FALSE,
                                   dry_run = FALSE,
                                   echo = FALSE) {
   tokens <- .render_cli_tokens(x)
@@ -89,8 +117,12 @@ terrio_run.terrio_job <- function(x,
     args = x$args,
     allow_update = .allow_update,
     overwrite = .overwrite,
-    backup = isTRUE(.backup) && !isTRUE(dry_run)
+    backup = isTRUE(.backup) && !isTRUE(dry_run),
+    retry = .retry || isTRUE(dry_run),
+    lock = !isTRUE(dry_run),
+    break_lock = .break_lock
   )
+  on.exit(.release_locks(check$locks), add = TRUE)
   backups <- check$backups
   command_line <- terrio_command_line(x)
   outputs <- .job_outputs(x)
@@ -99,8 +131,16 @@ terrio_run.terrio_job <- function(x,
     return(.new_terrio_result(command_line, NA_integer_, "", "", outputs, backups, NULL))
   }
 
+  # Record the ledger key once the run is attempted, even if processx errors
+  # part-way, because a partial in-place write may have happened.
+  attempted <- FALSE
+  if (.inplace_local_job(x)) {
+    on.exit(if (attempted) .ledger_record(.job_key(x$spec, x$args)), add = TRUE)
+  }
+
   bin <- terrio_bin()
   .check_version_once(bin)
+  attempted <- TRUE
   res <- processx::run(bin, tokens, error_on_status = FALSE, echo = echo)
 
   if (res$status != 0L) {

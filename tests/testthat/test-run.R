@@ -252,3 +252,129 @@ test_that("translate twice errors with the overwrite class, then succeeds with .
   second <- terrio_run(job, .overwrite = TRUE)
   expect_equal(second$status, 0L)
 })
+
+# Clear the session retry ledger for the test and again when it ends.
+.reset_ledger <- function(env = parent.frame()) {
+  .terrio_run_state$ledger <- NULL
+  withr::defer(.terrio_run_state$ledger <- NULL, envir = env)
+}
+
+# Fixture spec in which update-raster is non-idempotent, so retries are refused.
+.non_idempotent_spec <- function() {
+  spec <- fixture_spec()
+  spec$commands[["update-raster"]]$semantics$idempotent <- FALSE
+  spec
+}
+
+test_that(".check_version_once passes the given bin to terrio_check_version", {
+  .local_fixture_spec()
+  bin <- withr::local_tempfile()
+  seen <- NULL
+  testthat::local_mocked_bindings(
+    terrio_check_version = function(minimum = NULL, bin = terrio_bin()) {
+      seen <<- bin
+      invisible(NULL)
+    },
+    .env = environment()
+  )
+  .check_version_once(bin)
+  expect_equal(seen, bin)
+})
+
+test_that("the in-place lock is held during the run and released after", {
+  .local_fixture_spec()
+  .mock_bin()
+  d <- withr::local_tempdir()
+  target <- file.path(d, "t.tif")
+  file.create(target)
+  lock <- .lock_path(target)
+  held <- NA
+  testthat::local_mocked_bindings(
+    run = function(command, args = character(), ...) {
+      if (identical(args, "--version")) {
+        return(list(status = 0L, stdout = "terrio 0.5.0\n", stderr = ""))
+      }
+      held <<- dir.exists(lock)
+      list(status = 0L, stdout = "", stderr = "")
+    },
+    .package = "processx",
+    .env = environment()
+  )
+  job <- new_terrio_job("update-raster", list(input = .sample_tif(), output = target))
+  terrio_run(job, .allow_update = TRUE)
+  expect_true(held)
+  expect_false(dir.exists(lock))
+})
+
+test_that("the in-place lock is released when processx errors", {
+  .local_fixture_spec()
+  .mock_bin()
+  d <- withr::local_tempdir()
+  target <- file.path(d, "t.tif")
+  file.create(target)
+  lock <- .lock_path(target)
+  testthat::local_mocked_bindings(
+    run = function(command, args = character(), ...) {
+      if (identical(args, "--version")) {
+        return(list(status = 0L, stdout = "terrio 0.5.0\n", stderr = ""))
+      }
+      stop("processx exploded")
+    },
+    .package = "processx",
+    .env = environment()
+  )
+  job <- new_terrio_job("update-raster", list(input = .sample_tif(), output = target))
+  expect_error(terrio_run(job, .allow_update = TRUE), "processx exploded")
+  expect_false(dir.exists(lock))
+})
+
+test_that("a repeated non-idempotent in-place run is refused unless .retry is TRUE", {
+  .reset_ledger()
+  .local_fixture_spec(spec = .non_idempotent_spec())
+  .mock_bin()
+  .mock_processx(env = environment())
+  d <- withr::local_tempdir()
+  target <- file.path(d, "t.tif")
+  file.create(target)
+  job <- new_terrio_job("update-raster", list(input = .sample_tif(), output = target))
+  expect_equal(terrio_run(job, .allow_update = TRUE)$status, 0L)
+  expect_error(terrio_run(job, .allow_update = TRUE), class = "terriocli_retry_error")
+  expect_equal(terrio_run(job, .allow_update = TRUE, .retry = TRUE)$status, 0L)
+})
+
+test_that("a failed attempt still counts for the retry ledger", {
+  .reset_ledger()
+  .local_fixture_spec(spec = .non_idempotent_spec())
+  .mock_bin()
+  d <- withr::local_tempdir()
+  target <- file.path(d, "t.tif")
+  file.create(target)
+  job <- new_terrio_job("update-raster", list(input = .sample_tif(), output = target))
+  testthat::local_mocked_bindings(
+    run = function(command, args = character(), ...) {
+      if (identical(args, "--version")) {
+        return(list(status = 0L, stdout = "terrio 0.5.0\n", stderr = ""))
+      }
+      stop("processx exploded")
+    },
+    .package = "processx",
+    .env = environment()
+  )
+  expect_error(terrio_run(job, .allow_update = TRUE), "processx exploded")
+  expect_error(terrio_run(job, .allow_update = TRUE), class = "terriocli_retry_error")
+})
+
+test_that("a dry run is never refused by the retry ledger", {
+  .reset_ledger()
+  .local_fixture_spec(spec = .non_idempotent_spec())
+  .mock_bin()
+  .mock_processx(env = environment())
+  d <- withr::local_tempdir()
+  target <- file.path(d, "t.tif")
+  file.create(target)
+  job <- new_terrio_job("update-raster", list(input = .sample_tif(), output = target))
+  expect_equal(terrio_run(job, .allow_update = TRUE)$status, 0L)
+  dry <- terrio_run(job, .allow_update = TRUE, dry_run = TRUE)
+  expect_true(is.na(dry$status))
+  expect_match(dry$command_line, "^terrio update-raster ")
+})
