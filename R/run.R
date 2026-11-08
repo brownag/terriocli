@@ -141,15 +141,33 @@ terrio_run.terrio_job <- function(x,
   bin <- terrio_bin()
   .check_version_once(bin)
   attempted <- TRUE
-  res <- processx::run(bin, tokens, error_on_status = FALSE, echo = echo)
+  # A processx error restores the targets, then re-raises the original error.
+  # If the restore fails, its error replaces the original.
+  res <- tryCatch(
+    processx::run(bin, tokens, error_on_status = FALSE, echo = echo),
+    error = function(e) {
+      .restore_backups(backups)
+      stop(e)
+    }
+  )
 
   if (res$status != 0L) {
+    tryCatch(.restore_backups(backups), terriocli_restore_error = function(e) {
+      stop(errorCondition(
+        paste0(sprintf("terrio %s exited with status %d and the restore failed.\n",
+                       x$command, res$status), conditionMessage(e)),
+        class = "terriocli_restore_error",
+        status = res$status,
+        failed = e$failed,
+        backups = e$backups
+      ))
+    })
     tail_lines <- utils::tail(strsplit(res$stderr, "\n", fixed = TRUE)[[1]], 20L)
     msg <- sprintf("terrio %s exited with status %d.\n%s",
                    x$command, res$status, paste(tail_lines, collapse = "\n"))
     if (length(backups) > 0L) {
-      msg <- paste0(msg, "\nBackups written before the run:\n",
-                    paste0("  ", backups, collapse = "\n"))
+      msg <- paste0(msg, "\nTargets were restored from backups. Backups kept:\n",
+                    paste0("  ", unname(backups), collapse = "\n"))
     }
     stop(errorCondition(msg,
                         class = "terriocli_run_error",
@@ -164,7 +182,7 @@ terrio_run.terrio_job <- function(x,
     NULL
   }
   .new_terrio_result(command_line, res$status, res$stdout, res$stderr,
-                     outputs, backups, json)
+                     outputs, unname(backups), json)
 }
 
 #' Print a terrio Result

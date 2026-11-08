@@ -275,3 +275,41 @@ test_that("an idempotent command is never refused by the ledger", {
   .ledger_record(.job_key(fx("update-raster"), args))
   expect_no_error(validate_access_intent(fx("update-raster"), args, allow_update = TRUE))
 })
+
+test_that(".backup_targets names each backup by its original file", {
+  d <- withr::local_tempdir()
+  target <- make_files(file.path(d, "t.tif"))
+  writeLines("x", file.path(d, "t.tif.ovr"))
+  b <- .backup_targets(target)
+  expect_length(b, 2L)
+  expect_setequal(names(b), c(target, file.path(d, "t.tif.ovr")))
+  expect_true(all(file.exists(unname(b))))
+})
+
+test_that(".restore_backups copies each backup back over its original and keeps it", {
+  d <- withr::local_tempdir()
+  target <- file.path(d, "t.tif")
+  writeLines("original", target)
+  b <- .backup_targets(target)
+  writeLines("garbage", target)
+  expect_true(.restore_backups(b))
+  expect_equal(readLines(target), "original")
+  expect_true(all(file.exists(unname(b))))
+})
+
+test_that(".restore_backups with a failed copy stops with terriocli_restore_error and keeps every backup", {
+  d <- withr::local_tempdir()
+  target <- file.path(d, "t.tif")
+  writeLines("original", target)
+  b <- .backup_targets(target)
+  unlink(unname(b))
+  dir.create(unname(b))
+  err <- tryCatch(.restore_backups(b), error = function(e) e)
+  expect_s3_class(err, "terriocli_restore_error")
+  expect_match(conditionMessage(err), target, fixed = TRUE)
+  expect_true(all(dir.exists(unname(b))))
+})
+
+test_that(".restore_backups with no backups does nothing", {
+  expect_true(.restore_backups(character(0)))
+})

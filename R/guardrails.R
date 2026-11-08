@@ -49,7 +49,8 @@
 }
 
 # Copy each target and its existing sidecars to a fresh backup name.
-# Returns the backup paths. Never overwrites an existing file.
+# Returns a named character vector: names are the original files, values are
+# the backup paths. Never overwrites an existing file.
 .backup_targets <- function(paths) {
   ts <- format(Sys.time(), "%Y%m%d%H%M%S")
   backups <- character(0)
@@ -60,10 +61,39 @@
       if (!file.copy(f, dest, overwrite = FALSE)) {
         stop(sprintf("Backup of '%s' to '%s' failed.", f, dest), call. = FALSE)
       }
-      backups <- c(backups, dest)
+      backups[f] <- dest
     }
   }
   backups
+}
+
+# Copy each backup back over its original. Names are originals, values are
+# backups. Collects failures and stops with `terriocli_restore_error` if any
+# copy fails. Backups are never removed.
+.restore_backups <- function(backups) {
+  if (length(backups) == 0L) {
+    return(invisible(TRUE))
+  }
+  originals <- names(backups)
+  if (is.null(originals)) {
+    stop("Internal error: backups must be a named vector (original = backup).", call. = FALSE)
+  }
+  ok <- vapply(seq_along(backups), function(i) {
+    isTRUE(suppressWarnings(file.copy(backups[[i]], originals[[i]], overwrite = TRUE)))
+  }, logical(1))
+  if (!all(ok)) {
+    failed <- sprintf("  '%s' (backup: '%s')", originals[!ok], unname(backups)[!ok])
+    stop(errorCondition(
+      paste0(
+        "Restoring from backup failed for:\n", paste(failed, collapse = "\n"),
+        "\nAll backups are kept on disk; restore them by hand."
+      ),
+      class = "terriocli_restore_error",
+      failed = originals[!ok],
+      backups = unname(backups)
+    ))
+  }
+  invisible(TRUE)
 }
 
 # Advisory lock for a target: a directory beside it, created atomically.

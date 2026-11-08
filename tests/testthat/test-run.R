@@ -173,7 +173,7 @@ test_that("backups are reported on success and listed in the failure message", {
     error = function(e) e
   )
   expect_s3_class(err, "terriocli_run_error")
-  expect_match(conditionMessage(err), "Backups written before the run")
+  expect_match(conditionMessage(err), "Backups kept")
 })
 
 test_that("print.terrio_result shows status and outputs", {
@@ -377,4 +377,119 @@ test_that("a dry run is never refused by the retry ledger", {
   dry <- terrio_run(job, .allow_update = TRUE, dry_run = TRUE)
   expect_true(is.na(dry$status))
   expect_match(dry$command_line, "^terrio update-raster ")
+})
+
+# Fake processx::run for restore tests. Answers `--version`; any other call
+# overwrites `target` with garbage, then returns `status` or stops with `error`.
+.mock_processx_garbage <- function(target, status = 0L, error = NULL, env = parent.frame()) {
+  fake <- function(command, args = character(), ...) {
+    if (identical(args, "--version")) {
+      return(list(status = 0L, stdout = "terrio 0.5.0\n", stderr = ""))
+    }
+    writeLines("garbage", target)
+    if (!is.null(error)) stop(error, call. = FALSE)
+    list(status = status, stdout = "", stderr = "boom")
+  }
+  testthat::local_mocked_bindings(run = fake, .package = "processx", .env = env)
+  invisible(NULL)
+}
+
+# A target with the original bytes, a job that updates it in place, and the
+# backup list for that target after a run.
+.restore_fixture <- function(env = parent.frame()) {
+  d <- withr::local_tempdir(.local_envir = env)
+  target <- file.path(d, "t.tif")
+  writeLines("original", target)
+  job <- new_terrio_job("update-raster", list(input = .sample_tif(), output = target))
+  list(dir = d, target = target, job = job)
+}
+
+test_that("a non-zero exit restores the target and keeps its backup", {
+  .local_fixture_spec()
+  .mock_bin()
+  .reset_ledger()
+  fx <- .restore_fixture()
+  .mock_processx_garbage(fx$target, status = 1L, env = environment())
+  err <- tryCatch(terrio_run(fx$job, .allow_update = TRUE, .backup = TRUE),
+                  error = function(e) e)
+  expect_s3_class(err, "terriocli_run_error")
+  expect_equal(err$status, 1L)
+  expect_equal(readLines(fx$target), "original")
+  backups <- list.files(fx$dir, pattern = "\\.bak-", full.names = TRUE)
+  expect_length(backups, 1L)
+  expect_equal(readLines(backups), "original")
+  expect_match(conditionMessage(err), "Targets were restored from backups")
+  expect_match(conditionMessage(err), basename(backups), fixed = TRUE)
+})
+
+test_that("a processx error restores the target and re-raises the original error", {
+  .local_fixture_spec()
+  .mock_bin()
+  .reset_ledger()
+  fx <- .restore_fixture()
+  .mock_processx_garbage(fx$target, error = "kaboom", env = environment())
+  err <- tryCatch(terrio_run(fx$job, .allow_update = TRUE, .backup = TRUE),
+                  error = function(e) e)
+  expect_false(inherits(err, "terriocli_run_error"))
+  expect_equal(conditionMessage(err), "kaboom")
+  expect_equal(readLines(fx$target), "original")
+  expect_length(list.files(fx$dir, pattern = "\\.bak-"), 1L)
+})
+
+test_that("a failed restore after a non-zero exit raises terriocli_restore_error with the status", {
+  .local_fixture_spec()
+  .mock_bin()
+  .reset_ledger()
+  fx <- .restore_fixture()
+  # Replace the backup with a directory after it is made, so file.copy fails.
+  fake_backup_dir <- function(command, args = character(), ...) {
+    if (identical(args, "--version")) {
+      return(list(status = 0L, stdout = "terrio 0.5.0\n", stderr = ""))
+    }
+    backups <- list.files(fx$dir, pattern = "\\.bak-", full.names = TRUE)
+    unlink(backups)
+    dir.create(backups[[1]])
+    # Precondition: a directory cannot be copied back, even as root.
+    stopifnot(!isTRUE(suppressWarnings(
+      file.copy(backups[[1]], tempfile(), overwrite = TRUE))))
+    writeLines("garbage", fx$target)
+    list(status = 1L, stdout = "", stderr = "boom")
+  }
+  testthat::local_mocked_bindings(run = fake_backup_dir, .package = "processx",
+                                  .env = environment())
+  err <- tryCatch(terrio_run(fx$job, .allow_update = TRUE, .backup = TRUE),
+                  error = function(e) e)
+  expect_s3_class(err, "terriocli_restore_error")
+  expect_false(inherits(err, "terriocli_run_error"))
+  expect_match(conditionMessage(err), "status 1")
+  expect_match(conditionMessage(err), fx$target, fixed = TRUE)
+  backups <- list.files(fx$dir, pattern = "\\.bak-", full.names = TRUE)
+  expect_length(backups, 1L)
+  expect_true(all(file.exists(backups)))
+})
+
+test_that("a successful run keeps the backup and does not restore", {
+  .local_fixture_spec()
+  .mock_bin()
+  .reset_ledger()
+  fx <- .restore_fixture()
+  .mock_processx_garbage(fx$target, status = 0L, env = environment())
+  res <- terrio_run(fx$job, .allow_update = TRUE, .backup = TRUE)
+  expect_null(names(res$backups))
+  expect_length(res$backups, 1L)
+  expect_equal(readLines(res$backups), "original")
+  expect_equal(readLines(fx$target), "garbage")
+})
+
+test_that("a dry run restores nothing and writes no backup", {
+  .local_fixture_spec()
+  .mock_bin()
+  .reset_ledger()
+  fx <- .restore_fixture()
+  calls <- .mock_processx(env = environment())
+  res <- terrio_run(fx$job, .allow_update = TRUE, .backup = TRUE, dry_run = TRUE)
+  expect_true(is.na(res$status))
+  expect_length(calls$run, 0L)
+  expect_length(list.files(fx$dir, pattern = "\\.bak-"), 0L)
+  expect_equal(readLines(fx$target), "original")
 })
