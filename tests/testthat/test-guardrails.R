@@ -191,3 +191,87 @@ test_that("vsi delete is not backed up even when backup = TRUE", {
   r <- validate_access_intent(fx("vsi delete"), list(path = target), allow_update = TRUE, backup = TRUE)
   expect_length(r$backups, 0)
 })
+
+test_that("a second lock on the same target is refused unless break_lock = TRUE", {
+  d <- withr::local_tempdir()
+  target <- make_files(file.path(d, "t.tif"))
+  locks <- .acquire_locks(target)
+  expect_true(dir.exists(.lock_path(target)))
+  expect_error(.acquire_locks(target), class = "terriocli_lock_error",
+               regexp = "break_lock = TRUE")
+  expect_no_error(.acquire_locks(target, break_lock = TRUE))
+  .release_locks(locks)
+})
+
+test_that("release removes the lock directory and is silent on missing paths", {
+  d <- withr::local_tempdir()
+  target <- make_files(file.path(d, "t.tif"))
+  locks <- .acquire_locks(target)
+  .release_locks(locks)
+  expect_false(dir.exists(.lock_path(target)))
+  expect_no_error(.release_locks(locks))
+})
+
+test_that("a failed partial acquire releases the locks it already took", {
+  d <- withr::local_tempdir()
+  t1 <- make_files(file.path(d, "a.tif"))
+  t2 <- make_files(file.path(d, "b.tif"))
+  held <- .acquire_locks(t2)
+  expect_error(.acquire_locks(c(t1, t2)), class = "terriocli_lock_error")
+  expect_false(dir.exists(.lock_path(t1)))
+  .release_locks(held)
+})
+
+test_that("lock = TRUE returns the lock paths; default returns none", {
+  d <- withr::local_tempdir()
+  in_file <- make_files(file.path(d, "in.tif"))
+  out <- make_files(file.path(d, "dest.tif"))
+  args <- list(input = in_file, output = out)
+  r0 <- validate_access_intent(fx("update-raster"), args, allow_update = TRUE)
+  expect_length(r0$locks, 0)
+  r1 <- validate_access_intent(fx("update-raster"), args, allow_update = TRUE, lock = TRUE)
+  expect_length(r1$locks, 1)
+  expect_true(dir.exists(r1$locks))
+  .release_locks(r1$locks)
+})
+
+test_that("a failed backup releases the locks it took", {
+  d <- withr::local_tempdir()
+  in_file <- make_files(file.path(d, "in.tif"))
+  out <- make_files(file.path(d, "dest.tif"))
+  testthat::local_mocked_bindings(.backup_targets = function(paths) stop("boom", call. = FALSE))
+  expect_error(
+    validate_access_intent(fx("update-raster"), list(input = in_file, output = out),
+                           allow_update = TRUE, backup = TRUE, lock = TRUE),
+    "boom"
+  )
+  expect_false(dir.exists(.lock_path(out)))
+})
+
+test_that("a repeated non-idempotent in-place job is refused unless retry = TRUE", {
+  withr::defer(.terrio_run_state$ledger <- NULL)
+  .terrio_run_state$ledger <- NULL
+  d <- withr::local_tempdir()
+  in_file <- make_files(file.path(d, "in.gpkg"))
+  out <- make_files(file.path(d, "out.gpkg"))
+  args <- list(input = in_file, output = out, append = TRUE)
+  expect_no_error(validate_access_intent(fx("convert"), args, allow_update = TRUE))
+  .ledger_record(.job_key(fx("convert"), args))
+  expect_error(
+    validate_access_intent(fx("convert"), args, allow_update = TRUE),
+    class = "terriocli_retry_error",
+    regexp = "\\.retry = TRUE"
+  )
+  expect_no_error(validate_access_intent(fx("convert"), args, allow_update = TRUE, retry = TRUE))
+})
+
+test_that("an idempotent command is never refused by the ledger", {
+  withr::defer(.terrio_run_state$ledger <- NULL)
+  .terrio_run_state$ledger <- NULL
+  d <- withr::local_tempdir()
+  in_file <- make_files(file.path(d, "in.tif"))
+  out <- make_files(file.path(d, "dest.tif"))
+  args <- list(input = in_file, output = out)
+  .ledger_record(.job_key(fx("update-raster"), args))
+  expect_no_error(validate_access_intent(fx("update-raster"), args, allow_update = TRUE))
+})

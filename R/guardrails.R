@@ -66,6 +66,65 @@
   backups
 }
 
+# Advisory lock for a target: a directory beside it, created atomically.
+.lock_path <- function(target) {
+  paste0(normalizePath(target, mustWork = FALSE), ".terriocli-lock")
+}
+
+# Create one lock directory per target. An existing lock is refused unless
+# `break_lock` is TRUE. On refusal, locks acquired so far are released.
+.acquire_locks <- function(targets, break_lock = FALSE) {
+  locks <- character(0)
+  for (t in targets) {
+    lock <- .lock_path(t)
+    if (dir.exists(lock)) {
+      if (isTRUE(break_lock)) {
+        unlink(lock, recursive = TRUE)
+      } else {
+        .release_locks(locks)
+        age <- difftime(Sys.time(), file.info(lock)$mtime)
+        stop(errorCondition(
+          sprintf(paste0(
+            "Target '%s' is locked by lock directory '%s' (age: %s).\n",
+            "If no other terriocli run is active, pass `.break_lock = TRUE` to remove it."
+          ), t, lock, format(age)),
+          class = "terriocli_lock_error"
+        ))
+      }
+    }
+    dir.create(lock)
+    locks <- c(locks, lock)
+  }
+  locks
+}
+
+# Remove lock directories. Missing paths are ignored.
+.release_locks <- function(locks) {
+  unlink(locks, recursive = TRUE)
+  invisible(NULL)
+}
+
+# Retry ledger: keys of jobs already run in this R session.
+.job_key <- function(usage, args) {
+  digest::digest(list(usage$full_path, args))
+}
+
+.ledger <- function() {
+  if (is.null(.terrio_run_state$ledger)) {
+    .terrio_run_state$ledger <- new.env(parent = emptyenv())
+  }
+  .terrio_run_state$ledger
+}
+
+.ledger_seen <- function(key) {
+  exists(key, envir = .ledger(), inherits = FALSE)
+}
+
+.ledger_record <- function(key) {
+  assign(key, TRUE, envir = .ledger())
+  invisible(NULL)
+}
+
 #' Validate Dataset Access Intent Before Running terrio
 #'
 #' Checks each dataset argument of a call against its effective access mode.
@@ -82,6 +141,15 @@
 #' its existing sidecars, to `<file>.bak-<timestamp>`. Backups never overwrite.
 #' Name collisions get `-1`, `-2`, ... appended. `destructive_fs` is not backed up.
 #'
+#' With `lock = TRUE`, each local in-place target (`update_in_place` or
+#' `destructive_fs`) gets an advisory lock directory `<file>.terriocli-lock`.
+#' Locks are taken before any backup is made. A held lock is refused unless
+#' `break_lock = TRUE`. The caller releases the returned locks after the run.
+#'
+#' A non-idempotent command whose in-place job was already run in this R
+#' session is refused unless `retry = TRUE`. Idempotent commands are never
+#' refused by this rule. The run ledger is recorded after the run, not here.
+#'
 #' @param usage One command's Usage object from the spec.
 #' @param args Named list of argument values for the call.
 #' @param allow_update Permit in-place mutation. Defaults to
@@ -90,16 +158,26 @@
 #'   `getOption("terriocli.allow_overwrite", FALSE)`.
 #' @param backup Back up in-place targets before they change. Defaults to
 #'   `getOption("terriocli.backup_on_write", FALSE)`.
-#' @return Invisibly, `list(ok = TRUE, backups = <character>)`.
+#' @param retry Permit re-running a non-idempotent in-place job already run in
+#'   this session.
+#' @param lock Take advisory lock directories on local in-place targets.
+#' @param break_lock Remove existing lock directories instead of refusing them.
+#'   Only meaningful with `lock = TRUE`.
+#' @return Invisibly, `list(ok = TRUE, backups = <character>, locks = <character>)`.
+#'   `locks` is `character(0)` when `lock` is FALSE.
 #' @export
 validate_access_intent <- function(usage,
                                    args,
                                    allow_update = getOption("terriocli.allow_in_place", FALSE),
                                    overwrite = getOption("terriocli.allow_overwrite", FALSE),
-                                   backup = getOption("terriocli.backup_on_write", FALSE)) {
+                                   backup = getOption("terriocli.backup_on_write", FALSE),
+                                   retry = FALSE,
+                                   lock = FALSE,
+                                   break_lock = FALSE) {
   cmd <- sub("^terrio ", "", usage$full_path)
   idempotent <- isTRUE(usage$semantics$idempotent)
   backup_targets <- character(0)
+  inplace_targets <- character(0)
 
   for (arg in .cmd_all_args(usage)) {
     if (identical(arg$access_mode, "none")) next
@@ -150,13 +228,39 @@ validate_access_intent <- function(usage,
           }
           backup_targets <- c(backup_targets, local)
         }
+        if (!remote) {
+          inplace_targets <- c(inplace_targets, local)
+        }
       }
     }
   }
 
+  if (!idempotent && length(inplace_targets) > 0 && !isTRUE(retry) &&
+      .ledger_seen(.job_key(usage, args))) {
+    stop(errorCondition(
+      sprintf(paste0(
+        "Command 'terrio %s' was already run with these arguments in this session ",
+        "and is not idempotent. Targets: %s.\n",
+        "Pass `.retry = TRUE` to run it again."
+      ), cmd, paste0("'", inplace_targets, "'", collapse = ", ")),
+      class = "terriocli_retry_error"
+    ))
+  }
+
+  locks <- character(0)
+  if (isTRUE(lock) && length(inplace_targets) > 0) {
+    locks <- .acquire_locks(unique(inplace_targets), break_lock = break_lock)
+  }
+
   backups <- character(0)
   if (isTRUE(backup) && length(backup_targets) > 0) {
-    backups <- .backup_targets(backup_targets)
+    backups <- tryCatch(
+      .backup_targets(backup_targets),
+      error = function(e) {
+        .release_locks(locks)
+        stop(e)
+      }
+    )
   }
-  invisible(list(ok = TRUE, backups = backups))
+  invisible(list(ok = TRUE, backups = backups, locks = locks))
 }
