@@ -1,6 +1,6 @@
 # Project Goals (`planning/GOALS.md`)
 
-Last Updated: 2026-11-07
+Last Updated: 2026-11-08
 Source State: `STATE_7.md`, `planning/GOALS.md` (2026-11-07 pass 1), `planning/BACKLOG.md`. Re-ranked by a bounded pass over those files, not a full workspace audit.
 
 Selection heuristic: unblocking leverage, system-wide value, cost of delay, 24h feasibility.
@@ -16,23 +16,15 @@ Audit findings (2026-11-07):
 
 ## Circled Goal (Active)
 
-- **[G8]** In-place writes are guarded at runtime: they take an advisory lock, non-idempotent retries are
-  refused, failed-run backups have a defined restore-or-clean policy, and `terrio_check_version()` takes
-  `bin =`.
-  - Why now: largest open runtime safety gap, with no dependencies. G6 (the overwrite-refusal ADR) and
-    G7 (the guardrails vignette) both describe behavior that G8 will change, so they wait for it.
-  - Exit criteria: unit tests (no binary needed, per AGENTS.md) cover each of the four behaviors. The
-    lock is released on error. `R CMD check` `Status: OK`. Targeted: `Rscript -e 'devtools::test(filter = "run|guardrails|binary")'`.
-  - Files in scope: `R/guardrails.R` (idempotency, overwrite gate), `R/run.R` (backup write and failed-run
-    handling, `.backup` option), `R/binary.R` (`terrio_check_version`, line 115, currently takes only
-    `minimum`), new tests under `tests/testthat/`. Not in scope: generated `R/terrio_*.R`, the spec.
-  - Critical path: (1) read `R/guardrails.R` and `R/run.R` for the existing gate and backup code and
-    write the policy decisions as a short list; (2) add `bin =` to `terrio_check_version` with a test that
-    mocks the binary; (3) add the advisory lock with a test that a second writer is refused; (4) refuse
-    retries of non-idempotent calls; (5) define and implement the backup policy after a failed run.
-  - Open decisions for the user (answer before (3) and (5), or accept the defaults): lock file location
-    and stale-lock rule; whether failed-run backups are restored automatically or only listed.
-  - First action: read `R/guardrails.R` and `R/run.R` and list the existing in-place gate and backup code.
+- None. G8 is done (Orchestration 8, see `planning/STATE_8.md`). G6 and G7 are unblocked. Circle the
+  next goal in a later `/magic-wand` pass.
+
+### Done
+
+- **[G8]** In-place writes are guarded at runtime. Done in Orchestration 8: advisory lock directories
+  (`<target>.terriocli-lock`, released on exit), a session retry ledger that refuses a repeated
+  non-idempotent in-place job unless `.retry = TRUE`, restore of backups after a failed in-place run
+  (backups are kept), and `terrio_check_version(bin =)`. New `terrio_run()` args: `.break_lock`, `.retry`.
 
 ## Sequenced Goals (Dependency DAG)
 

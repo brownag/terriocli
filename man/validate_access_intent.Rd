@@ -9,7 +9,10 @@ validate_access_intent(
   args,
   allow_update = getOption("terriocli.allow_in_place", FALSE),
   overwrite = getOption("terriocli.allow_overwrite", FALSE),
-  backup = getOption("terriocli.backup_on_write", FALSE)
+  backup = getOption("terriocli.backup_on_write", FALSE),
+  retry = FALSE,
+  lock = FALSE,
+  break_lock = FALSE
 )
 }
 \arguments{
@@ -25,9 +28,18 @@ validate_access_intent(
 
 \item{backup}{Back up in-place targets before they change. Defaults to
 \code{getOption("terriocli.backup_on_write", FALSE)}.}
+
+\item{retry}{Permit re-running a non-idempotent in-place job already run in
+this session.}
+
+\item{lock}{Take advisory lock directories on local in-place targets.}
+
+\item{break_lock}{Remove existing lock directories instead of refusing them.
+Only meaningful with \code{lock = TRUE}.}
 }
 \value{
-Invisibly, \verb{list(ok = TRUE, backups = <character>)}.
+Invisibly, \verb{list(ok = TRUE, backups = <character>, locks = <character>)}.
+\code{locks} is \code{character(0)} when \code{lock} is FALSE.
 }
 \description{
 Checks each dataset argument of a call against its effective access mode.
@@ -44,4 +56,13 @@ in-place when any \code{update_when_arg_present} flag is TRUE.
 With \code{backup = TRUE}, each permitted local in-place target is copied, with
 its existing sidecars, to \verb{<file>.bak-<timestamp>}. Backups never overwrite.
 Name collisions get \code{-1}, \code{-2}, ... appended. \code{destructive_fs} is not backed up.
+
+With \code{lock = TRUE}, each local in-place target (\code{update_in_place} or
+\code{destructive_fs}) gets an advisory lock directory \verb{<file>.terriocli-lock}.
+Locks are taken before any backup is made. A held lock is refused unless
+\code{break_lock = TRUE}. The caller releases the returned locks after the run.
+
+A non-idempotent command whose in-place job was already run in this R
+session is refused unless \code{retry = TRUE}. Idempotent commands are never
+refused by this rule. The run ledger is recorded after the run, not here.
 }

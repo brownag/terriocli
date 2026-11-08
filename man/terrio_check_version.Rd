@@ -4,13 +4,16 @@
 \alias{terrio_check_version}
 \title{Check the terrio binary version}
 \usage{
-terrio_check_version(minimum = NULL)
+terrio_check_version(minimum = NULL, bin = terrio_bin())
 }
 \arguments{
 \item{minimum}{Version to compare against, as a string or
 \code{numeric_version}. Defaults to the \code{terrio_version} recorded in the spec
 metadata, if the spec registry is available. If neither is available, no
 comparison is made.}
+
+\item{bin}{Path to the terrio executable to inspect. Defaults to
+\code{\link[=terrio_bin]{terrio_bin()}}.}
 }
 \value{
 The binary version, invisibly.

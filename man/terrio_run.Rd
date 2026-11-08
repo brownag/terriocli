@@ -22,6 +22,8 @@ terrio_run(
   .allow_update = getOption("terriocli.allow_in_place", FALSE),
   .overwrite = getOption("terriocli.allow_overwrite", FALSE),
   .backup = getOption("terriocli.backup_on_write", FALSE),
+  .break_lock = FALSE,
+  .retry = FALSE,
   dry_run = FALSE,
   echo = FALSE
 )
@@ -32,6 +34,8 @@ terrio_run(
   .allow_update = getOption("terriocli.allow_in_place", FALSE),
   .overwrite = getOption("terriocli.allow_overwrite", FALSE),
   .backup = getOption("terriocli.backup_on_write", FALSE),
+  .break_lock = FALSE,
+  .retry = FALSE,
   dry_run = FALSE,
   echo = FALSE
 )
@@ -53,6 +57,12 @@ terrio_run(
 \item{dry_run}{If \code{TRUE}, return the command without running it.}
 
 \item{echo}{Passed to \code{processx::run()}; echoes the child output.}
+
+\item{.break_lock}{Remove an existing lock directory on an in-place target
+before taking it. Use only when no other process is writing the target.}
+
+\item{.retry}{Run a non-idempotent in-place job again even though the same
+job already ran in this session.}
 }
 \value{
 A \code{terrio_result}.
