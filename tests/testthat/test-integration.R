@@ -53,8 +53,13 @@ test_that("rename-layer is refused in place, then runs with .allow_update; a sec
   expect_true(all(file.exists(res$backups)))
   expect_equal(sf::st_layers(gpkg)$name, "mu")
 
-  # Non-idempotent: the old layer is gone, so the identical second run fails.
-  expect_error(terrio_run(job, .allow_update = TRUE), class = "terriocli_run_error")
+  # Non-idempotent: the identical second run is refused by the session ledger.
+  expect_error(terrio_run(job, .allow_update = TRUE), class = "terriocli_retry_error")
+  # With .retry = TRUE it runs, and fails because the old layer is gone.
+  expect_error(
+    terrio_run(job, .allow_update = TRUE, .retry = TRUE),
+    class = "terriocli_run_error"
+  )
 })
 
 test_that("edit-raster nodata is gated, then runs with .backup = TRUE", {
