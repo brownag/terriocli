@@ -109,11 +109,14 @@ terrio_version <- function(bin = terrio_bin()) {
 #'   metadata, if the spec registry is available. If neither is available, no
 #'   comparison is made.
 #'
+#' @param bin Path to the terrio executable to inspect. Defaults to
+#'   [terrio_bin()].
+#'
 #' @return The binary version, invisibly.
 #'
 #' @export
-terrio_check_version <- function(minimum = NULL) {
-  current <- terrio_version()
+terrio_check_version <- function(minimum = NULL, bin = terrio_bin()) {
+  current <- terrio_version(bin)
 
   if (is.null(minimum)) {
     minimum <- tryCatch(.terrio_spec_meta()$terrio_version, error = function(e) NULL)

@@ -167,6 +167,45 @@ test_that("terrio_check_version defaults to the spec's terrio_version", {
   expect_warning(terrio_check_version(), "major.minor mismatch")
 })
 
+test_that("terrio_check_version passes bin through to terrio_version", {
+  recorded <- new.env(parent = emptyenv())
+  testthat::local_mocked_bindings(
+    terrio_version = function(bin = terrio_bin()) {
+      recorded$bin <- bin
+      numeric_version("0.5.0")
+    }
+  )
+  terrio_check_version("0.5.0", bin = "/x/terrio")
+  expect_identical(recorded$bin, "/x/terrio")
+})
+
+test_that("terrio_check_version warns on mismatch for a given bin", {
+  testthat::local_mocked_bindings(
+    terrio_version = function(bin = terrio_bin()) numeric_version("0.4.2")
+  )
+  expect_warning(
+    terrio_check_version("0.5.0", bin = "/x/terrio"),
+    "major.minor mismatch"
+  )
+})
+
+test_that("terrio_check_version defaults bin to terrio_bin()", {
+  recorded <- new.env(parent = emptyenv())
+  bin <- make_exe()
+  withr::local_options(
+    terriocli.terrio_bin = bin,
+    terriocli.spec_path = tempfile(fileext = ".json")
+  )
+  testthat::local_mocked_bindings(
+    terrio_version = function(bin = terrio_bin()) {
+      recorded$bin <- bin
+      numeric_version("0.5.0")
+    }
+  )
+  terrio_check_version()
+  expect_identical(recorded$bin, bin)
+})
+
 test_that("integration: pinned terrio reports >= 0.5.0", {
   skip_if_no_terrio()
   withr::local_options(terriocli.terrio_bin = NULL)
