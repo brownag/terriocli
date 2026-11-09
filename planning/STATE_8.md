@@ -98,4 +98,4 @@ Execution is serial by wave. Wave 1 tasks touch disjoint files and may run in pa
   gets `terriocli_retry_error` (D3); `.retry = TRUE` still reaches `terriocli_run_error`. Out of the 8.2.1 file scope; flagged here.
 - Behavior note: exported `validate_access_intent()` returns `backups` as a named vector (names = originals). The
   roxygen type is still `<character>`. `terrio_run()` results still have unnamed paths.
-- Not pushed. Local `main` is ahead of `origin/main` (planning commit, 8.x task commits). Push needs explicit user approval.
+- Pushed: `origin/main` = `2ba481e` (push by the user, `5e4eb27..2ba481e`).
